@@ -1,0 +1,44 @@
+{
+  "recipes": [
+    {
+      "id": "veg_pea_mint_pasta",
+      "version": 2,
+      "active": true,
+      "name_template": "Cestoviny s hráškom a syrom",
+      "family": "veg_pea_mint_pasta",
+      "method": "pot",
+      "minutes": 25,
+      "modes": ["standard", "vegetarian"],
+      "equipment": ["hrniec", "sitko", "nôž", "doska na krájanie", "strúhadlo", "vareška"],
+      "slots": [
+        {"key": "pasta", "role": "starch", "candidates": ["pasta"], "amount_per_adult": "85", "unit": "g", "child_factor": "0.55", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "50"},
+        {"key": "peas", "role": "vegetable", "candidates": ["peas"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "cream", "role": "dairy", "candidates": ["cream"], "amount_per_adult": "80", "unit": "ml", "child_factor": "0.55", "required": true, "use": "addition", "cut": null},
+        {"key": "cheese", "role": "dairy", "candidates": ["hard_cheese"], "amount_per_adult": "30", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno nastrúhaný"},
+        {"key": "butter", "role": "fat", "candidates": ["butter"], "amount_per_adult": "10", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "40", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nakrájaj {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {parsley.amount} {parsley.name} {parsley.cut}. Nastrúhaj {cheese.amount} {cheese.name} najemno.", "requires": ["onion:raw", "garlic:raw", "parsley:raw", "cheese:raw"], "produces": ["onion:cut", "garlic:cut", "parsley:cut", "cheese:grated"]},
+        {"text": "Uvar {pasta.amount} {pasta.name} v hrnci s osolenou vodou na strednom ohni 6 minút, kým začnú mäknúť. Pridaj {peas.amount} {peas.name} do hrnca. Var cestoviny s hráškom ešte 3 minúty, kým budú cestoviny mäkké, ale stále pevné, a hrášok zmäkne. Mrazený hrášok daj do hrnca rovno z mrazničky. Odober z hrnca {pasta.water} vody a potom cestoviny s hráškom sceď cez sitko.", "requires": ["pasta:raw", "peas:raw"], "produces": ["pasta:cooked", "peas:cooked"]},
+        {"text": "Rozohrej {butter.amount} {butter.name} v tom istom hrnci na miernom ohni 1 minútu, kým sa roztopí a začne bublať. Opekaj cibuľu v hrnci na miernom ohni 4 minúty, kým zmäkne a bude dosklovita. Pridaj cesnak do hrnca.", "requires": ["butter:raw", "onion:cut", "garlic:cut", "pasta:cooked"], "produces": ["butter:used", "onion:cooked", "garlic:cooked"]},
+        {"text": "Prilej {cream.amount} {cream.name} do hrnca. Var cibuľu so smotanou v hrnci na miernom ohni 2 minúty, kým omáčka začne jemne bublať.", "requires": ["cream:raw", "onion:cooked"], "produces": ["cream:sauce"]},
+        {"text": "Vráť cestoviny s hráškom do hrnca. Zohrievaj cestoviny v omáčke v hrnci na miernom ohni 2 minúty, kým omáčka jemne bublá a obalí ich. Ak je omáčka hustá, prilievaj po troškách odloženú vodu z cestovín, kým bude krémová. Dochuť soľou až po ochutnaní, syr je slaný, a čiernym korením.", "requires": ["pasta:cooked", "peas:cooked", "cream:sauce"], "produces": ["pasta:combined", "peas:combined", "cream:combined"]},
+        {"text": "Rozdeľ cestoviny na {portions} porcií a podávaj ich s tvrdým syrom a petržlenovou vňaťou navrchu.", "requires": ["pasta:combined", "peas:combined", "cream:combined", "cheese:grated", "parsley:cut", "butter:used", "onion:cooked", "garlic:cooked"], "produces": ["pasta:served", "peas:served", "cream:served", "cheese:served", "parsley:served", "butter:served", "onion:served", "garlic:served"]}
+      ],
+      "storage": {"refrigerated_days": 2, "instruction": "Cestoviny rozdeľ do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 2 dní, prehrej ich s lyžicou vody a syr nasyp až na tanier."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "veg_pea_mint_pasta",
+    "editorial_lane": "modern_family",
+    "core": true,
+    "references": [
+      {"url": "https://www.toprecepty.cz/recept/48633-smetanove-spagety-s-hraskem/", "title": "Smetanové špagety s hráškem - Toprecepty.cz", "accessed_on": "2026-11-26"},
+      {"url": "https://www.recepty.cz/recept/testoviny-s-hraskem-a-smetanou-16837", "title": "Těstoviny s hráškem a smetanou  - Recepty.cz - On-line kuchařka", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

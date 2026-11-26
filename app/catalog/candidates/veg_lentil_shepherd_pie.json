@@ -1,0 +1,52 @@
+{
+  "recipes": [
+    {
+      "id": "veg_lentil_shepherd_pie",
+      "version": 2,
+      "active": true,
+      "name_template": "Šošovicový pastiersky nákyp",
+      "family": "veg_lentil_shepherd_pie",
+      "method": "oven",
+      "minutes": 85,
+      "modes": ["standard", "vegetarian", "vegan"],
+      "equipment": ["rúra", "pekáč", "hrniec", "veľký hrniec s pokrievkou", "sitko", "pučidlo na zemiaky", "vidlička", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "lentils", "role": "protein", "candidates": ["lentils"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "280"},
+        {"key": "potato", "role": "starch", "candidates": ["potato"], "amount_per_adult": "300", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na rovnaké kúsky", "water_ml_per_adult": "60"},
+        {"key": "carrot", "role": "vegetable", "candidates": ["carrot"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "peas", "role": "vegetable", "candidates": ["peas"], "amount_per_adult": "50", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "paste", "role": "vegetable", "candidates": ["tomato_paste"], "amount_per_adult": "20", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "thyme", "role": "seasoning", "candidates": ["thyme"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil_mash", "role": "fat", "candidates": ["oil"], "amount_per_adult": "12", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Predhrej rúru na 200 °C.", "requires": ["rura:free"], "produces": ["rura:hot"]},
+        {"text": "Prepláchni {lentils.amount} {lentils.name} v sitku pod studenou vodou.", "requires": ["lentils:raw"], "produces": ["lentils:rinsed"]},
+        {"text": "Nakrájaj {carrot.amount} {carrot.name} {carrot.cut}, {onion.amount} {onion.name} {onion.cut} a {garlic.amount} {garlic.name} {garlic.cut}.", "requires": ["carrot:raw", "onion:raw", "garlic:raw"], "produces": ["carrot:cut", "onion:cut", "garlic:cut"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu s mrkvou vo veľkom hrnci na strednom ohni 6 minút, kým cibuľa zmäkne. Pridaj cesnak do hrnca.", "requires": ["oil:raw", "onion:cut", "carrot:cut", "garlic:cut"], "produces": ["oil:used", "onion:cooked", "carrot:cooked", "garlic:cooked"]},
+        {"text": "Vmiešaj {paste.amount} {paste.name} a {thyme.amount} {thyme.name}, pridaj šošovicu a prilej {lentils.water} vody. Prikry hrniec a var šošovicu so zeleninou vo veľkom hrnci na miernom ohni 30 minút, kým šošovica zmäkne a zostane v hustej omáčke. Ak by omáčka príliš zhustla skôr, prilievaj po troškách vodu.", "requires": ["paste:raw", "thyme:raw", "lentils:rinsed", "onion:cooked", "carrot:cooked", "garlic:cooked", "oil:used"], "produces": ["paste:filling", "thyme:filling", "lentils:cooked", "onion:filling", "carrot:filling", "garlic:filling", "oil:filling"]},
+        {"text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich {potato.cut}. Vlož zemiaky do hrnca. Dolej studenú vodu tak, aby boli ponorené, a osoľ ju.", "requires": ["potato:raw"], "produces": ["potato:cut"]},
+        {"text": "Var zemiaky v hrnci na miernom ohni 18 minút, kým zmäknú. Odober z hrnca {potato.water} vody a potom zemiaky sceď.", "requires": ["potato:cut"], "produces": ["potato:cooked"]},
+        {"text": "Vráť zemiaky do hrnca. Prilej {oil_mash.amount} {oil_mash.name} do hrnca. Roztlač zemiaky pučidlom na hladkú kašu, pritom prilievaj odloženú vodu, kým bude kaša vláčna, a dochuť ju soľou.", "requires": ["oil_mash:raw", "potato:cooked"], "produces": ["oil_mash:mash", "potato:mash"]},
+        {"text": "Vmiešaj {peas.amount} {peas.name} do šošovice. Dochuť ju soľou a čiernym korením. Mrazený hrášok nerozmrazuj, zohreje sa v rúre.", "requires": ["peas:raw", "lentils:cooked"], "produces": ["peas:filling", "lentils:filling"]},
+        {"text": "Rozlož šošovicu so zeleninou do pekáča. Zemiakovú kašu rozotri navrch a vidličkou na nej urob ryhy. Pri väčšej dávke rozdeľ nákyp do dvoch pekáčov, aby sa prepiekol rovnomerne.", "requires": ["lentils:filling", "peas:filling", "potato:mash", "oil_mash:mash"], "produces": ["lentils:layered", "peas:layered", "potato:layered", "oil_mash:layered"]},
+        {"text": "Peč šošovicu so zemiakovou kašou v pekáči pri 200 °C 25 minút, kým bude omáčka na okrajoch bublať a ryhy na kaši zozlatnú do zlatista.", "requires": ["lentils:layered", "potato:layered", "rura:hot"], "produces": ["lentils:baked", "potato:baked"]},
+        {"text": "Nechaj nákyp 10 minút odpočívať a rozdeľ ho na {portions} porcií.", "requires": ["lentils:baked", "potato:baked", "peas:layered", "oil_mash:layered", "paste:filling", "thyme:filling", "onion:filling", "carrot:filling", "garlic:filling", "oil:filling"], "produces": ["lentils:served", "potato:served", "peas:served", "oil_mash:served", "paste:served", "thyme:served", "onion:served", "carrot:served", "garlic:served", "oil:served"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Vychladnutý nákyp rozdeľ do plytkých nádob a najneskôr do 2 hodín ho odlož do chladničky. Zjedz ho do 3 dní a porciu prehrej prikrytú, kým bude celá horúca."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "veg_lentil_shepherd_pie",
+    "editorial_lane": "plant_based",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/pastiersky-kolac-so-sosovicou/73891-recept.html", "title": "Pastiersky koláč so šošovicou - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.toprecepty.cz/recept/15532-pastyrsky-kolac-shepherd-s-pie-vegetarianska-verze/", "title": "Pastýřský koláč (Shepherd’s pie) - vegetariánská verze - Toprecepty.cz", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

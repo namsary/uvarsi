@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "853b76ec4d0af6b1dced6eb5f86332d487bd4ac11491c2dce713b67af0839455",
+  "promoted_to": "05-vegan.json",
+  "recipe_ids": [
+    "veg_lentil_shepherd_pie"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

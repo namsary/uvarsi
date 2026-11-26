@@ -1,0 +1,52 @@
+{
+  "recipes": [
+    {
+      "id": "veg_cottage_pancakes",
+      "version": 2,
+      "active": true,
+      "name_template": "Tvarohové placky so zeleninovým šalátom",
+      "family": "veg_cottage_pancakes",
+      "method": "pan",
+      "minutes": 40,
+      "modes": ["standard", "vegetarian"],
+      "equipment": ["veľká panvica", "obracačka", "misa", "miska", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "quark", "role": "protein", "candidates": ["quark"], "amount_per_adult": "150", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "egg", "role": "protein", "candidates": ["egg"], "amount_per_adult": "1", "unit": "piece", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "flour", "role": "starch", "candidates": ["wheat_flour"], "amount_per_adult": "50", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "chives", "role": "seasoning", "candidates": ["chives"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "15", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "120", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na mesiačiky"},
+        {"key": "cucumber", "role": "vegetable", "candidates": ["cucumber"], "amount_per_adult": "120", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na polkolieska"},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na prúžky"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "20", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "na tenké polkolieska"},
+        {"key": "dressing", "role": "fat", "candidates": ["oil"], "amount_per_adult": "8", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "vinegar", "role": "seasoning", "candidates": ["apple_cider_vinegar"], "amount_per_adult": "6", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "sugar", "role": "seasoning", "candidates": ["sugar"], "amount_per_adult": "2", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "sour", "role": "dairy", "candidates": ["sour_cream"], "amount_per_adult": "40", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "2", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nakrájaj {chives.amount} {chives.name} {chives.cut} a {garlic.amount} {garlic.name} {garlic.cut}.", "requires": ["chives:raw", "garlic:raw"], "produces": ["chives:cut", "garlic:cut"]},
+        {"text": "Premiešaj v mise {quark.amount} {quark.name}, {egg.amount} {egg.name}, {flour.amount} {flour.name}, pažítku a štipku soli na mäkké cesto. Nechaj ho 10 minút odpočívať, aby múka natiahla vlhkosť.", "requires": ["quark:raw", "egg:raw", "flour:raw", "chives:cut"], "produces": ["quark:dough", "egg:dough", "flour:dough", "chives:dough"]},
+        {"text": "Nakrájaj {tomato.amount} {tomato.name} {tomato.cut}, {cucumber.amount} {cucumber.name} {cucumber.cut}, {pepper.amount} {pepper.name} {pepper.cut} a {onion.amount} {onion.name} {onion.cut}.", "requires": ["tomato:raw", "cucumber:raw", "pepper:raw", "onion:raw"], "produces": ["tomato:cut", "cucumber:cut", "pepper:cut", "onion:cut"]},
+        {"text": "Premiešaj v miske {dressing.amount} {dressing.name}, {vinegar.amount} {vinegar.name}, {sugar.amount} {sugar.name}, soľ a čierne korenie. Polej zálievkou zeleninu v mise a premiešaj ju.", "requires": ["dressing:raw", "vinegar:raw", "sugar:raw", "tomato:cut", "cucumber:cut", "pepper:cut", "onion:cut"], "produces": ["dressing:salad", "vinegar:salad", "sugar:salad", "tomato:salad", "cucumber:salad", "pepper:salad", "onion:salad"]},
+        {"text": "Premiešaj v miske {sour.amount} {sour.name} s cesnakom a štipkou soli.", "requires": ["sour:raw", "garlic:cut"], "produces": ["sour:dip", "garlic:dip"]},
+        {"text": "Rozdeľ cesto pomúčenými rukami na placky hrubé asi 1 centimeter, štyri na každú porciu.", "requires": ["quark:dough"], "produces": ["quark:shaped"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj placky z tvarohu po dávkach na miernom ohni 3 minúty z každej strany, kým budú zlatisté a v strede stuhnú. Panvicu neprepĺňaj a podľa potreby dolej trochu oleja z fľaše.", "requires": ["oil:raw", "quark:shaped"], "produces": ["oil:used", "quark:fried"]},
+        {"text": "Podávaj tvarohové placky teplé s cesnakovou kyslou smotanou a zeleninovým šalátom a rozdeľ jedlo na {portions} porcií.", "requires": ["quark:fried", "egg:dough", "flour:dough", "chives:dough", "oil:used", "tomato:salad", "cucumber:salad", "pepper:salad", "onion:salad", "dressing:salad", "vinegar:salad", "sugar:salad", "sour:dip", "garlic:dip"], "produces": ["quark:served", "egg:served", "flour:served", "chives:served", "oil:served", "tomato:served", "cucumber:served", "pepper:served", "onion:served", "dressing:served", "vinegar:served", "sugar:served", "sour:served", "garlic:served"]}
+      ],
+      "storage": {"refrigerated_days": 1, "instruction": "Placky sú najlepšie čerstvé. Zvyšné placky a šalát ulož oddelene do uzavretých nádob v chladničke a zjedz ich do nasledujúceho dňa."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "veg_cottage_pancakes",
+    "editorial_lane": "modern_family",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/tvarohove-placicky-s-cesnekem/74269-recept.html", "title": "Tvarohové placičky s česnekem - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.toprecepty.cz/recept/45523-tvarohove-placicky/", "title": "Tvarohové placičky - Toprecepty.cz", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

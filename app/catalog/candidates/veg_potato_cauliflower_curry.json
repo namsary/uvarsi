@@ -1,0 +1,49 @@
+{
+  "recipes": [
+    {
+      "id": "veg_potato_cauliflower_curry",
+      "version": 2,
+      "active": true,
+      "name_template": "Zemiakové kari s karfiolom",
+      "family": "veg_potato_cauliflower_curry",
+      "method": "pot",
+      "minutes": 40,
+      "modes": ["standard", "vegetarian", "vegan"],
+      "equipment": ["veľký hrniec s pokrievkou", "sitko", "nôž", "doska na krájanie", "vareška"],
+      "slots": [
+        {"key": "potato", "role": "starch", "candidates": ["potato"], "amount_per_adult": "230", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na dvojcentimetrové kocky", "water_ml_per_adult": "150"},
+        {"key": "cauliflower", "role": "vegetable", "candidates": ["cauliflower"], "amount_per_adult": "300", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na malé ružičky"},
+        {"key": "chickpeas", "role": "protein", "candidates": ["chickpeas_canned"], "amount_per_adult": "160", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "spinach", "role": "vegetable", "candidates": ["spinach"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "150", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "curry", "role": "seasoning", "candidates": ["curry_powder"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.4", "required": true, "use": "addition", "cut": null},
+        {"key": "cumin", "role": "seasoning", "candidates": ["cumin"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.4", "required": true, "use": "addition", "cut": null},
+        {"key": "coconut", "role": "dairy", "candidates": ["coconut_milk"], "amount_per_adult": "80", "unit": "ml", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Sceď {chickpeas.amount} {chickpeas.name} cez sitko a prepláchni ho studenou vodou.", "requires": ["chickpeas:raw"], "produces": ["chickpeas:drained"]},
+        {"text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich {potato.cut}. Rozober {cauliflower.amount} {cauliflower.name} {cauliflower.cut}. Nakrájaj {tomato.amount} {tomato.name} {tomato.cut}, {onion.amount} {onion.name} {onion.cut} a {garlic.amount} {garlic.name} {garlic.cut}.", "requires": ["potato:raw", "cauliflower:raw", "tomato:raw", "onion:raw", "garlic:raw"], "produces": ["potato:cut", "cauliflower:cut", "tomato:cut", "onion:cut", "garlic:cut"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu vo veľkom hrnci na strednom ohni 5 minút, kým zmäkne a bude dosklovita.", "requires": ["oil:raw", "onion:cut"], "produces": ["oil:used", "onion:cooked"]},
+        {"text": "Prisyp {curry.amount} {curry.name} a {cumin.amount} {cumin.name} do hrnca. Pridaj cesnak do hrnca. Opekaj cesnak s korením vo veľkom hrnci na miernom ohni 30 sekúnd za stáleho miešania, kým sa rozvonia a cibuľa sa zlatisto zafarbí.", "requires": ["curry:raw", "cumin:raw", "garlic:cut", "onion:cooked"], "produces": ["curry:cooked", "cumin:cooked", "garlic:cooked"]},
+        {"text": "Pridaj zemiaky a paradajky do hrnca a prilej {potato.water} vody. Osoľ, prikry a var zemiaky vo veľkom hrnci na miernom ohni 10 minút, kým na povrchu zmäknú.", "requires": ["potato:cut", "tomato:cut", "curry:cooked"], "produces": ["potato:simmering", "tomato:cooked"]},
+        {"text": "Pridaj karfiol a cícer do hrnca. Prikry ho a var karfiol so zemiakmi vo veľkom hrnci na miernom ohni 10 minút, kým zemiaky aj karfiol zmäknú.", "requires": ["cauliflower:cut", "chickpeas:drained", "potato:simmering"], "produces": ["cauliflower:cooked", "chickpeas:cooked", "potato:cooked"]},
+        {"text": "Vmiešaj {spinach.amount} {spinach.name} a {coconut.amount} {coconut.name}. Var kari vo veľkom hrnci na miernom ohni bez pokrievky 4 minúty, kým špenát zmäkne a omáčka začne jemne bublať. Mrazený špenát nerozmrazuj, daj ho do hrnca rovno z mrazničky a var o 3 minúty dlhšie. Dochuť soľou a čiernym korením.", "requires": ["spinach:raw", "coconut:raw", "potato:cooked"], "produces": ["spinach:cooked", "coconut:cooked", "potato:finished"]},
+        {"text": "Podávaj zemiakové kari horúce a rozdeľ ho na {portions} porcií.", "requires": ["potato:finished", "cauliflower:cooked", "chickpeas:cooked", "spinach:cooked", "coconut:cooked", "tomato:cooked", "onion:cooked", "garlic:cooked", "curry:cooked", "cumin:cooked", "oil:used"], "produces": ["potato:served", "cauliflower:served", "chickpeas:served", "spinach:served", "coconut:served", "tomato:served", "onion:served", "garlic:served", "curry:served", "cumin:served", "oil:served"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Vychladnuté kari rozdeľ do plytkých nádob a do 2 hodín ho odlož do chladničky. Zjedz ho do 3 dní a prehrej ho s lyžicou vody, kým bude celé horúce."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "veg_potato_cauliflower_curry",
+    "editorial_lane": "plant_based",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/kari-karfiol-so-zemiakmi-spenatom-a-s-cicerom/64745-recept.html", "title": "Karí karfiol so zemiakmi, špenátom a s cícerom - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.apetitonline.cz/recept/kvetakove-kari-s-kokosovym-mlekem", "title": "Květákové kari s kokosovým mlékem | Apetit Online", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "b84c31f089335b1c7739e11a45028509b7998c6df3644754043eb14e7ab4f2b7",
+  "promoted_to": "05-vegan.json",
+  "recipe_ids": [
+    "veg_ratatouille_rice"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

@@ -2930,6 +2930,481 @@
         }
       ],
       "selection_reason": "Morčacie na paprike so smotanovou omáčkou a varenými zemiakmi je tradičné slovenské jedlo v ľahšej podobe z chudého mäsa."
+    },
+    {
+      "id": "veg_stuffed_peppers_rice",
+      "display_name": "Papriky plnené ryžou a syrom",
+      "editorial_lane": "plant_based",
+      "expected_modes": [
+        "standard",
+        "vegetarian"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://www.toprecepty.cz/recept/6826-papriky-plnene-ryzi/",
+          "title": "Papriky plněné rýží - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/pecene-papriky-plnene-syrom/88240-recept.html",
+          "title": "Pečené papriky plnené syrom - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Papriky plnené ryžou so syrom a vajcom zapečené v paradajkovej omáčke sú bezmäsitá podoba obľúbenej slovenskej plnenej papriky."
+    },
+    {
+      "id": "veg_spinach_ricotta_bake",
+      "display_name": "Cestovinový nákyp so špenátom a cottage syrom",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "vegetarian"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/zapecene-cestoviny-so-spenatom-fotorecept/7333-recept.html",
+          "title": "Zapečené cestoviny so špenátom (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/11435-testovinove-musle-plnene-syrem-cottage-a-spenatem/",
+          "title": "Těstovinové mušle plněné sýrem cottage a špenátem - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Cestovinový nákyp so špenátom, cottage syrom a vajcom je sýte bezmäsité rodinné jedlo z rúry s krémovou plnkou."
+    },
+    {
+      "id": "veg_bean_burger",
+      "display_name": "Fazuľový burger so zeleninou",
+      "editorial_lane": "plant_based",
+      "expected_modes": [
+        "standard",
+        "vegetarian"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/fazulovy-burger/63416-recept.html",
+          "title": "Fazuľový burger - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.apetitonline.cz/recept/mexicke-fazolove-burgery",
+          "title": "Mexické fazolové burgery | Apetit Online",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Fazuľový burger s mrkvou, opečenou žemľou, zeleninou a jogurtovou omáčkou je obľúbená bezmäsitá alternatíva domáceho burgera."
+    },
+    {
+      "id": "veg_vegetable_paella",
+      "display_name": "Zeleninová paella",
+      "editorial_lane": "plant_based",
+      "expected_modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://www.recepty.cz/recept/paella-vegetariana-9407",
+          "title": "Paella vegetariana  - Recepty.cz - On-line kuchařka",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/zelena-spanielska-paella/37064-recept.html",
+          "title": "Zelená španielska paella - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Zeleninová paella s paprikou, cuketou, hráškom a cícerom je farebné rastlinné jedlo z jedného hrnca."
+    },
+    {
+      "id": "veg_ratatouille_rice",
+      "display_name": "Ratatouille s ryžou",
+      "editorial_lane": "plant_based",
+      "expected_modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/domaci-ratatouille-fotorecept/10180-recept.html",
+          "title": "Domáci ratatouille (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/2498-ratatouille/",
+          "title": "Ratatouille - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Dusené ratatouille z baklažánu, cukety, papriky a paradajok s tymiánom a ryžou je sýte rastlinné jedlo plné zeleniny."
+    },
+    {
+      "id": "veg_chickpea_tagine_couscous",
+      "display_name": "Cícerový tajine s kuskusom",
+      "editorial_lane": "plant_based",
+      "expected_modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/cicerovy-kuskus/45495-recept.html",
+          "title": "Cícerový kuskus - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/85522-kuskus-s-dusenou-zeleninou/",
+          "title": "Kuskus s dušenou zeleninou - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Cícer dusený s batatom, mrkvou, paradajkami a rímskou rascou na marocký spôsob podávaný s kuskusom je sýte rastlinné jedlo."
+    },
+    {
+      "id": "veg_mushroom_goulash",
+      "display_name": "Hubový guláš s chlebom",
+      "editorial_lane": "plant_based",
+      "expected_modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/hubovy-gulas/33354-recept.html",
+          "title": "Hubový guláš - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/13970-jednoduchy-houbovy-gulas/",
+          "title": "Jednoduchý houbový guláš - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Hubový guláš so zemiakmi, rascou, majoránom a sladkou paprikou podávaný s chlebom je tradičné slovenské bezmäsité jedlo."
+    },
+    {
+      "id": "veg_lentil_shepherd_pie",
+      "display_name": "Šošovicový pastiersky nákyp",
+      "editorial_lane": "plant_based",
+      "expected_modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/pastiersky-kolac-so-sosovicou/73891-recept.html",
+          "title": "Pastiersky koláč so šošovicou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/15532-pastyrsky-kolac-shepherd-s-pie-vegetarianska-verze/",
+          "title": "Pastýřský koláč (Shepherd’s pie) - vegetariánská verze - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Šošovica dusená so zeleninou a tymiánom pod zapečenou zemiakovou kašou je sýty rastlinný nákyp pre celú rodinu."
+    },
+    {
+      "id": "veg_potato_cauliflower_curry",
+      "display_name": "Zemiakové kari s karfiolom",
+      "editorial_lane": "plant_based",
+      "expected_modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kari-karfiol-so-zemiakmi-spenatom-a-s-cicerom/64745-recept.html",
+          "title": "Karí karfiol so zemiakmi, špenátom a s cícerom - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.apetitonline.cz/recept/kvetakove-kari-s-kokosovym-mlekem",
+          "title": "Květákové kari s kokosovým mlékem | Apetit Online",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Zemiakové kari s karfiolom, cícerom a špenátom v kokosovej omáčke je sýte rastlinné jedlo z jedného hrnca."
+    },
+    {
+      "id": "veg_sweet_potato_bean_bake",
+      "display_name": "Pečené bataty s bielou fazuľou",
+      "editorial_lane": "plant_based",
+      "expected_modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/pecene-bataty-plnene-fazulou/91239-recept.html",
+          "title": "Pečené bataty plnené fazuľou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.recepty.cz/recept/plnene-bataty-162911",
+          "title": "Plněné batáty  - Recepty.cz - On-line kuchařka",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Pečené bataty s bielou fazuľou v paradajkovej omáčke so špenátom a oreganom sú jednoduché rastlinné jedlo z rúry."
+    },
+    {
+      "id": "veg_spicy_rice_beans",
+      "display_name": "Pikantná ryža s červenou fazuľou",
+      "editorial_lane": "plant_based",
+      "expected_modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/slovenska-ryza-s-fazulou-a-pecenou-paprikou-/42902-recept.html",
+          "title": "Slovenská ryža s fazuľou a pečenou paprikou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/63892-mexicka-ryze-s-fazolemi-a-zeleninou/",
+          "title": "Mexická rýže s fazolemi a zeleninou - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Ryža varená s paprikou, rascou a čili spolu s červenou fazuľou a kukuricou je sýte rastlinné jedlo z jedného hrnca."
+    },
+    {
+      "id": "veg_tofu_paprikash",
+      "display_name": "Tofu paprikáš s cestovinami",
+      "editorial_lane": "plant_based",
+      "expected_modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://www.toprecepty.cz/recept/10080-tofu-paprikas/",
+          "title": "Tofu paprikáš - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/tofu-paprikas-s-ryzou/18038-recept.html",
+          "title": "Tofu paprikáš s ryžou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Opečené tofu v paprikovej omáčke s cibuľou a paradajkami podávané s cestovinami je rastlinná podoba slovenského paprikášu."
+    },
+    {
+      "id": "veg_vegetable_lasagne",
+      "display_name": "Zeleninové lasagne",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "vegetarian"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/zeleninove-lasagne/46937-recept.html",
+          "title": "Zeleninové lasagne - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/60805-zeleninove-lasagne/",
+          "title": "Zeleninové lasagne - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Zeleninové lasagne s cuketou, paprikou a mrkvou v paradajkovej omáčke pod bešamelom a syrom sú obľúbené bezmäsité rodinné jedlo."
+    },
+    {
+      "id": "veg_egg_curry_rice",
+      "display_name": "Vajíčkové kari s ryžou",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "vegetarian"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://www.toprecepty.cz/recept/11554-vajickovo-hraskove-kari/",
+          "title": "Vajíčkovo-hráškové kari - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.apetitonline.cz/recept/kvetakove-kari-s-vejci",
+          "title": "Květákové kari s vejci | Apetit Online",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/aromaticka-kari-basmati-ryza-s-vajickom/85081-recept.html",
+          "title": "Aromatická karí basmati ryža s vajíčkom - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Vajcia natvrdo v paradajkovej kari omáčke s kokosovou smotanou a hráškom podávané s ryžou sú rýchle a lacné bezmäsité jedlo."
+    },
+    {
+      "id": "veg_cheese_potato_bake",
+      "display_name": "Zapekané zemiaky so syrom a brokolicou",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "vegetarian"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/zapekana-brokolica-so-zemiakmi-a-syrom-fotorecept/14888-recept.html",
+          "title": "Zapekaná brokolica so zemiakmi a syrom (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/36370-zapecene-brambory-s-brokolici-a-syrem/",
+          "title": "Zapečené brambory s brokolicí a sýrem - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Predvarené zemiaky s brokolicou zapečené vo vajcovo-smotanovej zálievke pod syrom sú obľúbené bezmäsité jedlo z rúry."
+    },
+    {
+      "id": "veg_cottage_pancakes",
+      "display_name": "Tvarohové placky so zeleninovým šalátom",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "vegetarian"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/tvarohove-placicky-s-cesnekem/74269-recept.html",
+          "title": "Tvarohové placičky s česnekem - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/45523-tvarohove-placicky/",
+          "title": "Tvarohové placičky - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Slané tvarohové placky s pažítkou, cesnakovou kyslou smotanou a zeleninovým šalátom sú ľahké bezmäsité jedlo z domácej kuchyne."
+    },
+    {
+      "id": "veg_bean_tortilla_bake",
+      "display_name": "Zapekané fazuľové tortilly",
+      "editorial_lane": "plant_based",
+      "expected_modes": [
+        "standard",
+        "vegetarian"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/chilli-zapekana-tortilla-fotorecept/71436-recept.html",
+          "title": "Chilli zapekaná tortilla (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.apetitonline.cz/recept/zapecene-mexicke-tortilly",
+          "title": "Zapečené mexické tortilly | Apetit Online",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Tortilly plnené pikantnou červenou fazuľou a kukuricou zapečené v paradajkovej omáčke so syrom sú obľúbené bezmäsité jedlo z rúry."
+    },
+    {
+      "id": "veg_falafel_pita",
+      "display_name": "Domáci falafel v pite",
+      "editorial_lane": "plant_based",
+      "expected_modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/falafel-v-pite-so-zeleninovym-salatom/14823-recept.html",
+          "title": "Falafel v pite so zeleninovým šalátom - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/66665-falafel-v-pita-chlebu/",
+          "title": "Falafel v pita chlebu - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Chrumkavé cícerové placky s rascou a petržlenovou vňaťou v pite so zeleninou a cícerovou nátierkou sú sýte rastlinné jedlo."
+    },
+    {
+      "id": "veg_pea_mint_pasta",
+      "display_name": "Cestoviny s hráškom a syrom",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "vegetarian"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://www.toprecepty.cz/recept/48633-smetanove-spagety-s-hraskem/",
+          "title": "Smetanové špagety s hráškem - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.recepty.cz/recept/testoviny-s-hraskem-a-smetanou-16837",
+          "title": "Těstoviny s hráškem a smetanou  - Recepty.cz - On-line kuchařka",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Cestoviny so zeleným hráškom v smotanovej omáčke s cesnakom a strúhaným syrom sú rýchle bezmäsité jedlo, ktoré chutí aj deťom."
+    },
+    {
+      "id": "veg_buckwheat_mushrooms",
+      "display_name": "Pohánka so šampiňónmi a vajcom",
+      "editorial_lane": "slovak_classic",
+      "expected_modes": [
+        "standard",
+        "vegetarian"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/pohanka-so-sampinonmi-a-mini-mozzarellou/52824-recept.html",
+          "title": "Pohánka so šampiňónmi a mini mozzarellou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/45380-pikantni-pohanka-s-houbami/",
+          "title": "Pikantní pohanka s houbami - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Pohánka so šampiňónmi na cibuľke s majoránom a volským okom na masle je tradičné slovenské bezmäsité jedlo."
     }
   ]
 }

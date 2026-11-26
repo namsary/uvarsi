@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "04bb227cf1f2452b01e466ebcad507b307660a5e89539840e74774a5eb7141d2",
+  "promoted_to": "04-vegetarian.json",
+  "recipe_ids": [
+    "veg_spinach_ricotta_bake"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

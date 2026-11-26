@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "f6643e340d1e159b4c37d4164a66c0f0d824f833dc9ed0b85ed8c52dbf937556",
+  "promoted_to": "05-vegan.json",
+  "recipe_ids": [
+    "veg_sweet_potato_bean_bake"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

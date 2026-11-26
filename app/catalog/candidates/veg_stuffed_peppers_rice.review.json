@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "eaa422d0b747cba603e87c7805bdaa97189c898b14fc6b1a854b8a921a6a9e35",
+  "promoted_to": "04-vegetarian.json",
+  "recipe_ids": [
+    "veg_stuffed_peppers_rice"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

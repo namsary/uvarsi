@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "7814f0870b62b7cfc0e9bdb02ad58fafc3e3184bfc782a30f50187f18bcbdcdf",
+  "promoted_to": "04-vegetarian.json",
+  "recipe_ids": [
+    "veg_buckwheat_mushrooms"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}
