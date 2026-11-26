@@ -2930,6 +2930,474 @@
         }
       ],
       "selection_reason": "Morčacie na paprike so smotanovou omáčkou a varenými zemiakmi je tradičné slovenské jedlo v ľahšej podobe z chudého mäsa."
+    },
+    {
+      "id": "modern_beef_burrito_bowl",
+      "display_name": "Hovädzia burrito miska s ryžou",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "high_protein"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/hovadzie-burrito/77719-recept.html",
+          "title": "Hovädzie burrito - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/69957/videorecept-mexicke-rizoto-z-mleteho-masa/",
+          "title": "VIDEORECEPT: Mexické rizoto z mletého mäsa | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Burrito miska s mletým hovädzím mäsom, fazuľou a ryžou je obľúbené moderné rodinné jedlo, ktoré si každý poskladá podľa chuti."
+    },
+    {
+      "id": "modern_chicken_souvlaki_couscous",
+      "display_name": "Kurací souvlaki s kuskusom",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "high_protein"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kuracie-souvlaki-s-tzatziki-a-salatom/94587-recept.html",
+          "title": "Kuracie souvlaki s tzatziki a šalátom - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/12282/souvlaki/",
+          "title": "Souvlaki | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Kurací souvlaki s tzatziki a kuskusom prináša grécku chuť do bežného týždňa a pripraví sa z lacných surovín z letáku."
+    },
+    {
+      "id": "modern_chicken_enchiladas",
+      "display_name": "Kuracie enchiladas s fazuľou",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "high_protein"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kuracie-enchiladas-fotorecept/58682-recept.html",
+          "title": "Kuracie enchiladas (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/5764/fotorecept-enchiladas-zapecene-plnene-tortilly/",
+          "title": "FOTORECEPT: Enchiladas - zapečené plnené tortilly | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Zapečené kuracie enchiladas s fazuľou a syrom sú výdatné jedlo z tortíl, ktoré deti aj dospelí radi jedia."
+    },
+    {
+      "id": "modern_sausage_bean_traybake",
+      "display_name": "Klobása s fazuľou z jedného plechu",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/fazula-so-zeleninou-a-klobaskami/4167-recept.html",
+          "title": "Fazuľa so zeleninou a klobáskami - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/gravce-tavce-zapekana-biela-fazula-fotorecept/54853-recept.html",
+          "title": "Gravče tavče - zapekaná biela fazuľa (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/2666/fazula-na-husto-s-opecenou-klobaskou/",
+          "title": "Fazuľa na husto s opečenou klobáskou | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Údená klobása s bielou fazuľou a zemiakmi z jedného pekáča je lacná a sýta večera s minimom riadu."
+    },
+    {
+      "id": "modern_chicken_tikka_rice",
+      "display_name": "Kuracie tikka masala s ryžou",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "high_protein"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kuracie-tikka-masala/82845-recept.html",
+          "title": "Kuracie tikka masala - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/1635/chicken-tikka-masala/",
+          "title": "Chicken tikka masala | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Kuracie tikka masala s ryžou je najznámejšie indické jedlo, ktoré sa dá doma uvariť z bežných surovín za necelú hodinu."
+    },
+    {
+      "id": "modern_pork_sweet_sour_rice",
+      "display_name": "Sladkokyslé bravčové s ryžou",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/sladkokysle-maso-podla-kristiny-tran-videorecept/82424-recept.html",
+          "title": "Sladkokyslé mäso podľa Kristíny Tran (videorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/10951/masko-na-sladkokysly-sposob/",
+          "title": "Mäsko na sladkokyslý spôsob | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Sladkokyslé bravčové so zeleninou a ryžou je obľúbená klasika ázijských bistier, ktorú rodiny radi varia aj doma."
+    },
+    {
+      "id": "modern_beef_broccoli_noodles",
+      "display_name": "Hovädzie s brokolicou a rezancami",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "high_protein"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/37741/rychle-cinske-rezance-s-brokolicou-a-hovadzimi-kuskami/",
+          "title": "Rýchle čínske rezance s brokolicou a hovädzími kúskami | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/hovadzie-s-brokolicou-a-zelerom/43795-recept.html",
+          "title": "Hovädzie s brokolicou a zelerom - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Hovädzie s brokolicou a rezancami je rýchle jedlo z woku s vysokým obsahom bielkovín a bez zložitých surovín."
+    },
+    {
+      "id": "modern_chicken_satay_rice",
+      "display_name": "Kurací satay s ryžou",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "high_protein"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kuracie-satay-s-arasidovou-omackou/91778-recept.html",
+          "title": "Kuracie satay s arašidovou omáčkou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/20244/fotorecept-kuracie-satay/",
+          "title": "FOTORECEPT: Kuracie satay | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Kurací satay s arašidovou omáčkou a ryžou je šťavnaté ázijské jedlo, ktoré spestrí rodinné menu."
+    },
+    {
+      "id": "modern_moussaka_potatoes",
+      "display_name": "Musaka so zemiakmi a mletým mäsom",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/bulharska-musaka/76905-recept.html",
+          "title": "Bulharská musaka - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/11567/musaka/",
+          "title": "Musaka | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Bulharská musaka so zemiakmi, mletým mäsom a jogurtovou zálievkou je sýte zapekané jedlo známe z dovoleniek aj domácich kuchýň."
+    },
+    {
+      "id": "modern_shepherd_pie_turkey",
+      "display_name": "Pastiersky nákyp s morčacím mäsom",
+      "editorial_lane": "high_protein",
+      "expected_modes": [
+        "standard",
+        "high_protein"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/pastiersky-kolac-shepherds-pie-fotorecept/15488-recept.html",
+          "title": "Pastiersky koláč - Shepherd´s Pie (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/81259/pastiersky-kolac-s-kapustou-fantasticky-obed-ci-vecera/",
+          "title": "Pastiersky koláč s kapustou: Fantastický obed či večera  | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Pastiersky nákyp z morčacieho mäsa so zemiakovou kašou je ľahšia a bielkovinová verzia obľúbeného zapekaného jedla."
+    },
+    {
+      "id": "modern_chicken_pilaf",
+      "display_name": "Kurací pilaf s mrkvou",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "high_protein"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/pilaf/7629-recept.html",
+          "title": "Pilaf - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/51611/kuraci-pilaf/",
+          "title": "Kurací pilaf | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Kurací pilaf s mrkvou je jednoduché jedlo z jedného hrnca, v ktorom sa ryža dusí spolu s mäsom a zeleninou."
+    },
+    {
+      "id": "modern_cheesy_chicken_bake",
+      "display_name": "Zapekané kura so syrom a zemiakmi",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "high_protein"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kuracie-prsia-so-zemiakmi-obed-z-jedneho-pekaca/87711-recept.html",
+          "title": "Kuracie prsia so zemiakmi - obed z jedného pekáča - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/4192/fotorecept-zapekane-kuracie-maso-so-syrom-a-cesnakom/",
+          "title": "FOTORECEPT: Zapekané kuracie mäso so syrom a cesnakom | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Zapekané kura so syrom a zemiakmi zo smotanovej omáčky je typický rodinný obed z jedného pekáča."
+    },
+    {
+      "id": "modern_meatball_soup",
+      "display_name": "Polievka s mäsovými guľkami",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/2461/polievka-s-masovymi-gulkami/",
+          "title": "Polievka s mäsovými guľkami | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/kelova-polievka-s-masovymi-gulkami-fotorecept/32321-recept.html",
+          "title": "Kelová polievka s mäsovými guľkami (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Polievka s mäsovými guľkami, zemiakmi a zeleninou je s chlebom plnohodnotný obed, ktorý deti obľubujú."
+    },
+    {
+      "id": "modern_bbq_chicken_wedges",
+      "display_name": "Kura na BBQ spôsob so zemiakovými mesiačikmi",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "high_protein"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/marinovane-kuracie-palicky-a-domaca-bbq-omacka/80695-recept.html",
+          "title": "Marinované kuracie paličky a domáca BBQ omáčka - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/84266/stavnate-pecene-kuracie-stehna-v-maslovej-marinade-s-domacou-bbq-omackou-maso-odpadava-od-kosti-a-korka-chyti-lepkavy-lesk/",
+          "title": "Šťavnaté pečené kuracie stehná v maslovej marináde s domácou BBQ omáčkou: Mäso odpadáva od kosti a kôrka chytí lepkavý lesk | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/v-trube-pecene-zemiakove-mesiaciky/46966-recept.html",
+          "title": "V trúbe pečené zemiakové mesiačiky - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Kuracie paličky v domácej BBQ omáčke so zemiakovými mesiačikmi a kapustovým šalátom sú lacné a obľúbené jedlo z rúry."
+    },
+    {
+      "id": "modern_kofta_couscous",
+      "display_name": "Kofta z mletého mäsa s kuskusom",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "high_protein"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kofte-so-zeleninou-fotorecept/75200-recept.html",
+          "title": "Köfte so zeleninou (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/76069/najchutnejsie-turecke-fasirky-kofte-videorecept/",
+          "title": "Turecké fašírky Köfte, VIDEORECEPT | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Kofta z mletého mäsa s kuskusom, jogurtovou omáčkou a šalátom prináša orientálnu chuť z bežných surovín."
+    },
+    {
+      "id": "modern_pasta_bake_beef",
+      "display_name": "Zapekané cestoviny s mletým mäsom",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/81552/jednoduche-zapekane-cestoviny-s-mletym-masom-skvely-obed-hotovy-behom-par-minut/",
+          "title": "Jednoduché zapekané cestoviny s mletým mäsom: Skvelý obed hotový behom pár minút! | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/pastitsio-zapekane-makarony-s-mletym-masom/92003-recept.html",
+          "title": "Pastitsio - zapekané makaróny s mletým mäsom - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Zapekané cestoviny s mletým mäsom v paradajkovej omáčke sú šťavnaté rodinné jedlo, ktoré sa dá pripraviť aj na viac dní."
+    },
+    {
+      "id": "modern_chicken_noodle_soup_asian",
+      "display_name": "Kuracia polievka s rezancami a zázvorom",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "high_protein"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/28335/cinska-zeleninova-polievka-s-kuracinou/",
+          "title": "Čínska zeleninová polievka s kuracinou | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/pho-ga/43725-recept.html",
+          "title": "Pho Ga - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/70025/videorecept-vietnamska-pho-ga-kuracia-polievka-s-vajickom-na-makko/",
+          "title": "VIDEORECEPT: Vietnamská PHO GA (kuracia polievka) s vajíčkom na mäkko | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Kuracia polievka so zázvorom, rezancami a vajcom na hniličku je hrejivé a sýte jedlo s vysokým obsahom bielkovín."
+    },
+    {
+      "id": "modern_stuffed_potatoes_ham",
+      "display_name": "Plnené zemiaky so šunkou a syrom",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/pecene-plnene-zemiaky/19657-recept.html",
+          "title": "Pečené plnené zemiaky - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/16064/plnene-pecene-zemiaky/",
+          "title": "Plnené pečené zemiaky | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Pečené zemiaky plnené šunkou, kyslou smotanou a syrom so zeleninovým šalátom sú jednoduchá a obľúbená domáca večera."
+    },
+    {
+      "id": "modern_chicken_corn_rice",
+      "display_name": "Kuracie s kukuricou a ryžou z jedného hrnca",
+      "editorial_lane": "modern_family",
+      "expected_modes": [
+        "standard",
+        "high_protein"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/panvicove-kuracie-rizoto-fotorecept/38489-recept.html",
+          "title": "Panvicove kuracie rizoto (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/39431/kuracie-rizoto-so-zeleninou/",
+          "title": "Kuracie rizoto so zeleninou | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Kuracie s kukuricou a ryžou z jedného hrnca je rýchle a šťavnaté jedlo, ktoré chutí deťom aj dospelým."
+    },
+    {
+      "id": "modern_pork_goulash_noodles",
+      "display_name": "Bravčový guláš s rezancami",
+      "editorial_lane": "slovak_classic",
+      "expected_modes": [
+        "standard"
+      ],
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/13237/bravcovy-gulas-s-cestovinami/",
+          "title": "Bravčový guláš s cestovinami | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/bravcovy-gulas/1253-recept.html",
+          "title": "Bravčový guláš - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ],
+      "selection_reason": "Bravčový guláš s rezancami je obľúbený domáci guláš z pliecka, ktorý sa na Slovensku často podáva aj s rezancami."
     }
   ]
 }

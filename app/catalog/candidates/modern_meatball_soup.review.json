@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "43c6ed0ea7a34b73816b73f332cbfaaa48c168c1f6b11ac44dfc0e4baa726024",
+  "promoted_to": "06-soup-salad.json",
+  "recipe_ids": [
+    "modern_meatball_soup"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

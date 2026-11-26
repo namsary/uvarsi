@@ -1,0 +1,50 @@
+{
+  "recipes": [
+    {
+      "id": "modern_pork_sweet_sour_rice",
+      "version": 2,
+      "active": true,
+      "name_template": "Sladkokyslé bravčové s ryžou",
+      "family": "modern_pork_sweet_sour_rice",
+      "method": "pan",
+      "minutes": 50,
+      "modes": ["standard"],
+      "equipment": ["hrniec", "veľká panvica", "sitko", "miska", "malá miska", "tanier", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "pork", "role": "protein", "candidates": ["pork_loin"], "amount_per_adult": "150", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na kúsky veľké asi 2 cm"},
+        {"key": "flour", "role": "starch", "candidates": ["wheat_flour"], "amount_per_adult": "10", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "rice", "role": "starch", "candidates": ["rice"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "140"},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na kúsky veľké asi 2 cm"},
+        {"key": "carrot", "role": "vegetable", "candidates": ["carrot"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na tenké kolieska"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "na väčšie kúsky"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "paste", "role": "vegetable", "candidates": ["tomato_paste"], "amount_per_adult": "25", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null, "water_ml_per_adult": "100"},
+        {"key": "sugar", "role": "seasoning", "candidates": ["sugar"], "amount_per_adult": "12", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "vinegar", "role": "seasoning", "candidates": ["apple_cider_vinegar"], "amount_per_adult": "15", "unit": "ml", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "soy", "role": "seasoning", "candidates": ["soy_sauce"], "amount_per_adult": "15", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "15", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Prepláchni {rice.amount} {rice.name} v sitku studenou vodou. Vsyp ryžu do hrnca. Prilej {rice.water} vody, ľahko ju osoľ, prikry hrniec a priveď ho na strednom ohni do varu. Potom stíš oheň a var ryžu pod pokrievkou na miernom ohni 15 minút, kým zmäkne a vsiakne vodu.", "requires": ["rice:raw", "hrniec:free", "sitko:free"], "produces": ["rice:cooked", "hrniec:occupied", "sitko:free"]},
+        {"text": "Nakrájaj {pork.amount} {pork.name} na kúsky veľké asi 2 cm a ľahko ich osoľ. Vsyp {flour.amount} {flour.name} do misky. Obaľ v nej kúsky mäsa a prebytočnú múku otras.", "requires": ["pork:raw", "flour:raw", "miska:free"], "produces": ["pork:coated", "flour:coating", "miska:occupied"]},
+        {"text": "Nakrájaj {pepper.amount} {pepper.name} na kúsky veľké asi 2 cm, {carrot.amount} {carrot.name} na tenké kolieska, {onion.amount} {onion.name} na väčšie kúsky a {garlic.amount} {garlic.name} najemno.", "requires": ["pepper:raw", "carrot:raw", "onion:raw", "garlic:raw"], "produces": ["pepper:cut", "carrot:cut", "onion:cut", "garlic:cut"]},
+        {"text": "Premiešaj v malej miske {paste.amount} {paste.name}, {sugar.amount} {sugar.name}, {vinegar.amount} {vinegar.name}, {soy.amount} {soy.name} a {paste.water} vody, kým sa cukor rozpustí.", "requires": ["paste:raw", "sugar:raw", "vinegar:raw", "soy:raw", "mala_miska:free"], "produces": ["paste:sauce", "sugar:sauce", "vinegar:sauce", "soy:sauce", "mala_miska:occupied"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na silnom ohni 2 minúty, kým sa začne lesknúť. Opekaj bravčové karé vo veľkej panvici na silnom ohni 4 minúty, kým bude zo všetkých strán zlatisté. Pri väčšej dávke mäso opekaj po častiach, aby sa nedusilo. Vyber ho na tanier.", "requires": ["oil:raw", "pork:coated", "flour:coating", "velka_panvica:free", "tanier:free", "miska:occupied"], "produces": ["oil:used", "pork:browned", "flour:cooked", "velka_panvica:occupied", "tanier:occupied", "miska:free"]},
+        {"text": "Opekaj mrkvu, papriku a cibuľu v tej istej panvici na silnom ohni 4 minúty, kým trochu zmäknú, ale ostanú chrumkavé. Pridaj cesnak do panvice. Opekaj cesnak so zeleninou na strednom ohni 1 minútu, kým zavonia.", "requires": ["carrot:cut", "pepper:cut", "onion:cut", "garlic:cut", "oil:used", "velka_panvica:occupied"], "produces": ["carrot:cooked", "pepper:cooked", "onion:cooked", "garlic:cooked"]},
+        {"text": "Vráť bravčové karé do panvice. Vylej k nemu sladkokyslú omáčku z misky. Var bravčové karé so zeleninou v omáčke vo veľkej panvici na miernom ohni 4 minúty, kým omáčka zhustne, jemne bublá a mäso v strede nebude ružové.", "requires": ["paste:sauce", "sugar:sauce", "vinegar:sauce", "soy:sauce", "pork:browned", "carrot:cooked", "velka_panvica:occupied", "tanier:occupied", "mala_miska:occupied"], "produces": ["paste:cooked", "sugar:cooked", "vinegar:cooked", "soy:cooked", "pork:cooked", "tanier:free", "mala_miska:free"]},
+        {"text": "Dochuť omáčku soľou. Rozdeľ ryžu a sladkokyslé bravčové na {portions} porcií a podávaj.", "requires": ["rice:cooked", "pork:cooked", "flour:cooked", "pepper:cooked", "carrot:cooked", "onion:cooked", "garlic:cooked", "paste:cooked", "sugar:cooked", "vinegar:cooked", "soy:cooked", "oil:used", "hrniec:occupied", "velka_panvica:occupied"], "produces": ["rice:served", "pork:served", "flour:served", "pepper:served", "carrot:served", "onion:served", "garlic:served", "paste:served", "sugar:served", "vinegar:served", "soy:served", "oil:served", "hrniec:free", "velka_panvica:free"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Mäso s omáčkou a ryžu rozdeľ oddelene do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní. Omáčku prehrej s lyžicou vody, kým začne bublať, ryžu prehrej prikrytú."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "modern_pork_sweet_sour_rice",
+    "editorial_lane": "modern_family",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/sladkokysle-maso-podla-kristiny-tran-videorecept/82424-recept.html", "title": "Sladkokyslé mäso podľa Kristíny Tran (videorecept) - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/10951/masko-na-sladkokysly-sposob/", "title": "Mäsko na sladkokyslý spôsob | Dobruchut.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

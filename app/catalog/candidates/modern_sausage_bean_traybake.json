@@ -1,0 +1,49 @@
+{
+  "recipes": [
+    {
+      "id": "modern_sausage_bean_traybake",
+      "version": 2,
+      "active": true,
+      "name_template": "Klobása s fazuľou z jedného plechu",
+      "family": "modern_sausage_bean_traybake",
+      "method": "oven",
+      "minutes": 60,
+      "modes": ["standard"],
+      "equipment": ["veľký pekáč", "sitko", "miska", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "sausage", "role": "protein", "candidates": ["smoked_sausage"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na kolieska"},
+        {"key": "beans", "role": "protein", "candidates": ["white_beans_canned"], "amount_per_adult": "120", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "potato", "role": "starch", "candidates": ["potato"], "amount_per_adult": "220", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na kocky veľké asi 2 cm"},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na väčšie kúsky"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "na mesiačiky"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "paste", "role": "vegetable", "candidates": ["tomato_paste"], "amount_per_adult": "25", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null, "water_ml_per_adult": "100"},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "2", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "marjoram", "role": "seasoning", "candidates": ["marjoram"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Predhrej rúru na 200 °C.", "requires": ["velky_pekac:free"], "produces": ["velky_pekac:ready"]},
+        {"text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich na kocky veľké asi 2 cm. Nakrájaj {pepper.amount} {pepper.name} na väčšie kúsky, {onion.amount} {onion.name} na mesiačiky, {garlic.amount} {garlic.name} najemno a {parsley.amount} {parsley.name} nadrobno.", "requires": ["potato:raw", "pepper:raw", "onion:raw", "garlic:raw", "parsley:raw"], "produces": ["potato:cut", "pepper:cut", "onion:cut", "garlic:cut", "parsley:cut"]},
+        {"text": "Nalej {oil.amount} {oil.name} do veľkého pekáča. Vlož zemiaky, papriku a cibuľu do pekáča, osoľ ich a premiešaj, aby boli obalené v oleji. Pri väčšej dávke rozlož zeleninu do dvoch pekáčov, aby ležala v jednej vrstve. Peč zemiaky so zeleninou v rúre pri 200 °C 25 minút, kým budú na hranách zlatisté.", "requires": ["oil:raw", "potato:cut", "pepper:cut", "onion:cut", "velky_pekac:ready"], "produces": ["oil:used", "potato:roasted", "pepper:roasted", "onion:roasted", "velky_pekac:occupied"]},
+        {"text": "Nakrájaj {sausage.amount} {sausage.name} na kolieska hrubé asi 1 cm. Sceď {beans.amount} {beans.name} cez sitko, prepláchni ju studenou vodou a nechaj odkvapkať.", "requires": ["sausage:raw", "beans:raw", "sitko:free"], "produces": ["sausage:cut", "beans:drained", "sitko:free"]},
+        {"text": "Premiešaj v miske {paste.amount} {paste.name}, {paprika.amount} {paprika.name}, {marjoram.amount} {marjoram.name}, cesnak a {paste.water} vody.", "requires": ["paste:raw", "paprika:raw", "marjoram:raw", "garlic:cut", "miska:free"], "produces": ["paste:sauce", "paprika:sauce", "marjoram:sauce", "garlic:sauce", "miska:occupied"]},
+        {"text": "Vyber pekáč z rúry a pridaj údenú klobásu a bielu fazuľu do pekáča. Polej všetko paradajkovou zmesou z misky a premiešaj. Peč údenú klobásu s fazuľou a zemiakmi v rúre pri 200 °C 15 minút, kým omáčka bublá a klobása je na okrajoch chrumkavá.", "requires": ["sausage:cut", "beans:drained", "paste:sauce", "paprika:sauce", "marjoram:sauce", "garlic:sauce", "potato:roasted", "velky_pekac:occupied", "miska:occupied"], "produces": ["sausage:cooked", "beans:cooked", "paste:cooked", "paprika:cooked", "marjoram:cooked", "garlic:cooked", "potato:cooked", "miska:free"]},
+        {"text": "Dochuť jedlo soľou a čiernym korením. Rozdeľ klobásu s fazuľou a zemiakmi na {portions} porcií, navrch rozsyp petržlenovú vňať a podávaj.", "requires": ["sausage:cooked", "beans:cooked", "potato:cooked", "pepper:roasted", "onion:roasted", "garlic:cooked", "paste:cooked", "paprika:cooked", "marjoram:cooked", "parsley:cut", "oil:used", "velky_pekac:occupied"], "produces": ["sausage:served", "beans:served", "potato:served", "pepper:served", "onion:served", "garlic:served", "paste:served", "paprika:served", "marjoram:served", "parsley:served", "oil:served", "velky_pekac:free"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Jedlo nechaj vychladnúť najviac 2 hodiny, rozdeľ ho do plytkých nádob a odlož do chladničky. Zjedz ho do 3 dní. Prehrej ho v rúre pri 180 °C alebo v panvici s lyžicou vody, kým bude horúce."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "modern_sausage_bean_traybake",
+    "editorial_lane": "modern_family",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/fazula-so-zeleninou-a-klobaskami/4167-recept.html", "title": "Fazuľa so zeleninou a klobáskami - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/gravce-tavce-zapekana-biela-fazula-fotorecept/54853-recept.html", "title": "Gravče tavče - zapekaná biela fazuľa (fotorecept) - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/2666/fazula-na-husto-s-opecenou-klobaskou/", "title": "Fazuľa na husto s opečenou klobáskou | Dobruchut.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

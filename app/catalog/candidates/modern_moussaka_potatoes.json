@@ -1,0 +1,50 @@
+{
+  "recipes": [
+    {
+      "id": "modern_moussaka_potatoes",
+      "version": 2,
+      "active": true,
+      "name_template": "Musaka so zemiakmi a mletým mäsom",
+      "family": "modern_moussaka_potatoes",
+      "method": "oven",
+      "minutes": 95,
+      "modes": ["standard"],
+      "equipment": ["veľká panvica", "pekáč", "miska", "nôž", "doska na krájanie", "alobal"],
+      "slots": [
+        {"key": "pork", "role": "protein", "candidates": ["pork_mince"], "amount_per_adult": "120", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "potato", "role": "starch", "candidates": ["potato"], "amount_per_adult": "250", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na kocky veľké asi 1,5 cm", "water_ml_per_adult": "120"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "thyme", "role": "seasoning", "candidates": ["thyme"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "yogurt", "role": "dairy", "candidates": ["plain_yogurt"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "egg", "role": "protein", "candidates": ["egg"], "amount_per_adult": "0.5", "unit": "piece", "child_factor": "0.75", "required": true, "use": "addition", "cut": null},
+        {"key": "flour", "role": "starch", "candidates": ["wheat_flour"], "amount_per_adult": "8", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Predhrej rúru na 200 °C.", "requires": ["pekac:free"], "produces": ["pekac:ready"]},
+        {"text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich na kocky veľké asi 1,5 cm. Nakrájaj {onion.amount} {onion.name} nadrobno, {garlic.amount} {garlic.name} najemno, {tomato.amount} {tomato.name} na malé kocky a {parsley.amount} {parsley.name} nadrobno.", "requires": ["potato:raw", "onion:raw", "garlic:raw", "tomato:raw", "parsley:raw"], "produces": ["potato:cut", "onion:cut", "garlic:cut", "tomato:cut", "parsley:cut"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu vo veľkej panvici na strednom ohni 5 minút, kým zmäkne. Pridaj {pork.amount} {pork.name} a cesnak do panvice. Opekaj mleté bravčové mäso s cibuľou na strednom ohni 7 minút, kým sa rozdrobí a bude zlatisté. Pri väčšej dávke mäso opekaj po častiach.", "requires": ["oil:raw", "onion:cut", "pork:raw", "garlic:cut", "velka_panvica:free"], "produces": ["oil:used", "onion:cooked", "pork:browned", "garlic:cooked", "velka_panvica:occupied"]},
+        {"text": "Odstav panvicu z ohňa. Prisyp {paprika.amount} {paprika.name} a {thyme.amount} {thyme.name} a premiešaj. Vmiešaj paradajky, zemiaky a trochu soli.", "requires": ["paprika:raw", "thyme:raw", "tomato:cut", "potato:cut", "pork:browned", "velka_panvica:occupied"], "produces": ["paprika:cooked", "thyme:cooked", "tomato:mixed", "potato:mixed"]},
+        {"text": "Rozlož zemiaky s mäsom v pekáči do rovnomernej vrstvy. Prilej {potato.water} vody. Prikry pekáč alobalom. Pri väčšej dávke použi dva pekáče. Peč zemiaky s mäsom v rúre pri 200 °C 40 minút, kým zemiaky zmäknú.", "requires": ["potato:mixed", "pork:browned", "onion:cooked", "garlic:cooked", "tomato:mixed", "paprika:cooked", "thyme:cooked", "oil:used", "pekac:ready", "alobal:free", "velka_panvica:occupied"], "produces": ["potato:baked", "pork:baked", "onion:baked", "garlic:baked", "tomato:baked", "paprika:baked", "thyme:baked", "oil:baked", "pekac:occupied", "alobal:used", "velka_panvica:free"]},
+        {"text": "Rozšľahaj v miske {egg.amount} {egg.name}, {yogurt.amount} {yogurt.name}, {flour.amount} {flour.name} a trochu soli dohladka.", "requires": ["egg:raw", "yogurt:raw", "flour:raw", "miska:free"], "produces": ["egg:topping", "yogurt:topping", "flour:topping", "miska:occupied"]},
+        {"text": "Odokry pekáč a polej zemiaky jogurtovou zálievkou. Peč zemiaky so zálievkou odokryté v rúre pri 200 °C 15 minút, kým zálievka stuhne a bude zlatistá.", "requires": ["potato:baked", "egg:topping", "yogurt:topping", "flour:topping", "pekac:occupied", "miska:occupied", "alobal:used"], "produces": ["potato:finished", "egg:baked", "yogurt:baked", "flour:baked", "miska:free", "alobal:free"]},
+        {"text": "Nechaj musaku 10 minút odpočívať, aby sa dala krájať. Rozdeľ ju na {portions} porcií, navrch rozsyp petržlenovú vňať a podávaj.", "requires": ["potato:finished", "pork:baked", "onion:baked", "garlic:baked", "tomato:baked", "paprika:baked", "thyme:baked", "oil:baked", "egg:baked", "yogurt:baked", "flour:baked", "parsley:cut", "pekac:occupied"], "produces": ["potato:served", "pork:served", "onion:served", "garlic:served", "tomato:served", "paprika:served", "thyme:served", "oil:served", "egg:served", "yogurt:served", "flour:served", "parsley:served", "pekac:free"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Musaku nechaj vychladnúť najviac 2 hodiny, nakrájaj ju na porcie, ulož do uzavretých nádob a odlož do chladničky. Zjedz ju do 3 dní. Prehrej ju prikrytú v rúre pri 180 °C asi 15 minút, kým bude horúca."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "modern_moussaka_potatoes",
+    "editorial_lane": "modern_family",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/bulharska-musaka/76905-recept.html", "title": "Bulharská musaka - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/11567/musaka/", "title": "Musaka | Dobruchut.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

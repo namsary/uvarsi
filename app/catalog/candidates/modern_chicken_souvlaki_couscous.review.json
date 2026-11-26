@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "acba571ff4ebe74ec946a82769709b71ad1208ad6afcfb7bc3e9032e800647f6",
+  "promoted_to": "01-pan.json",
+  "recipe_ids": [
+    "modern_chicken_souvlaki_couscous"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

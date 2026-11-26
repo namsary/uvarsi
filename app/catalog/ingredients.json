@@ -2041,6 +2041,40 @@
         "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 171533, Turkey, retail parts, thigh, meat and skin, raw; 80% edible yield after bone; https://fdc.nal.usda.gov/download-datasets/",
         "verified_on": "2026-11-26"
       }
+    },
+    {
+      "id": "ginger",
+      "name": "zázvor",
+      "synonyms": ["čerstvý zázvor", "zázvor čerstvý", "zázvorový koreň", "koreň zázvoru"],
+      "category": "zelenina",
+      "roles": ["aromatic", "seasoning"],
+      "diet_tags": ["vegetarian", "vegan"],
+      "allergens": [],
+      "edible_ratio": "0.9",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "80", "protein_g": "1.82", "fat_g": "0.75", "carbs_g": "17.77",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 169231, Ginger root, raw; 90% edible yield after peeling; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
+    },
+    {
+      "id": "peanut_butter",
+      "name": "arašidový krém",
+      "synonyms": ["arašidové maslo", "jemné arašidové maslo", "arašidové maslo jemné", "arašidový krém jemný", "jemný arašidový krém", "krémové arašidové maslo"],
+      "category": "rastlinné výrobky",
+      "roles": ["protein", "fat"],
+      "diet_tags": ["vegetarian", "vegan"],
+      "allergens": ["peanuts"],
+      "edible_ratio": "1",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "598", "protein_g": "22.21", "fat_g": "51.36", "carbs_g": "22.31",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 172470, Peanut butter, smooth style, without salt; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
     }
   ]
 }

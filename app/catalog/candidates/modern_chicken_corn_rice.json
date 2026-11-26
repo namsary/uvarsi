@@ -1,0 +1,47 @@
+{
+  "recipes": [
+    {
+      "id": "modern_chicken_corn_rice",
+      "version": 2,
+      "active": true,
+      "name_template": "Kuracie s kukuricou a ryžou z jedného hrnca",
+      "family": "modern_chicken_corn_rice",
+      "method": "one_pot",
+      "minutes": 50,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["veľký hrniec s pokrievkou", "sitko", "tanier", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "chicken", "role": "protein", "candidates": ["chicken_breast"], "amount_per_adult": "170", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na kocky veľké asi 2,5 cm"},
+        {"key": "rice", "role": "starch", "candidates": ["rice"], "amount_per_adult": "75", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "150"},
+        {"key": "corn", "role": "vegetable", "candidates": ["sweet_corn"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "50", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "2", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nakrájaj {chicken.amount} {chicken.name} na kocky veľké asi 2,5 cm a ľahko ich osoľ. Nakrájaj {pepper.amount} {pepper.name} na malé kocky, {onion.amount} {onion.name} nadrobno, {garlic.amount} {garlic.name} najemno a {parsley.amount} {parsley.name} nadrobno.", "requires": ["chicken:raw", "pepper:raw", "onion:raw", "garlic:raw", "parsley:raw"], "produces": ["chicken:cut", "pepper:cut", "onion:cut", "garlic:cut", "parsley:cut"]},
+        {"text": "Prepláchni {rice.amount} {rice.name} v sitku studenou vodou a nechaj ju odkvapkať. Sceď {corn.amount} {corn.name} cez sitko.", "requires": ["rice:raw", "corn:raw", "sitko:free"], "produces": ["rice:rinsed", "corn:drained", "sitko:free"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj kuracie prsia vo veľkom hrnci na strednom ohni 4 minúty, kým budú na povrchu zlatisté. Pri väčšej dávke ich opekaj po častiach. Vyber mäso na tanier, v strede ešte nemusí byť hotové.", "requires": ["oil:raw", "chicken:cut", "velky_hrniec_s_pokrievkou:free", "tanier:free"], "produces": ["oil:used", "chicken:browned", "velky_hrniec_s_pokrievkou:occupied", "tanier:occupied"]},
+        {"text": "Opekaj cibuľu a papriku v tom istom hrnci na strednom ohni 4 minúty, kým zmäknú. Vmiešaj cesnak do hrnca.", "requires": ["onion:cut", "pepper:cut", "garlic:cut", "oil:used", "velky_hrniec_s_pokrievkou:occupied"], "produces": ["onion:cooked", "pepper:cooked", "garlic:cooked"]},
+        {"text": "Odstav hrniec z ohňa. Prisyp {paprika.amount} {paprika.name} a premiešaj. Vsyp ryžu do hrnca. Premiešaj ju so zeleninou, aby sa zrnká obalili tukom.", "requires": ["paprika:raw", "rice:rinsed", "onion:cooked", "velky_hrniec_s_pokrievkou:occupied"], "produces": ["paprika:cooked", "rice:coated"]},
+        {"text": "Prilej {rice.water} vody. Vodu ľahko osoľ. Priveď ryžu so zeleninou vo veľkom hrnci na silnom ohni do varu, kým začne bublať. Potom stíš oheň, prikry hrniec a var ryžu na miernom ohni 10 minút.", "requires": ["rice:coated", "velky_hrniec_s_pokrievkou:occupied"], "produces": ["rice:simmering"]},
+        {"text": "Pridaj kuracie prsia a kukuricu do hrnca. Prikry hrniec a var kuracie prsia s ryžou vo veľkom hrnci na miernom ohni ešte 8 minút, kým ryža zmäkne, vsiakne vodu a mäso v strede nebude ružové.", "requires": ["chicken:browned", "corn:drained", "rice:simmering", "velky_hrniec_s_pokrievkou:occupied", "tanier:occupied"], "produces": ["chicken:cooked", "corn:cooked", "rice:cooked", "tanier:free"]},
+        {"text": "Odstav hrniec z ohňa a nechaj jedlo prikryté 5 minút dôjsť. Prehrab ho vidličkou a dochuť soľou a čiernym korením. Rozdeľ ho na {portions} porcií, navrch rozsyp petržlenovú vňať a podávaj.", "requires": ["chicken:cooked", "rice:cooked", "corn:cooked", "pepper:cooked", "onion:cooked", "garlic:cooked", "paprika:cooked", "oil:used", "parsley:cut", "velky_hrniec_s_pokrievkou:occupied"], "produces": ["chicken:served", "rice:served", "corn:served", "pepper:served", "onion:served", "garlic:served", "paprika:served", "oil:served", "parsley:served", "velky_hrniec_s_pokrievkou:free"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Jedlo rozdeľ do plytkých nádob a najneskôr do 2 hodín ho odlož do chladničky. Zjedz ho do 3 dní. Prehrej ho prikryté s lyžicou vody, kým bude horúce."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "modern_chicken_corn_rice",
+    "editorial_lane": "modern_family",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/panvicove-kuracie-rizoto-fotorecept/38489-recept.html", "title": "Panvicove kuracie rizoto (fotorecept) - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/39431/kuracie-rizoto-so-zeleninou/", "title": "Kuracie rizoto so zeleninou | Dobruchut.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

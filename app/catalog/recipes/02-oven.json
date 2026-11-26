@@ -10353,6 +10353,2783 @@
         "refrigerated_days": 3,
         "instruction": "Mäso odobraté od kosti, zemiaky a výpek rozdeľ do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní a porciu prehrej iba raz, prikrytú a s lyžicou výpeku, kým bude celá horúca."
       }
+    },
+    {
+      "id": "modern_chicken_enchiladas",
+      "version": 2,
+      "active": true,
+      "name_template": "Kuracie enchiladas s fazuľou",
+      "family": "modern_chicken_enchiladas",
+      "method": "oven",
+      "minutes": 60,
+      "modes": [
+        "standard",
+        "high_protein"
+      ],
+      "equipment": [
+        "hrniec",
+        "veľká panvica",
+        "pekáč",
+        "sitko",
+        "nôž",
+        "doska na krájanie",
+        "strúhadlo"
+      ],
+      "slots": [
+        {
+          "key": "chicken",
+          "role": "protein",
+          "candidates": [
+            "chicken_breast"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na menšie kúsky"
+        },
+        {
+          "key": "tortilla",
+          "role": "starch",
+          "candidates": [
+            "tortilla"
+          ],
+          "amount_per_adult": "2",
+          "unit": "piece",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "beans",
+          "role": "protein",
+          "candidates": [
+            "beans_canned"
+          ],
+          "amount_per_adult": "70",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "25",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null,
+          "water_ml_per_adult": "80"
+        },
+        {
+          "key": "pepper",
+          "role": "vegetable",
+          "candidates": [
+            "bell_pepper"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "50",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "cheese",
+          "role": "dairy",
+          "candidates": [
+            "hard_cheese"
+          ],
+          "amount_per_adult": "25",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "nahrubo nastrúhaný"
+        },
+        {
+          "key": "cumin",
+          "role": "seasoning",
+          "candidates": [
+            "cumin"
+          ],
+          "amount_per_adult": "1",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oregano",
+          "role": "seasoning",
+          "candidates": [
+            "oregano"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "2",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "chili",
+          "role": "seasoning",
+          "candidates": [
+            "chili_powder"
+          ],
+          "amount_per_adult": "0.3",
+          "unit": "g",
+          "child_factor": "0.3",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "8",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "sour",
+          "role": "dairy",
+          "candidates": [
+            "sour_cream"
+          ],
+          "amount_per_adult": "25",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Sceď {beans.amount} {beans.name} cez sitko, prepláchni ju studenou vodou a nechaj odkvapkať.",
+          "requires": [
+            "beans:raw",
+            "sitko:free"
+          ],
+          "produces": [
+            "beans:drained",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Nakrájaj {chicken.amount} {chicken.name} na menšie kúsky, {pepper.amount} {pepper.name} a {tomato.amount} {tomato.name} na malé kocky, {onion.amount} {onion.name} nadrobno a {garlic.amount} {garlic.name} najemno. Nakrájaj {cheese.amount} {cheese.name} na kúsky a nastrúhaj ho nahrubo.",
+          "requires": [
+            "chicken:raw",
+            "pepper:raw",
+            "tomato:raw",
+            "onion:raw",
+            "garlic:raw",
+            "cheese:raw"
+          ],
+          "produces": [
+            "chicken:cut",
+            "pepper:cut",
+            "tomato:cut",
+            "onion:cut",
+            "garlic:cut",
+            "cheese:grated"
+          ]
+        },
+        {
+          "text": "Vlož paradajky do hrnca. Pridaj {paste.amount} {paste.name}, {cumin.amount} {cumin.name} a {oregano.amount} {oregano.name} a prilej {paste.water} vody. Var paradajky v hrnci na miernom ohni 10 minút, kým zmäknú a omáčka jemne bublá. Odstav hrniec z ohňa a vmiešaj {paprika.amount} {paprika.name} a {chili.amount} {chili.name}. Omáčku osoľ.",
+          "requires": [
+            "tomato:cut",
+            "paste:raw",
+            "cumin:raw",
+            "oregano:raw",
+            "paprika:raw",
+            "chili:raw",
+            "hrniec:free"
+          ],
+          "produces": [
+            "tomato:sauce",
+            "paste:sauce",
+            "cumin:sauce",
+            "oregano:sauce",
+            "paprika:sauce",
+            "chili:sauce",
+            "hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Predhrej rúru na 200 °C.",
+          "requires": [
+            "pekac:free"
+          ],
+          "produces": [
+            "pekac:ready"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu a papriku vo veľkej panvici na strednom ohni 4 minúty, kým zmäknú.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "pepper:cut",
+            "velka_panvica:free"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "pepper:cooked",
+            "velka_panvica:occupied"
+          ]
+        },
+        {
+          "text": "Pridaj kuracie prsia a cesnak do panvice. Opekaj kuracie prsia so zeleninou vo veľkej panvici na strednom ohni 6 minút, kým budú zo všetkých strán zlatisté a v strede nebudú ružové. Pri väčšej dávke mäso opekaj po častiach.",
+          "requires": [
+            "chicken:cut",
+            "garlic:cut",
+            "onion:cooked",
+            "velka_panvica:occupied"
+          ],
+          "produces": [
+            "chicken:cooked",
+            "garlic:cooked"
+          ]
+        },
+        {
+          "text": "Vmiešaj červenú fazuľu do panvice. Primiešaj tretinu paradajkovej omáčky z hrnca. Zohrievaj kuracie prsia s fazuľou vo veľkej panvici na miernom ohni 2 minúty, kým zmes začne jemne bublať.",
+          "requires": [
+            "beans:drained",
+            "chicken:cooked",
+            "tomato:sauce",
+            "velka_panvica:occupied"
+          ],
+          "produces": [
+            "beans:filling",
+            "chicken:filling"
+          ]
+        },
+        {
+          "text": "Rozlož na pracovnú dosku prvú {tortilla.amount} {tortilla.name}. Daj na ňu rovnaký diel kuracej plnky, pevne ju zroluj a polož spojom nadol do pekáča. Rovnako naplň všetky tortilly a ukladaj ich tesne vedľa seba. Polej tortilly zvyšnou paradajkovou omáčkou tak, aby boli aj okraje pokryté. Navrch rozsyp tvrdý syr.",
+          "requires": [
+            "tortilla:raw",
+            "beans:filling",
+            "chicken:filling",
+            "onion:cooked",
+            "pepper:cooked",
+            "garlic:cooked",
+            "oil:used",
+            "tomato:sauce",
+            "paste:sauce",
+            "cumin:sauce",
+            "oregano:sauce",
+            "paprika:sauce",
+            "chili:sauce",
+            "cheese:grated",
+            "pekac:ready",
+            "hrniec:occupied",
+            "velka_panvica:occupied"
+          ],
+          "produces": [
+            "tortilla:assembled",
+            "beans:assembled",
+            "chicken:assembled",
+            "onion:assembled",
+            "pepper:assembled",
+            "garlic:assembled",
+            "oil:assembled",
+            "tomato:assembled",
+            "paste:assembled",
+            "cumin:assembled",
+            "oregano:assembled",
+            "paprika:assembled",
+            "chili:assembled",
+            "cheese:assembled",
+            "pekac:occupied",
+            "hrniec:free",
+            "velka_panvica:free"
+          ]
+        },
+        {
+          "text": "Peč tortilly v pekáči v rúre pri 200 °C 20 minút, kým sa syr roztopí, bude zlatistý a omáčka na okrajoch bublá. Pri väčšej dávke použi dva pekáče.",
+          "requires": [
+            "tortilla:assembled",
+            "pekac:occupied"
+          ],
+          "produces": [
+            "tortilla:baked"
+          ]
+        },
+        {
+          "text": "Nechaj enchiladas 5 minút postáť. Rozdeľ ich na {portions} porcií. Navrch daj {sour.amount} {sour.name} a podávaj.",
+          "requires": [
+            "tortilla:baked",
+            "beans:assembled",
+            "chicken:assembled",
+            "onion:assembled",
+            "pepper:assembled",
+            "garlic:assembled",
+            "oil:assembled",
+            "tomato:assembled",
+            "paste:assembled",
+            "cumin:assembled",
+            "oregano:assembled",
+            "paprika:assembled",
+            "chili:assembled",
+            "cheese:assembled",
+            "sour:raw",
+            "pekac:occupied"
+          ],
+          "produces": [
+            "tortilla:served",
+            "beans:served",
+            "chicken:served",
+            "onion:served",
+            "pepper:served",
+            "garlic:served",
+            "oil:served",
+            "tomato:served",
+            "paste:served",
+            "cumin:served",
+            "oregano:served",
+            "paprika:served",
+            "chili:served",
+            "cheese:served",
+            "sour:served",
+            "pekac:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Upečené enchiladas nechaj vychladnúť najviac 2 hodiny, rozdeľ ich do plytkých nádob a odlož do chladničky. Zjedz ich do 3 dní. Prehrej ich prikryté v rúre pri 180 °C asi 15 minút, kým budú horúce, kyslú smotanu pridaj až na tanier."
+      }
+    },
+    {
+      "id": "modern_sausage_bean_traybake",
+      "version": 2,
+      "active": true,
+      "name_template": "Klobása s fazuľou z jedného plechu",
+      "family": "modern_sausage_bean_traybake",
+      "method": "oven",
+      "minutes": 60,
+      "modes": [
+        "standard"
+      ],
+      "equipment": [
+        "veľký pekáč",
+        "sitko",
+        "miska",
+        "nôž",
+        "doska na krájanie"
+      ],
+      "slots": [
+        {
+          "key": "sausage",
+          "role": "protein",
+          "candidates": [
+            "smoked_sausage"
+          ],
+          "amount_per_adult": "100",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na kolieska"
+        },
+        {
+          "key": "beans",
+          "role": "protein",
+          "candidates": [
+            "white_beans_canned"
+          ],
+          "amount_per_adult": "120",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "potato",
+          "role": "starch",
+          "candidates": [
+            "potato"
+          ],
+          "amount_per_adult": "220",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na kocky veľké asi 2 cm"
+        },
+        {
+          "key": "pepper",
+          "role": "vegetable",
+          "candidates": [
+            "bell_pepper"
+          ],
+          "amount_per_adult": "100",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na väčšie kúsky"
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "na mesiačiky"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "25",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null,
+          "water_ml_per_adult": "100"
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "2",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "marjoram",
+          "role": "seasoning",
+          "candidates": [
+            "marjoram"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "parsley",
+          "role": "seasoning",
+          "candidates": [
+            "parsley"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Predhrej rúru na 200 °C.",
+          "requires": [
+            "velky_pekac:free"
+          ],
+          "produces": [
+            "velky_pekac:ready"
+          ]
+        },
+        {
+          "text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich na kocky veľké asi 2 cm. Nakrájaj {pepper.amount} {pepper.name} na väčšie kúsky, {onion.amount} {onion.name} na mesiačiky, {garlic.amount} {garlic.name} najemno a {parsley.amount} {parsley.name} nadrobno.",
+          "requires": [
+            "potato:raw",
+            "pepper:raw",
+            "onion:raw",
+            "garlic:raw",
+            "parsley:raw"
+          ],
+          "produces": [
+            "potato:cut",
+            "pepper:cut",
+            "onion:cut",
+            "garlic:cut",
+            "parsley:cut"
+          ]
+        },
+        {
+          "text": "Nalej {oil.amount} {oil.name} do veľkého pekáča. Vlož zemiaky, papriku a cibuľu do pekáča, osoľ ich a premiešaj, aby boli obalené v oleji. Pri väčšej dávke rozlož zeleninu do dvoch pekáčov, aby ležala v jednej vrstve. Peč zemiaky so zeleninou v rúre pri 200 °C 25 minút, kým budú na hranách zlatisté.",
+          "requires": [
+            "oil:raw",
+            "potato:cut",
+            "pepper:cut",
+            "onion:cut",
+            "velky_pekac:ready"
+          ],
+          "produces": [
+            "oil:used",
+            "potato:roasted",
+            "pepper:roasted",
+            "onion:roasted",
+            "velky_pekac:occupied"
+          ]
+        },
+        {
+          "text": "Nakrájaj {sausage.amount} {sausage.name} na kolieska hrubé asi 1 cm. Sceď {beans.amount} {beans.name} cez sitko, prepláchni ju studenou vodou a nechaj odkvapkať.",
+          "requires": [
+            "sausage:raw",
+            "beans:raw",
+            "sitko:free"
+          ],
+          "produces": [
+            "sausage:cut",
+            "beans:drained",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Premiešaj v miske {paste.amount} {paste.name}, {paprika.amount} {paprika.name}, {marjoram.amount} {marjoram.name}, cesnak a {paste.water} vody.",
+          "requires": [
+            "paste:raw",
+            "paprika:raw",
+            "marjoram:raw",
+            "garlic:cut",
+            "miska:free"
+          ],
+          "produces": [
+            "paste:sauce",
+            "paprika:sauce",
+            "marjoram:sauce",
+            "garlic:sauce",
+            "miska:occupied"
+          ]
+        },
+        {
+          "text": "Vyber pekáč z rúry a pridaj údenú klobásu a bielu fazuľu do pekáča. Polej všetko paradajkovou zmesou z misky a premiešaj. Peč údenú klobásu s fazuľou a zemiakmi v rúre pri 200 °C 15 minút, kým omáčka bublá a klobása je na okrajoch chrumkavá.",
+          "requires": [
+            "sausage:cut",
+            "beans:drained",
+            "paste:sauce",
+            "paprika:sauce",
+            "marjoram:sauce",
+            "garlic:sauce",
+            "potato:roasted",
+            "velky_pekac:occupied",
+            "miska:occupied"
+          ],
+          "produces": [
+            "sausage:cooked",
+            "beans:cooked",
+            "paste:cooked",
+            "paprika:cooked",
+            "marjoram:cooked",
+            "garlic:cooked",
+            "potato:cooked",
+            "miska:free"
+          ]
+        },
+        {
+          "text": "Dochuť jedlo soľou a čiernym korením. Rozdeľ klobásu s fazuľou a zemiakmi na {portions} porcií, navrch rozsyp petržlenovú vňať a podávaj.",
+          "requires": [
+            "sausage:cooked",
+            "beans:cooked",
+            "potato:cooked",
+            "pepper:roasted",
+            "onion:roasted",
+            "garlic:cooked",
+            "paste:cooked",
+            "paprika:cooked",
+            "marjoram:cooked",
+            "parsley:cut",
+            "oil:used",
+            "velky_pekac:occupied"
+          ],
+          "produces": [
+            "sausage:served",
+            "beans:served",
+            "potato:served",
+            "pepper:served",
+            "onion:served",
+            "garlic:served",
+            "paste:served",
+            "paprika:served",
+            "marjoram:served",
+            "parsley:served",
+            "oil:served",
+            "velky_pekac:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Jedlo nechaj vychladnúť najviac 2 hodiny, rozdeľ ho do plytkých nádob a odlož do chladničky. Zjedz ho do 3 dní. Prehrej ho v rúre pri 180 °C alebo v panvici s lyžicou vody, kým bude horúce."
+      }
+    },
+    {
+      "id": "modern_moussaka_potatoes",
+      "version": 2,
+      "active": true,
+      "name_template": "Musaka so zemiakmi a mletým mäsom",
+      "family": "modern_moussaka_potatoes",
+      "method": "oven",
+      "minutes": 95,
+      "modes": [
+        "standard"
+      ],
+      "equipment": [
+        "veľká panvica",
+        "pekáč",
+        "miska",
+        "nôž",
+        "doska na krájanie",
+        "alobal"
+      ],
+      "slots": [
+        {
+          "key": "pork",
+          "role": "protein",
+          "candidates": [
+            "pork_mince"
+          ],
+          "amount_per_adult": "120",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "potato",
+          "role": "starch",
+          "candidates": [
+            "potato"
+          ],
+          "amount_per_adult": "250",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na kocky veľké asi 1,5 cm",
+          "water_ml_per_adult": "120"
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "100",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "thyme",
+          "role": "seasoning",
+          "candidates": [
+            "thyme"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "yogurt",
+          "role": "dairy",
+          "candidates": [
+            "plain_yogurt"
+          ],
+          "amount_per_adult": "70",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "egg",
+          "role": "protein",
+          "candidates": [
+            "egg"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "piece",
+          "child_factor": "0.75",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "flour",
+          "role": "starch",
+          "candidates": [
+            "wheat_flour"
+          ],
+          "amount_per_adult": "8",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "parsley",
+          "role": "seasoning",
+          "candidates": [
+            "parsley"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Predhrej rúru na 200 °C.",
+          "requires": [
+            "pekac:free"
+          ],
+          "produces": [
+            "pekac:ready"
+          ]
+        },
+        {
+          "text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich na kocky veľké asi 1,5 cm. Nakrájaj {onion.amount} {onion.name} nadrobno, {garlic.amount} {garlic.name} najemno, {tomato.amount} {tomato.name} na malé kocky a {parsley.amount} {parsley.name} nadrobno.",
+          "requires": [
+            "potato:raw",
+            "onion:raw",
+            "garlic:raw",
+            "tomato:raw",
+            "parsley:raw"
+          ],
+          "produces": [
+            "potato:cut",
+            "onion:cut",
+            "garlic:cut",
+            "tomato:cut",
+            "parsley:cut"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu vo veľkej panvici na strednom ohni 5 minút, kým zmäkne. Pridaj {pork.amount} {pork.name} a cesnak do panvice. Opekaj mleté bravčové mäso s cibuľou na strednom ohni 7 minút, kým sa rozdrobí a bude zlatisté. Pri väčšej dávke mäso opekaj po častiach.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "pork:raw",
+            "garlic:cut",
+            "velka_panvica:free"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "pork:browned",
+            "garlic:cooked",
+            "velka_panvica:occupied"
+          ]
+        },
+        {
+          "text": "Odstav panvicu z ohňa. Prisyp {paprika.amount} {paprika.name} a {thyme.amount} {thyme.name} a premiešaj. Vmiešaj paradajky, zemiaky a trochu soli.",
+          "requires": [
+            "paprika:raw",
+            "thyme:raw",
+            "tomato:cut",
+            "potato:cut",
+            "pork:browned",
+            "velka_panvica:occupied"
+          ],
+          "produces": [
+            "paprika:cooked",
+            "thyme:cooked",
+            "tomato:mixed",
+            "potato:mixed"
+          ]
+        },
+        {
+          "text": "Rozlož zemiaky s mäsom v pekáči do rovnomernej vrstvy. Prilej {potato.water} vody. Prikry pekáč alobalom. Pri väčšej dávke použi dva pekáče. Peč zemiaky s mäsom v rúre pri 200 °C 40 minút, kým zemiaky zmäknú.",
+          "requires": [
+            "potato:mixed",
+            "pork:browned",
+            "onion:cooked",
+            "garlic:cooked",
+            "tomato:mixed",
+            "paprika:cooked",
+            "thyme:cooked",
+            "oil:used",
+            "pekac:ready",
+            "alobal:free",
+            "velka_panvica:occupied"
+          ],
+          "produces": [
+            "potato:baked",
+            "pork:baked",
+            "onion:baked",
+            "garlic:baked",
+            "tomato:baked",
+            "paprika:baked",
+            "thyme:baked",
+            "oil:baked",
+            "pekac:occupied",
+            "alobal:used",
+            "velka_panvica:free"
+          ]
+        },
+        {
+          "text": "Rozšľahaj v miske {egg.amount} {egg.name}, {yogurt.amount} {yogurt.name}, {flour.amount} {flour.name} a trochu soli dohladka.",
+          "requires": [
+            "egg:raw",
+            "yogurt:raw",
+            "flour:raw",
+            "miska:free"
+          ],
+          "produces": [
+            "egg:topping",
+            "yogurt:topping",
+            "flour:topping",
+            "miska:occupied"
+          ]
+        },
+        {
+          "text": "Odokry pekáč a polej zemiaky jogurtovou zálievkou. Peč zemiaky so zálievkou odokryté v rúre pri 200 °C 15 minút, kým zálievka stuhne a bude zlatistá.",
+          "requires": [
+            "potato:baked",
+            "egg:topping",
+            "yogurt:topping",
+            "flour:topping",
+            "pekac:occupied",
+            "miska:occupied",
+            "alobal:used"
+          ],
+          "produces": [
+            "potato:finished",
+            "egg:baked",
+            "yogurt:baked",
+            "flour:baked",
+            "miska:free",
+            "alobal:free"
+          ]
+        },
+        {
+          "text": "Nechaj musaku 10 minút odpočívať, aby sa dala krájať. Rozdeľ ju na {portions} porcií, navrch rozsyp petržlenovú vňať a podávaj.",
+          "requires": [
+            "potato:finished",
+            "pork:baked",
+            "onion:baked",
+            "garlic:baked",
+            "tomato:baked",
+            "paprika:baked",
+            "thyme:baked",
+            "oil:baked",
+            "egg:baked",
+            "yogurt:baked",
+            "flour:baked",
+            "parsley:cut",
+            "pekac:occupied"
+          ],
+          "produces": [
+            "potato:served",
+            "pork:served",
+            "onion:served",
+            "garlic:served",
+            "tomato:served",
+            "paprika:served",
+            "thyme:served",
+            "oil:served",
+            "egg:served",
+            "yogurt:served",
+            "flour:served",
+            "parsley:served",
+            "pekac:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Musaku nechaj vychladnúť najviac 2 hodiny, nakrájaj ju na porcie, ulož do uzavretých nádob a odlož do chladničky. Zjedz ju do 3 dní. Prehrej ju prikrytú v rúre pri 180 °C asi 15 minút, kým bude horúca."
+      }
+    },
+    {
+      "id": "modern_shepherd_pie_turkey",
+      "version": 2,
+      "active": true,
+      "name_template": "Pastiersky nákyp s morčacím mäsom",
+      "family": "modern_shepherd_pie_turkey",
+      "method": "oven",
+      "minutes": 75,
+      "modes": [
+        "standard",
+        "high_protein"
+      ],
+      "equipment": [
+        "hrniec",
+        "veľká panvica",
+        "pekáč",
+        "nôž",
+        "doska na krájanie",
+        "strúhadlo"
+      ],
+      "slots": [
+        {
+          "key": "turkey",
+          "role": "protein",
+          "candidates": [
+            "turkey_mince"
+          ],
+          "amount_per_adult": "170",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "potato",
+          "role": "starch",
+          "candidates": [
+            "potato"
+          ],
+          "amount_per_adult": "250",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na rovnaké kúsky"
+        },
+        {
+          "key": "milk",
+          "role": "dairy",
+          "candidates": [
+            "milk"
+          ],
+          "amount_per_adult": "50",
+          "unit": "ml",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "butter",
+          "role": "fat",
+          "candidates": [
+            "butter"
+          ],
+          "amount_per_adult": "10",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "carrot",
+          "role": "vegetable",
+          "candidates": [
+            "carrot"
+          ],
+          "amount_per_adult": "70",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "peas",
+          "role": "vegetable",
+          "candidates": [
+            "peas"
+          ],
+          "amount_per_adult": "50",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "50",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "flour",
+          "role": "starch",
+          "candidates": [
+            "wheat_flour"
+          ],
+          "amount_per_adult": "5",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "thyme",
+          "role": "seasoning",
+          "candidates": [
+            "thyme"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "20",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null,
+          "water_ml_per_adult": "100"
+        },
+        {
+          "key": "cheese",
+          "role": "dairy",
+          "candidates": [
+            "hard_cheese"
+          ],
+          "amount_per_adult": "15",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "nahrubo nastrúhaný"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich na rovnaké kúsky. Vlož zemiaky do hrnca. Dolej toľko studenej vody, aby boli ponorené, a osoľ ju. Var zemiaky v hrnci na strednom ohni 20 minút, kým zmäknú.",
+          "requires": [
+            "potato:raw",
+            "hrniec:free"
+          ],
+          "produces": [
+            "potato:boiled",
+            "hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Nakrájaj {carrot.amount} {carrot.name} na malé kocky, {onion.amount} {onion.name} nadrobno a {garlic.amount} {garlic.name} najemno. Nakrájaj {cheese.amount} {cheese.name} na kúsky a nastrúhaj ho nahrubo.",
+          "requires": [
+            "carrot:raw",
+            "onion:raw",
+            "garlic:raw",
+            "cheese:raw"
+          ],
+          "produces": [
+            "carrot:cut",
+            "onion:cut",
+            "garlic:cut",
+            "cheese:grated"
+          ]
+        },
+        {
+          "text": "Predhrej rúru na 200 °C.",
+          "requires": [
+            "pekac:free"
+          ],
+          "produces": [
+            "pekac:ready"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu a mrkvu vo veľkej panvici na strednom ohni 5 minút, kým cibuľa zmäkne. Pridaj {turkey.amount} {turkey.name} a cesnak do panvice. Opekaj mleté morčacie mäso so zeleninou na strednom ohni 6 minút, kým sa rozdrobí a prestane byť ružové. Pri väčšej dávke mäso opekaj po častiach.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "carrot:cut",
+            "turkey:raw",
+            "garlic:cut",
+            "velka_panvica:free"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "carrot:cooked",
+            "turkey:browned",
+            "garlic:cooked",
+            "velka_panvica:occupied"
+          ]
+        },
+        {
+          "text": "Prisyp {flour.amount} {flour.name} a {thyme.amount} {thyme.name} a premiešaj. Vmiešaj {paste.amount} {paste.name} a prilej {paste.water} vody. Pridaj {peas.amount} {peas.name} do panvice. Mrazený hrášok nerozmrazuj, stačí ho dať do panvice rovno z mrazničky. Var mleté morčacie mäso so zeleninou vo veľkej panvici na miernom ohni 5 minút, kým omáčka zhustne a jemne bublá. Dochuť ho soľou a čiernym korením.",
+          "requires": [
+            "flour:raw",
+            "thyme:raw",
+            "paste:raw",
+            "peas:raw",
+            "turkey:browned",
+            "velka_panvica:occupied"
+          ],
+          "produces": [
+            "flour:cooked",
+            "thyme:cooked",
+            "paste:cooked",
+            "peas:cooked",
+            "turkey:cooked"
+          ]
+        },
+        {
+          "text": "Sceď zemiaky a vráť ich do hrnca. Pridaj {milk.amount} {milk.name} a {butter.amount} {butter.name} do hrnca. Roztlač zemiaky na hladkú kašu a podľa potreby ju osoľ.",
+          "requires": [
+            "potato:boiled",
+            "milk:raw",
+            "butter:raw",
+            "hrniec:occupied"
+          ],
+          "produces": [
+            "potato:mashed",
+            "milk:mashed",
+            "butter:mashed"
+          ]
+        },
+        {
+          "text": "Rozlož mleté morčacie mäso so zeleninou do pekáča. Navrch natri zemiakovú kašu, povrch prečesaj vidličkou a rozsyp naň tvrdý syr. Pri väčšej dávke použi dva pekáče.",
+          "requires": [
+            "turkey:cooked",
+            "onion:cooked",
+            "carrot:cooked",
+            "garlic:cooked",
+            "peas:cooked",
+            "flour:cooked",
+            "thyme:cooked",
+            "paste:cooked",
+            "oil:used",
+            "potato:mashed",
+            "milk:mashed",
+            "butter:mashed",
+            "cheese:grated",
+            "pekac:ready",
+            "velka_panvica:occupied",
+            "hrniec:occupied"
+          ],
+          "produces": [
+            "turkey:layered",
+            "onion:layered",
+            "carrot:layered",
+            "garlic:layered",
+            "peas:layered",
+            "flour:layered",
+            "thyme:layered",
+            "paste:layered",
+            "oil:layered",
+            "potato:layered",
+            "milk:layered",
+            "butter:layered",
+            "cheese:layered",
+            "pekac:occupied",
+            "velka_panvica:free",
+            "hrniec:free"
+          ]
+        },
+        {
+          "text": "Peč zemiaky s mäsom v pekáči v rúre pri 200 °C 20 minút, kým bude povrch zlatistý a omáčka na okrajoch bublá.",
+          "requires": [
+            "potato:layered",
+            "pekac:occupied"
+          ],
+          "produces": [
+            "potato:baked"
+          ]
+        },
+        {
+          "text": "Nechaj nákyp 5 minút postáť. Rozdeľ ho na {portions} porcií a podávaj.",
+          "requires": [
+            "potato:baked",
+            "turkey:layered",
+            "onion:layered",
+            "carrot:layered",
+            "garlic:layered",
+            "peas:layered",
+            "flour:layered",
+            "thyme:layered",
+            "paste:layered",
+            "oil:layered",
+            "milk:layered",
+            "butter:layered",
+            "cheese:layered",
+            "pekac:occupied"
+          ],
+          "produces": [
+            "potato:served",
+            "turkey:served",
+            "onion:served",
+            "carrot:served",
+            "garlic:served",
+            "peas:served",
+            "flour:served",
+            "thyme:served",
+            "paste:served",
+            "oil:served",
+            "milk:served",
+            "butter:served",
+            "cheese:served",
+            "pekac:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Nákyp nechaj vychladnúť najviac 2 hodiny, nakrájaj ho na porcie, ulož do uzavretých nádob a odlož do chladničky. Zjedz ho do 3 dní. Prehrej ho prikrytý v rúre pri 180 °C asi 20 minút, kým bude horúci."
+      }
+    },
+    {
+      "id": "modern_cheesy_chicken_bake",
+      "version": 2,
+      "active": true,
+      "name_template": "Zapekané kura so syrom a zemiakmi",
+      "family": "modern_cheesy_chicken_bake",
+      "method": "oven",
+      "minutes": 75,
+      "modes": [
+        "standard",
+        "high_protein"
+      ],
+      "equipment": [
+        "hrniec",
+        "sitko",
+        "pekáč",
+        "miska",
+        "alobal",
+        "nôž",
+        "doska na krájanie",
+        "strúhadlo"
+      ],
+      "slots": [
+        {
+          "key": "chicken",
+          "role": "protein",
+          "candidates": [
+            "chicken_breast"
+          ],
+          "amount_per_adult": "170",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na kocky veľké asi 4 cm"
+        },
+        {
+          "key": "potato",
+          "role": "starch",
+          "candidates": [
+            "potato"
+          ],
+          "amount_per_adult": "250",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na plátky hrubé asi 3 mm"
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "50",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "na tenké plátky"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na plátky"
+        },
+        {
+          "key": "cream",
+          "role": "dairy",
+          "candidates": [
+            "cream"
+          ],
+          "amount_per_adult": "60",
+          "unit": "ml",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "milk",
+          "role": "dairy",
+          "candidates": [
+            "milk"
+          ],
+          "amount_per_adult": "60",
+          "unit": "ml",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "cheese",
+          "role": "dairy",
+          "candidates": [
+            "hard_cheese"
+          ],
+          "amount_per_adult": "30",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "nahrubo nastrúhaný"
+        },
+        {
+          "key": "thyme",
+          "role": "seasoning",
+          "candidates": [
+            "thyme"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "chives",
+          "role": "seasoning",
+          "candidates": [
+            "chives"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "5",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Predhrej rúru na 200 °C.",
+          "requires": [
+            "pekac:free"
+          ],
+          "produces": [
+            "pekac:ready"
+          ]
+        },
+        {
+          "text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich na plátky hrubé asi 3 mm. Vlož zemiaky do hrnca. Dolej toľko studenej vody, aby boli ponorené, a osoľ ju. Var zemiaky v hrnci na strednom ohni 6 minút od začiatku varu, kým budú na povrchu mäkké, ale nerozpadnú sa. Sceď zemiaky cez sitko.",
+          "requires": [
+            "potato:raw",
+            "hrniec:free",
+            "sitko:free"
+          ],
+          "produces": [
+            "potato:parboiled",
+            "hrniec:free",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Nakrájaj {chicken.amount} {chicken.name} na kocky veľké asi 4 cm, {onion.amount} {onion.name} na tenké plátky, {garlic.amount} {garlic.name} najemno, {tomato.amount} {tomato.name} na plátky a {chives.amount} {chives.name} nadrobno. Nakrájaj {cheese.amount} {cheese.name} na kúsky a nastrúhaj ho nahrubo.",
+          "requires": [
+            "chicken:raw",
+            "onion:raw",
+            "garlic:raw",
+            "tomato:raw",
+            "chives:raw",
+            "cheese:raw"
+          ],
+          "produces": [
+            "chicken:cut",
+            "onion:cut",
+            "garlic:cut",
+            "tomato:cut",
+            "chives:cut",
+            "cheese:grated"
+          ]
+        },
+        {
+          "text": "Premiešaj v miske {cream.amount} {cream.name}, {milk.amount} {milk.name}, cesnak, {thyme.amount} {thyme.name} a trochu soli a čierneho korenia.",
+          "requires": [
+            "cream:raw",
+            "milk:raw",
+            "garlic:cut",
+            "thyme:raw",
+            "miska:free"
+          ],
+          "produces": [
+            "cream:mixed",
+            "milk:mixed",
+            "garlic:mixed",
+            "thyme:mixed",
+            "miska:occupied"
+          ]
+        },
+        {
+          "text": "Nalej {oil.amount} {oil.name} do pekáča. Rozotri ho po dne. Rozlož zemiaky a cibuľu v pekáči do rovnomernej vrstvy a ľahko ich osoľ. Polej ich polovicou smotanovej zmesi a prikry pekáč alobalom. Pri väčšej dávke použi dva pekáče. Peč zemiaky v rúre pri 200 °C 15 minút, kým budú takmer mäkké.",
+          "requires": [
+            "oil:raw",
+            "potato:parboiled",
+            "onion:cut",
+            "cream:mixed",
+            "pekac:ready",
+            "alobal:free"
+          ],
+          "produces": [
+            "oil:used",
+            "potato:baked",
+            "onion:baked",
+            "cream:half",
+            "pekac:occupied",
+            "alobal:used"
+          ]
+        },
+        {
+          "text": "Odokry pekáč. Rozlož na zemiaky kuracie prsia a paradajky, ľahko ich osoľ a polej zvyšnou smotanovou zmesou. Prikry pekáč znova alobalom. Peč kuracie prsia so zemiakmi v rúre pri 200 °C 15 minút, kým omáčka bublá a mäso v strede nebude ružové.",
+          "requires": [
+            "chicken:cut",
+            "tomato:cut",
+            "potato:baked",
+            "cream:half",
+            "milk:mixed",
+            "garlic:mixed",
+            "thyme:mixed",
+            "pekac:occupied",
+            "alobal:used",
+            "miska:occupied"
+          ],
+          "produces": [
+            "chicken:baked",
+            "tomato:baked",
+            "cream:baked",
+            "milk:baked",
+            "garlic:baked",
+            "thyme:baked",
+            "miska:free"
+          ]
+        },
+        {
+          "text": "Odokry pekáč a rozsyp na povrch tvrdý syr. Peč kuracie prsia so syrom odokryté v rúre pri 200 °C 10 minút, kým sa syr roztopí a bude zlatistý.",
+          "requires": [
+            "cheese:grated",
+            "chicken:baked",
+            "pekac:occupied",
+            "alobal:used"
+          ],
+          "produces": [
+            "cheese:melted",
+            "chicken:cooked",
+            "alobal:free"
+          ]
+        },
+        {
+          "text": "Nechaj jedlo 5 minút postáť. Rozdeľ ho na {portions} porcií, navrch rozsyp pažítku a podávaj.",
+          "requires": [
+            "chicken:cooked",
+            "potato:baked",
+            "onion:baked",
+            "garlic:baked",
+            "tomato:baked",
+            "cream:baked",
+            "milk:baked",
+            "cheese:melted",
+            "thyme:baked",
+            "chives:cut",
+            "oil:used",
+            "pekac:occupied"
+          ],
+          "produces": [
+            "chicken:served",
+            "potato:served",
+            "onion:served",
+            "garlic:served",
+            "tomato:served",
+            "cream:served",
+            "milk:served",
+            "cheese:served",
+            "thyme:served",
+            "chives:served",
+            "oil:served",
+            "pekac:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Jedlo nechaj vychladnúť najviac 2 hodiny, rozdeľ ho do plytkých nádob a odlož do chladničky. Zjedz ho do 3 dní. Prehrej ho prikryté v rúre pri 180 °C asi 15 minút, kým bude horúce, pažítku pridaj až na tanier."
+      }
+    },
+    {
+      "id": "modern_bbq_chicken_wedges",
+      "version": 2,
+      "active": true,
+      "name_template": "Kura na BBQ spôsob so zemiakovými mesiačikmi",
+      "family": "modern_bbq_chicken_wedges",
+      "method": "oven",
+      "minutes": 70,
+      "modes": [
+        "standard",
+        "high_protein"
+      ],
+      "equipment": [
+        "plech",
+        "pekáč",
+        "miska",
+        "šalátová misa",
+        "papier na pečenie",
+        "nôž",
+        "doska na krájanie",
+        "strúhadlo"
+      ],
+      "slots": [
+        {
+          "key": "chicken",
+          "role": "protein",
+          "candidates": [
+            "chicken_drumstick"
+          ],
+          "amount_per_adult": "280",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "potato",
+          "role": "starch",
+          "candidates": [
+            "potato"
+          ],
+          "amount_per_adult": "250",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na mesiačiky"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "25",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "sugar",
+          "role": "seasoning",
+          "candidates": [
+            "sugar"
+          ],
+          "amount_per_adult": "10",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "vinegar",
+          "role": "seasoning",
+          "candidates": [
+            "apple_cider_vinegar"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "soy",
+          "role": "seasoning",
+          "candidates": [
+            "soy_sauce"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "mustard",
+          "role": "seasoning",
+          "candidates": [
+            "mustard"
+          ],
+          "amount_per_adult": "5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "2",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "cabbage",
+          "role": "vegetable",
+          "candidates": [
+            "white_cabbage"
+          ],
+          "amount_per_adult": "90",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na tenké rezance"
+        },
+        {
+          "key": "carrot",
+          "role": "vegetable",
+          "candidates": [
+            "carrot"
+          ],
+          "amount_per_adult": "40",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "yogurt",
+          "role": "dairy",
+          "candidates": [
+            "plain_yogurt"
+          ],
+          "amount_per_adult": "40",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "mayo",
+          "role": "fat",
+          "candidates": [
+            "mayonnaise"
+          ],
+          "amount_per_adult": "10",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Predhrej rúru na 200 °C.",
+          "requires": [
+            "plech:free",
+            "pekac:free"
+          ],
+          "produces": [
+            "plech:ready",
+            "pekac:ready"
+          ]
+        },
+        {
+          "text": "Nakrájaj {garlic.amount} {garlic.name} najemno. Premiešaj v miske {paste.amount} {paste.name}, {sugar.amount} {sugar.name}, {vinegar.amount} {vinegar.name}, {soy.amount} {soy.name}, {mustard.amount} {mustard.name}, {paprika.amount} {paprika.name}, cesnak a lyžicu vody na hustú BBQ omáčku.",
+          "requires": [
+            "garlic:raw",
+            "paste:raw",
+            "sugar:raw",
+            "vinegar:raw",
+            "soy:raw",
+            "mustard:raw",
+            "paprika:raw",
+            "miska:free"
+          ],
+          "produces": [
+            "garlic:sauce",
+            "paste:sauce",
+            "sugar:sauce",
+            "vinegar:sauce",
+            "soy:sauce",
+            "mustard:sauce",
+            "paprika:sauce",
+            "miska:occupied"
+          ]
+        },
+        {
+          "text": "Osuš {chicken.amount} {chicken.name} papierovou utierkou a ľahko ich osoľ. Obaľ kuracie paličky v polovici BBQ omáčky. Rozlož kuracie paličky na plech vyložený papierom na pečenie.",
+          "requires": [
+            "chicken:raw",
+            "garlic:sauce",
+            "plech:ready",
+            "papier_na_pecenie:free"
+          ],
+          "produces": [
+            "chicken:glazed",
+            "plech:occupied",
+            "papier_na_pecenie:used"
+          ]
+        },
+        {
+          "text": "Nakrájaj {potato.amount} {potato.name} so šupkou na mesiačiky. Nalej {oil.amount} {oil.name} do pekáča. Vlož zemiaky do pekáča, osoľ ich a premiešaj s olejom, aby boli obalené. Rozlož zemiaky v jednej vrstve, pri väčšej dávke použi dva pekáče.",
+          "requires": [
+            "potato:raw",
+            "oil:raw",
+            "pekac:ready"
+          ],
+          "produces": [
+            "potato:oiled",
+            "oil:used",
+            "pekac:occupied"
+          ]
+        },
+        {
+          "text": "Peč kuracie paličky a zemiaky v rúre pri 200 °C 30 minút, kým budú zemiaky na hranách zlatisté.",
+          "requires": [
+            "chicken:glazed",
+            "potato:oiled",
+            "plech:occupied",
+            "pekac:occupied"
+          ],
+          "produces": [
+            "chicken:roasting",
+            "potato:roasting"
+          ]
+        },
+        {
+          "text": "Vyber plech s mäsom z rúry. Natri zvyšnú BBQ omáčku na kuracie paličky. Peč kuracie paličky so zemiakmi v rúre pri 200 °C ešte 15 minút, kým bude omáčka lepkavá, mäso zlatisté a pri kosti už nebude ružové.",
+          "requires": [
+            "chicken:roasting",
+            "potato:roasting",
+            "paste:sauce",
+            "sugar:sauce",
+            "vinegar:sauce",
+            "soy:sauce",
+            "mustard:sauce",
+            "paprika:sauce",
+            "plech:occupied",
+            "miska:occupied"
+          ],
+          "produces": [
+            "chicken:cooked",
+            "potato:cooked",
+            "paste:cooked",
+            "sugar:cooked",
+            "vinegar:cooked",
+            "soy:cooked",
+            "mustard:cooked",
+            "paprika:cooked",
+            "garlic:cooked",
+            "miska:free"
+          ]
+        },
+        {
+          "text": "Nakrájaj {cabbage.amount} {cabbage.name} na tenké rezance. Ošúp {carrot.amount} {carrot.name} a nastrúhaj ju nahrubo. Kapustu v šalátovej mise ľahko osoľ a rukami ju 1 minútu premačkaj, aby zmäkla. Premiešaj v mise kapustu, mrkvu, {yogurt.amount} {yogurt.name}, {mayo.amount} {mayo.name} a čierne korenie.",
+          "requires": [
+            "cabbage:raw",
+            "carrot:raw",
+            "yogurt:raw",
+            "mayo:raw",
+            "salatova_misa:free"
+          ],
+          "produces": [
+            "cabbage:salad",
+            "carrot:salad",
+            "yogurt:salad",
+            "mayo:salad",
+            "salatova_misa:occupied"
+          ]
+        },
+        {
+          "text": "Rozdeľ kuracie paličky, zemiakové mesiačiky a kapustový šalát na {portions} porcií a podávaj.",
+          "requires": [
+            "chicken:cooked",
+            "potato:cooked",
+            "oil:used",
+            "paste:cooked",
+            "sugar:cooked",
+            "vinegar:cooked",
+            "soy:cooked",
+            "mustard:cooked",
+            "paprika:cooked",
+            "garlic:cooked",
+            "cabbage:salad",
+            "carrot:salad",
+            "yogurt:salad",
+            "mayo:salad",
+            "plech:occupied",
+            "pekac:occupied",
+            "salatova_misa:occupied"
+          ],
+          "produces": [
+            "chicken:served",
+            "potato:served",
+            "oil:served",
+            "paste:served",
+            "sugar:served",
+            "vinegar:served",
+            "soy:served",
+            "mustard:served",
+            "paprika:served",
+            "garlic:served",
+            "cabbage:served",
+            "carrot:served",
+            "yogurt:served",
+            "mayo:served",
+            "plech:free",
+            "pekac:free",
+            "salatova_misa:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 2,
+        "instruction": "Kuracie paličky so zemiakmi a kapustový šalát ulož oddelene do uzavretých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 2 dní. Mäso so zemiakmi prehrej v rúre pri 200 °C asi 15 minút, kým bude horúce, šalát podávaj studený."
+      }
+    },
+    {
+      "id": "modern_pasta_bake_beef",
+      "version": 2,
+      "active": true,
+      "name_template": "Zapekané cestoviny s mletým mäsom",
+      "family": "modern_pasta_bake_beef",
+      "method": "oven",
+      "minutes": 60,
+      "modes": [
+        "standard"
+      ],
+      "equipment": [
+        "hrniec",
+        "veľká panvica",
+        "pekáč",
+        "sitko",
+        "nôž",
+        "doska na krájanie",
+        "strúhadlo"
+      ],
+      "slots": [
+        {
+          "key": "pasta",
+          "role": "starch",
+          "candidates": [
+            "pasta"
+          ],
+          "amount_per_adult": "85",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "60"
+        },
+        {
+          "key": "beef",
+          "role": "protein",
+          "candidates": [
+            "beef_mince"
+          ],
+          "amount_per_adult": "110",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "50",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "200",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "25",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null,
+          "water_ml_per_adult": "80"
+        },
+        {
+          "key": "oregano",
+          "role": "seasoning",
+          "candidates": [
+            "oregano"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "cheese",
+          "role": "dairy",
+          "candidates": [
+            "hard_cheese"
+          ],
+          "amount_per_adult": "30",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "nahrubo nastrúhaný"
+        },
+        {
+          "key": "parsley",
+          "role": "seasoning",
+          "candidates": [
+            "parsley"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Nakrájaj {onion.amount} {onion.name} nadrobno, {garlic.amount} {garlic.name} najemno, {tomato.amount} {tomato.name} na malé kocky a {parsley.amount} {parsley.name} nadrobno. Nakrájaj {cheese.amount} {cheese.name} na kúsky a nastrúhaj ho nahrubo.",
+          "requires": [
+            "onion:raw",
+            "garlic:raw",
+            "tomato:raw",
+            "parsley:raw",
+            "cheese:raw"
+          ],
+          "produces": [
+            "onion:cut",
+            "garlic:cut",
+            "tomato:cut",
+            "parsley:cut",
+            "cheese:grated"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu vo veľkej panvici na strednom ohni 5 minút, kým zmäkne. Pridaj {beef.amount} {beef.name} a cesnak do panvice. Opekaj mleté hovädzie mäso s cibuľou na strednom ohni 7 minút, kým sa rozdrobí a bude zlatisté. Pri väčšej dávke mäso opekaj po častiach.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "beef:raw",
+            "garlic:cut",
+            "velka_panvica:free"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "beef:browned",
+            "garlic:cooked",
+            "velka_panvica:occupied"
+          ]
+        },
+        {
+          "text": "Vmiešaj {paste.amount} {paste.name} a {oregano.amount} {oregano.name}. Pridaj paradajky do panvice a prilej {paste.water} vody. Var paradajky s mletým mäsom vo veľkej panvici na miernom ohni 15 minút, kým sa paradajky rozpadnú a omáčka jemne bublá. Dochuť ju soľou a čiernym korením.",
+          "requires": [
+            "paste:raw",
+            "oregano:raw",
+            "tomato:cut",
+            "beef:browned",
+            "velka_panvica:occupied"
+          ],
+          "produces": [
+            "paste:cooked",
+            "oregano:cooked",
+            "tomato:sauce",
+            "beef:sauce"
+          ]
+        },
+        {
+          "text": "Predhrej rúru na 200 °C.",
+          "requires": [
+            "pekac:free"
+          ],
+          "produces": [
+            "pekac:ready"
+          ]
+        },
+        {
+          "text": "Uvar {pasta.amount} {pasta.name} v hrnci s osolenou vodou na strednom ohni 7 minút, o 2 minúty kratšie, ako píše obal, kým budú takmer mäkké. Odober z hrnca {pasta.water} vody a potom cestoviny sceď cez sitko.",
+          "requires": [
+            "pasta:raw",
+            "hrniec:free",
+            "sitko:free"
+          ],
+          "produces": [
+            "pasta:cooked",
+            "hrniec:free",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Vmiešaj cestoviny do panvice. Ak je omáčka hustá, prilievaj po troškách odloženú vodu z cestovín, kým bude šťavnatá a cestoviny budú voľne obalené. Rozlož cestoviny s omáčkou do pekáča a navrch rozsyp tvrdý syr. Pri väčšej dávke použi dva pekáče.",
+          "requires": [
+            "pasta:cooked",
+            "beef:sauce",
+            "tomato:sauce",
+            "paste:cooked",
+            "oregano:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "oil:used",
+            "cheese:grated",
+            "velka_panvica:occupied",
+            "pekac:ready"
+          ],
+          "produces": [
+            "pasta:assembled",
+            "beef:assembled",
+            "tomato:assembled",
+            "paste:assembled",
+            "oregano:assembled",
+            "onion:assembled",
+            "garlic:assembled",
+            "oil:assembled",
+            "cheese:assembled",
+            "velka_panvica:free",
+            "pekac:occupied"
+          ]
+        },
+        {
+          "text": "Peč cestoviny v pekáči v rúre pri 200 °C 20 minút, kým sa syr roztopí, bude zlatistý a omáčka na okrajoch bublá.",
+          "requires": [
+            "pasta:assembled",
+            "pekac:occupied"
+          ],
+          "produces": [
+            "pasta:baked"
+          ]
+        },
+        {
+          "text": "Nechaj cestoviny 5 minút postáť. Rozdeľ ich na {portions} porcií, navrch rozsyp petržlenovú vňať a podávaj.",
+          "requires": [
+            "pasta:baked",
+            "beef:assembled",
+            "tomato:assembled",
+            "paste:assembled",
+            "oregano:assembled",
+            "onion:assembled",
+            "garlic:assembled",
+            "oil:assembled",
+            "cheese:assembled",
+            "parsley:cut",
+            "pekac:occupied"
+          ],
+          "produces": [
+            "pasta:served",
+            "beef:served",
+            "tomato:served",
+            "paste:served",
+            "oregano:served",
+            "onion:served",
+            "garlic:served",
+            "oil:served",
+            "cheese:served",
+            "parsley:served",
+            "pekac:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Zapekané cestoviny nechaj vychladnúť najviac 2 hodiny, rozdeľ ich do plytkých nádob a odlož do chladničky. Zjedz ich do 3 dní. Pred prehriatím ich pokvapkaj lyžicou vody a prehrej prikryté v rúre pri 180 °C asi 15 minút, kým budú horúce."
+      }
+    },
+    {
+      "id": "modern_stuffed_potatoes_ham",
+      "version": 2,
+      "active": true,
+      "name_template": "Plnené zemiaky so šunkou a syrom",
+      "family": "modern_stuffed_potatoes_ham",
+      "method": "oven",
+      "minutes": 85,
+      "modes": [
+        "standard"
+      ],
+      "equipment": [
+        "plech",
+        "panvica",
+        "miska",
+        "šalátová misa",
+        "nôž",
+        "doska na krájanie",
+        "strúhadlo"
+      ],
+      "slots": [
+        {
+          "key": "potato",
+          "role": "starch",
+          "candidates": [
+            "potato"
+          ],
+          "amount_per_adult": "320",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "celé"
+        },
+        {
+          "key": "ham",
+          "role": "protein",
+          "candidates": [
+            "ham"
+          ],
+          "amount_per_adult": "70",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "cheese",
+          "role": "dairy",
+          "candidates": [
+            "hard_cheese"
+          ],
+          "amount_per_adult": "30",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "nahrubo nastrúhaný"
+        },
+        {
+          "key": "sour",
+          "role": "dairy",
+          "candidates": [
+            "sour_cream"
+          ],
+          "amount_per_adult": "40",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "30",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "chives",
+          "role": "seasoning",
+          "candidates": [
+            "chives"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "5",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "cucumber",
+          "role": "vegetable",
+          "candidates": [
+            "cucumber"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na plátky"
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na mesiačiky"
+        },
+        {
+          "key": "dressing",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "5",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "vinegar",
+          "role": "seasoning",
+          "candidates": [
+            "apple_cider_vinegar"
+          ],
+          "amount_per_adult": "5",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Predhrej rúru na 200 °C.",
+          "requires": [
+            "plech:free"
+          ],
+          "produces": [
+            "plech:ready"
+          ]
+        },
+        {
+          "text": "Prepláchni {potato.amount} {potato.name} pod tečúcou vodou a kefkou ich vydrhni. Osuš zemiaky, popichaj ich vidličkou a polož ich na plech. Peč zemiaky na plechu v rúre pri 200 °C 50 minút, kým budú vo vnútri mäkké.",
+          "requires": [
+            "potato:raw",
+            "plech:ready"
+          ],
+          "produces": [
+            "potato:baked",
+            "plech:occupied"
+          ]
+        },
+        {
+          "text": "Nakrájaj {ham.amount} {ham.name} na malé kocky, {onion.amount} {onion.name} nadrobno a {chives.amount} {chives.name} nadrobno. Nakrájaj {cheese.amount} {cheese.name} na kúsky a nastrúhaj ho nahrubo.",
+          "requires": [
+            "ham:raw",
+            "onion:raw",
+            "chives:raw",
+            "cheese:raw"
+          ],
+          "produces": [
+            "ham:cut",
+            "onion:cut",
+            "chives:cut",
+            "cheese:grated"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} v panvici na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cibuľu a varenú šunku v panvici na strednom ohni 4 minúty, kým cibuľa zmäkne a zozlatne.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "ham:cut",
+            "panvica:free"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "ham:cooked",
+            "panvica:occupied"
+          ]
+        },
+        {
+          "text": "Nechaj zemiaky 5 minút vychladnúť, prekroj ich pozdĺžne na polovice a lyžicou z nich vyber dužinu tak, aby ostal okraj hrubý asi 5 mm. Premiešaj v miske vybratú dužinu, {sour.amount} {sour.name}, cibuľu so šunkou, polovicu syra a pažítku. Plnku dochuť soľou až po ochutnaní, šunka aj syr sú slané, a okoreň ju.",
+          "requires": [
+            "potato:baked",
+            "sour:raw",
+            "onion:cooked",
+            "ham:cooked",
+            "cheese:grated",
+            "chives:cut",
+            "miska:free",
+            "panvica:occupied"
+          ],
+          "produces": [
+            "potato:hollowed",
+            "sour:filling",
+            "onion:filling",
+            "ham:filling",
+            "cheese:half",
+            "chives:filling",
+            "miska:occupied",
+            "panvica:free"
+          ]
+        },
+        {
+          "text": "Vráť plnku do vydlabaných zemiakov a navrch rozsyp zvyšný tvrdý syr. Peč plnené zemiaky na plechu v rúre pri 200 °C 12 minút, kým sa syr roztopí a bude zlatistý.",
+          "requires": [
+            "potato:hollowed",
+            "sour:filling",
+            "onion:filling",
+            "ham:filling",
+            "chives:filling",
+            "cheese:half",
+            "plech:occupied",
+            "miska:occupied"
+          ],
+          "produces": [
+            "potato:stuffed",
+            "sour:baked",
+            "onion:baked",
+            "ham:baked",
+            "chives:baked",
+            "cheese:baked",
+            "miska:free"
+          ]
+        },
+        {
+          "text": "Nakrájaj {cucumber.amount} {cucumber.name} na plátky a {tomato.amount} {tomato.name} na mesiačiky. Premiešaj v šalátovej mise uhorku, paradajky, {dressing.amount} {dressing.name}, {vinegar.amount} {vinegar.name} a trochu soli.",
+          "requires": [
+            "cucumber:raw",
+            "tomato:raw",
+            "dressing:raw",
+            "vinegar:raw",
+            "salatova_misa:free"
+          ],
+          "produces": [
+            "cucumber:salad",
+            "tomato:salad",
+            "dressing:salad",
+            "vinegar:salad",
+            "salatova_misa:occupied"
+          ]
+        },
+        {
+          "text": "Rozdeľ plnené zemiaky na {portions} porcií a podávaj ich so zeleninovým šalátom.",
+          "requires": [
+            "potato:stuffed",
+            "sour:baked",
+            "onion:baked",
+            "ham:baked",
+            "chives:baked",
+            "cheese:baked",
+            "oil:used",
+            "cucumber:salad",
+            "tomato:salad",
+            "dressing:salad",
+            "vinegar:salad",
+            "plech:occupied",
+            "salatova_misa:occupied"
+          ],
+          "produces": [
+            "potato:served",
+            "sour:served",
+            "onion:served",
+            "ham:served",
+            "chives:served",
+            "cheese:served",
+            "oil:served",
+            "cucumber:served",
+            "tomato:served",
+            "dressing:served",
+            "vinegar:served",
+            "plech:free",
+            "salatova_misa:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 2,
+        "instruction": "Plnené zemiaky nechaj vychladnúť najviac 2 hodiny, ulož ich do uzavretej nádoby a odlož do chladničky. Zjedz ich do 2 dní. Prehrej ich v rúre pri 180 °C asi 15 minút, kým budú horúce, šalát priprav čerstvý."
+      }
     }
   ]
 }

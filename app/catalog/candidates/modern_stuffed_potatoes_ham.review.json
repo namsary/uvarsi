@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "da1cc89d657339076c1b8ccdd4666d4f7e7b50ee2fc47b67fff46e98f680868c",
+  "promoted_to": "02-oven.json",
+  "recipe_ids": [
+    "modern_stuffed_potatoes_ham"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

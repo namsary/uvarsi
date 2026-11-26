@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "05cd44f10fd65f1f28fe31633f1915c73472d62c90330fc5267766d8a8f0b330",
+  "promoted_to": "01-pan.json",
+  "recipe_ids": [
+    "modern_beef_broccoli_noodles"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

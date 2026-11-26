@@ -626,6 +626,49 @@ INGREDIENT_FORBIDDEN_OFFER_QUALIFIERS = MappingProxyType(
                 ("so",),
             )
         ),
+        # Wave 2, batch 9: a fresh ginger root only; ground, pickled or
+        # candied ginger and ginger drinks are different products.
+        "ginger": frozenset(
+            (
+                ("mletý",),
+                ("mlety",),
+                ("sušený",),
+                ("suseny",),
+                ("nakladaný",),
+                ("nakladany",),
+                ("sushi",),
+                ("kandizovaný",),
+                ("kandizovany",),
+                ("pasta",),
+                ("pyré",),
+                ("pyre",),
+                ("čaj",),
+                ("caj",),
+                ("sirup",),
+                ("nápoj",),
+                ("napoj",),
+            )
+        ),
+        # Plain smooth or crunchy peanut butter; flavoured, protein or
+        # sweetened spreads have a different composition.
+        "peanut_butter": frozenset(
+            (
+                ("s",),
+                ("so",),
+                ("čokoládou",),
+                ("cokoladou",),
+                ("čokoládový",),
+                ("cokoladovy",),
+                ("kakaom",),
+                ("medom",),
+                ("proteínové",),
+                ("proteinove",),
+                ("proteínový",),
+                ("proteinovy",),
+                ("sladené",),
+                ("sladene",),
+            )
+        ),
     }
 )
 

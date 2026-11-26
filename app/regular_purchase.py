@@ -99,6 +99,8 @@ _PACKAGES: dict[str, Quantity] = {
     "chicken_drumstick": Quantity(Decimal("1000"), "g"),
     "duck_leg": Quantity(Decimal("600"), "g"),
     "quark": Quantity(Decimal("250"), "g"),
+    # Wave 2, batch 9: modern family dishes.
+    "peanut_butter": Quantity(Decimal("350"), "g"),
 }
 
 _FRESH_WEIGHT_CATEGORIES = frozenset({"mäso", "ryby", "zelenina", "ovocie"})

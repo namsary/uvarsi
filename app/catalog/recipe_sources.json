@@ -4018,6 +4018,361 @@
           "accessed_on": "2026-11-26"
         }
       ]
+    },
+    {
+      "recipe_id": "modern_beef_burrito_bowl",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/hovadzie-burrito/77719-recept.html",
+          "title": "Hovädzie burrito - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/69957/videorecept-mexicke-rizoto-z-mleteho-masa/",
+          "title": "VIDEORECEPT: Mexické rizoto z mletého mäsa | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_chicken_souvlaki_couscous",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kuracie-souvlaki-s-tzatziki-a-salatom/94587-recept.html",
+          "title": "Kuracie souvlaki s tzatziki a šalátom - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/12282/souvlaki/",
+          "title": "Souvlaki | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_chicken_enchiladas",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kuracie-enchiladas-fotorecept/58682-recept.html",
+          "title": "Kuracie enchiladas (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/5764/fotorecept-enchiladas-zapecene-plnene-tortilly/",
+          "title": "FOTORECEPT: Enchiladas - zapečené plnené tortilly | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_sausage_bean_traybake",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/fazula-so-zeleninou-a-klobaskami/4167-recept.html",
+          "title": "Fazuľa so zeleninou a klobáskami - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/gravce-tavce-zapekana-biela-fazula-fotorecept/54853-recept.html",
+          "title": "Gravče tavče - zapekaná biela fazuľa (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/2666/fazula-na-husto-s-opecenou-klobaskou/",
+          "title": "Fazuľa na husto s opečenou klobáskou | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_chicken_tikka_rice",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kuracie-tikka-masala/82845-recept.html",
+          "title": "Kuracie tikka masala - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/1635/chicken-tikka-masala/",
+          "title": "Chicken tikka masala | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_pork_sweet_sour_rice",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/sladkokysle-maso-podla-kristiny-tran-videorecept/82424-recept.html",
+          "title": "Sladkokyslé mäso podľa Kristíny Tran (videorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/10951/masko-na-sladkokysly-sposob/",
+          "title": "Mäsko na sladkokyslý spôsob | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_beef_broccoli_noodles",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/37741/rychle-cinske-rezance-s-brokolicou-a-hovadzimi-kuskami/",
+          "title": "Rýchle čínske rezance s brokolicou a hovädzími kúskami | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/hovadzie-s-brokolicou-a-zelerom/43795-recept.html",
+          "title": "Hovädzie s brokolicou a zelerom - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_chicken_satay_rice",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kuracie-satay-s-arasidovou-omackou/91778-recept.html",
+          "title": "Kuracie satay s arašidovou omáčkou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/20244/fotorecept-kuracie-satay/",
+          "title": "FOTORECEPT: Kuracie satay | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_moussaka_potatoes",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/bulharska-musaka/76905-recept.html",
+          "title": "Bulharská musaka - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/11567/musaka/",
+          "title": "Musaka | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_shepherd_pie_turkey",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/pastiersky-kolac-shepherds-pie-fotorecept/15488-recept.html",
+          "title": "Pastiersky koláč - Shepherd´s Pie (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/81259/pastiersky-kolac-s-kapustou-fantasticky-obed-ci-vecera/",
+          "title": "Pastiersky koláč s kapustou: Fantastický obed či večera  | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_chicken_pilaf",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/pilaf/7629-recept.html",
+          "title": "Pilaf - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/51611/kuraci-pilaf/",
+          "title": "Kurací pilaf | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_cheesy_chicken_bake",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kuracie-prsia-so-zemiakmi-obed-z-jedneho-pekaca/87711-recept.html",
+          "title": "Kuracie prsia so zemiakmi - obed z jedného pekáča - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/4192/fotorecept-zapekane-kuracie-maso-so-syrom-a-cesnakom/",
+          "title": "FOTORECEPT: Zapekané kuracie mäso so syrom a cesnakom | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_meatball_soup",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/2461/polievka-s-masovymi-gulkami/",
+          "title": "Polievka s mäsovými guľkami | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/kelova-polievka-s-masovymi-gulkami-fotorecept/32321-recept.html",
+          "title": "Kelová polievka s mäsovými guľkami (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_bbq_chicken_wedges",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/marinovane-kuracie-palicky-a-domaca-bbq-omacka/80695-recept.html",
+          "title": "Marinované kuracie paličky a domáca BBQ omáčka - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/84266/stavnate-pecene-kuracie-stehna-v-maslovej-marinade-s-domacou-bbq-omackou-maso-odpadava-od-kosti-a-korka-chyti-lepkavy-lesk/",
+          "title": "Šťavnaté pečené kuracie stehná v maslovej marináde s domácou BBQ omáčkou: Mäso odpadáva od kosti a kôrka chytí lepkavý lesk | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/v-trube-pecene-zemiakove-mesiaciky/46966-recept.html",
+          "title": "V trúbe pečené zemiakové mesiačiky - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_kofta_couscous",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kofte-so-zeleninou-fotorecept/75200-recept.html",
+          "title": "Köfte so zeleninou (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/76069/najchutnejsie-turecke-fasirky-kofte-videorecept/",
+          "title": "Turecké fašírky Köfte, VIDEORECEPT | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_pasta_bake_beef",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/81552/jednoduche-zapekane-cestoviny-s-mletym-masom-skvely-obed-hotovy-behom-par-minut/",
+          "title": "Jednoduché zapekané cestoviny s mletým mäsom: Skvelý obed hotový behom pár minút! | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/pastitsio-zapekane-makarony-s-mletym-masom/92003-recept.html",
+          "title": "Pastitsio - zapekané makaróny s mletým mäsom - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_chicken_noodle_soup_asian",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/28335/cinska-zeleninova-polievka-s-kuracinou/",
+          "title": "Čínska zeleninová polievka s kuracinou | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/pho-ga/43725-recept.html",
+          "title": "Pho Ga - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/70025/videorecept-vietnamska-pho-ga-kuracia-polievka-s-vajickom-na-makko/",
+          "title": "VIDEORECEPT: Vietnamská PHO GA (kuracia polievka) s vajíčkom na mäkko | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_stuffed_potatoes_ham",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/pecene-plnene-zemiaky/19657-recept.html",
+          "title": "Pečené plnené zemiaky - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/16064/plnene-pecene-zemiaky/",
+          "title": "Plnené pečené zemiaky | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_chicken_corn_rice",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/panvicove-kuracie-rizoto-fotorecept/38489-recept.html",
+          "title": "Panvicove kuracie rizoto (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/39431/kuracie-rizoto-so-zeleninou/",
+          "title": "Kuracie rizoto so zeleninou | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "modern_pork_goulash_noodles",
+      "editorial_lane": "slovak_classic",
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/13237/bravcovy-gulas-s-cestovinami/",
+          "title": "Bravčový guláš s cestovinami | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/bravcovy-gulas/1253-recept.html",
+          "title": "Bravčový guláš - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
     }
   ]
 }
