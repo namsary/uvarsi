@@ -1,0 +1,50 @@
+{
+  "recipes": [
+    {
+      "id": "protein_turkey_cottage_wrap",
+      "version": 2,
+      "active": true,
+      "name_template": "Morčací wrap s cottage syrom",
+      "family": "protein_turkey_cottage_wrap",
+      "method": "pan",
+      "minutes": 30,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["panvica", "miska", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "turkey", "role": "protein", "candidates": ["turkey_breast"], "amount_per_adult": "140", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na tenké prúžky"},
+        {"key": "tortilla", "role": "starch", "candidates": ["tortilla"], "amount_per_adult": "2", "unit": "piece", "child_factor": "0.5", "required": true, "use": "main", "cut": null},
+        {"key": "cottage", "role": "protein", "candidates": ["cottage_cheese"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na tenké prúžky"},
+        {"key": "cucumber", "role": "vegetable", "candidates": ["cucumber"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na tenké plátky"},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kúsky"},
+        {"key": "lettuce", "role": "vegetable", "candidates": ["lettuce"], "amount_per_adult": "40", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na tenké pásiky"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "2", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "chives", "role": "seasoning", "candidates": ["chives"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "6", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nakrájaj {turkey.amount} {turkey.name} {turkey.cut}. Osoľ ich a okoreň čiernym korením.", "requires": ["turkey:raw"], "produces": ["turkey:cut"]},
+        {"text": "Nakrájaj {pepper.amount} {pepper.name} {pepper.cut}, {cucumber.amount} {cucumber.name} {cucumber.cut}, {tomato.amount} {tomato.name} {tomato.cut}, {lettuce.amount} {lettuce.name} {lettuce.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {chives.amount} {chives.name} {chives.cut}.", "requires": ["pepper:raw", "cucumber:raw", "tomato:raw", "lettuce:raw", "garlic:raw", "chives:raw"], "produces": ["pepper:cut", "cucumber:cut", "tomato:cut", "lettuce:cut", "garlic:cut", "chives:cut"]},
+        {"text": "Premiešaj v miske {cottage.amount} {cottage.name} s cesnakom, pažítkou a štipkou soli.", "requires": ["cottage:raw", "garlic:cut", "chives:cut"], "produces": ["cottage:spread", "garlic:spread", "chives:spread"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj morčacie prsia v panvici na strednom ohni 5 minút a priebežne ich obracaj, kým budú zlatisté a v strede biele. Pridaj papriku a opekaj ju 2 minúty, kým trochu zmäkne. Pri väčšej dávke mäso opekaj po častiach.", "requires": ["oil:raw", "turkey:cut", "pepper:cut", "panvica:free"], "produces": ["oil:used", "turkey:cooked", "pepper:cooked", "panvica:occupied"]},
+        {"text": "Odstav panvicu z ohňa a vmiešaj {paprika.amount} {paprika.name}. Prelož mäso so zeleninou do misky a panvicu utri papierovou utierkou.", "requires": ["paprika:raw", "turkey:cooked", "panvica:occupied"], "produces": ["paprika:cooked", "turkey:filling", "panvica:free"]},
+        {"text": "Zohrej každú {tortilla.amount} {tortilla.name} postupne v suchej panvici na strednom ohni 30 sekúnd z každej strany, kým zmäkne a pôjde ľahko zvinúť.", "requires": ["tortilla:raw", "panvica:free"], "produces": ["tortilla:warm", "panvica:free"]},
+        {"text": "Rozlož cottage cheese na tortilly a navrch pridaj rímsky šalát, uhorku, paradajky a morčacie prsia s paprikou. Tortilly pevne zaviň.", "requires": ["tortilla:warm", "cottage:spread", "garlic:spread", "chives:spread", "lettuce:cut", "cucumber:cut", "tomato:cut", "turkey:filling", "pepper:cooked", "paprika:cooked", "oil:used"], "produces": ["tortilla:wrapped", "cottage:wrapped", "garlic:wrapped", "chives:wrapped", "lettuce:wrapped", "cucumber:wrapped", "tomato:wrapped", "turkey:wrapped", "pepper:wrapped", "paprika:wrapped", "oil:wrapped"]},
+        {"text": "Rozdeľ wrapy na {portions} porcií a podávaj ich hneď.", "requires": ["tortilla:wrapped", "cottage:wrapped", "garlic:wrapped", "chives:wrapped", "lettuce:wrapped", "cucumber:wrapped", "tomato:wrapped", "turkey:wrapped", "pepper:wrapped", "paprika:wrapped", "oil:wrapped"], "produces": ["tortilla:served", "cottage:served", "garlic:served", "chives:served", "lettuce:served", "cucumber:served", "tomato:served", "turkey:served", "pepper:served", "paprika:served", "oil:served"]}
+      ],
+      "storage": {"refrigerated_days": 2, "instruction": "Opečené mäso, cottage zmes a nakrájanú zeleninu ulož oddelene do uzatvárateľných nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 2 dní a wrap zlož až pred jedlom, aby tortilla nezvlhla."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "protein_turkey_cottage_wrap",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://www.toprecepty.cz/recept/60950-celozrnne-tortilla-wraps-s-krutim-masem-a-velkou-zeleninovou-oblohou/", "title": "Celozrnné Tortilla Wraps s krůtím  masem a velkou zeleninovou oblohou - Toprecepty.cz", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/domace-tortilly-plnene-morcacim-masom-videorecept/76578-recept.html", "title": "Domáce tortilly plnené morčacím mäsom (videorecept) - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.toprecepty.cz/recept/84645-rychly-wrap-z-cottage-a-vajec/", "title": "Rychlý wrap z cottage a vajec - Toprecepty.cz", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

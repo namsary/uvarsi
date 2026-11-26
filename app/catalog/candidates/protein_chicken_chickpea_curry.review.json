@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "7ac658c2b95490b8110ef09036c94ab36343fed8c495f7587d7b73193cca977a",
+  "promoted_to": "03-one-pot.json",
+  "recipe_ids": [
+    "protein_chicken_chickpea_curry"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

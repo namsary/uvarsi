@@ -1,0 +1,45 @@
+{
+  "recipes": [
+    {
+      "id": "protein_egg_white_omelette_ham",
+      "version": 2,
+      "active": true,
+      "name_template": "Bielková omeleta so šunkou a zeleninou",
+      "family": "protein_egg_white_omelette_ham",
+      "method": "pan",
+      "minutes": 20,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["panvica s pokrievkou", "misa", "metlička", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "whites", "role": "protein", "candidates": ["egg_white"], "amount_per_adult": "200", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "egg", "role": "protein", "candidates": ["egg"], "amount_per_adult": "1", "unit": "piece", "child_factor": "0.75", "required": true, "use": "main", "cut": null},
+        {"key": "ham", "role": "protein", "candidates": ["ham"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "spinach", "role": "vegetable", "candidates": ["spinach"], "amount_per_adult": "40", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "chives", "role": "seasoning", "candidates": ["chives"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "5", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "bread", "role": "starch", "candidates": ["bread"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na krajce"}
+      ],
+      "pantry_basics": ["salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nakrájaj {ham.amount} {ham.name} {ham.cut}, {pepper.amount} {pepper.name} {pepper.cut}, {tomato.amount} {tomato.name} {tomato.cut} a {chives.amount} {chives.name} {chives.cut}. Priprav {spinach.amount} {spinach.name}.", "requires": ["ham:raw", "pepper:raw", "tomato:raw", "chives:raw", "spinach:raw"], "produces": ["ham:cut", "pepper:cut", "tomato:cut", "chives:cut", "spinach:ready"]},
+        {"text": "Rozšľahaj {egg.amount} {egg.name} v mise. Pridaj {whites.amount} {whites.name}, pažítku, štipku soli a čierne korenie a zmes znova krátko rozšľahaj.", "requires": ["egg:raw", "whites:raw", "chives:cut"], "produces": ["egg:mixed", "whites:mixed", "chives:mixed"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v panvici na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj šunku a papriku 3 minúty, kým paprika zmäkne. Pridaj paradajky a špenát a opekaj ich 1 minútu, kým špenát zvädne. Pri viacerých porciách priprav omelety postupne, každú z jednej porcie zeleniny a vaječnej zmesi.", "requires": ["oil:raw", "ham:cut", "pepper:cut", "tomato:cut", "spinach:ready", "panvica_s_pokrievkou:free"], "produces": ["oil:used", "ham:cooked", "pepper:cooked", "tomato:cooked", "spinach:cooked", "panvica_s_pokrievkou:occupied"]},
+        {"text": "Rozlož šunku a papriku rovnomerne po panvici a rozlej na ne vaječnú zmes. Prikry panvicu a zohrievaj omeletu na miernom ohni 6 minút, kým bielky celkom stuhnú. Omeletu prelož na polovicu a presuň ju na tanier.", "requires": ["egg:mixed", "whites:mixed", "chives:mixed", "ham:cooked", "pepper:cooked", "tomato:cooked", "spinach:cooked", "panvica_s_pokrievkou:occupied"], "produces": ["egg:cooked", "whites:cooked", "chives:cooked", "ham:omelette", "pepper:omelette", "tomato:omelette", "spinach:omelette", "panvica_s_pokrievkou:free"]},
+        {"text": "Nakrájaj {bread.amount} {bread.name} {bread.cut}.", "requires": ["bread:raw"], "produces": ["bread:cut"]},
+        {"text": "Podávaj omeletu hneď s chlebom a jedlo rozdeľ na {portions} porcií.", "requires": ["egg:cooked", "whites:cooked", "chives:cooked", "ham:omelette", "pepper:omelette", "tomato:omelette", "spinach:omelette", "oil:used", "bread:cut"], "produces": ["egg:served", "whites:served", "chives:served", "ham:served", "pepper:served", "tomato:served", "spinach:served", "oil:served", "bread:served"]}
+      ],
+      "storage": {"refrigerated_days": 1, "instruction": "Omeletu priprav tesne pred jedlom. Nakrájanú zeleninu a šunku môžeš uložiť v uzatvárateľnej nádobe v chladničke do druhého dňa, otvorené bielky spotrebuj podľa dátumu na obale."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "protein_egg_white_omelette_ham",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://dobruchut.aktuality.sk/recept/27473/fotorecept-bielkovinova-omeleta-s-porkom-a-harisou/", "title": "FOTORECEPT: Bielkovinová omeleta s pórkom a harisou | Dobruchut.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://recepty.aktuality.sk/recept/8999/rychla-omeleta-so-sunkou-a-syrom/", "title": "Rýchla omeleta so šunkou a syrom - recept 10min. | RECEPTY.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

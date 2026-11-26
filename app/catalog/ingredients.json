@@ -2041,6 +2041,40 @@
         "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 171533, Turkey, retail parts, thigh, meat and skin, raw; 80% edible yield after bone; https://fdc.nal.usda.gov/download-datasets/",
         "verified_on": "2026-11-26"
       }
+        },
+    {
+      "id": "pork_tenderloin",
+      "name": "bravčová panenka",
+      "synonyms": ["panenka bravčová", "bravčová panenka v celku", "bravčová panenka bez kosti"],
+      "category": "mäso",
+      "roles": ["protein"],
+      "diet_tags": [],
+      "allergens": [],
+      "edible_ratio": "1",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "120", "protein_g": "20.65", "fat_g": "3.53", "carbs_g": "0",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 168312, Pork, fresh, loin, tenderloin, separable lean and fat, raw; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
+    },
+    {
+      "id": "egg_white",
+      "name": "vaječné bielky",
+      "synonyms": ["tekuté vaječné bielky", "tekuté bielky", "vaječný bielok", "vaječný bielok tekutý", "pasterizované vaječné bielky"],
+      "category": "vajcia",
+      "roles": ["protein"],
+      "diet_tags": ["vegetarian"],
+      "allergens": ["egg"],
+      "edible_ratio": "1",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "52", "protein_g": "10.9", "fat_g": "0.17", "carbs_g": "0.73",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 172183, Egg, white, raw, fresh; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
     }
   ]
 }

@@ -118,6 +118,8 @@
     "quark": {"genitive": "tvarohu", "instrumental": "tvarohom"},
     "olives": {"genitive": "olív", "instrumental": "olivami"},
     "smoked_mackerel": {"genitive": "údenej makrely", "instrumental": "údenou makrelou"},
-    "turkey_thigh": {"genitive": "morčacieho stehna", "instrumental": "morčacím stehnom"}
+    "turkey_thigh": {"genitive": "morčacieho stehna", "instrumental": "morčacím stehnom"},
+    "pork_tenderloin": {"genitive": "bravčovej panenky", "instrumental": "bravčovou panenkou"},
+    "egg_white": {"genitive": "vaječných bielkov", "instrumental": "vaječnými bielkami"}
   }
 }

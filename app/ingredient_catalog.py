@@ -626,6 +626,49 @@ INGREDIENT_FORBIDDEN_OFFER_QUALIFIERS = MappingProxyType(
                 ("so",),
             )
         ),
+        # Wave 2, batch 10: high-protein dishes.
+        # A raw pork tenderloin; other species, smoked, marinated, stuffed
+        # or ready-cooked products are different foods.
+        "pork_tenderloin": frozenset(
+            (
+                ("hovädzia",),
+                ("hovadzia",),
+                ("morčacia",),
+                ("morcacia",),
+                ("kuracia",),
+                ("údená",),
+                ("udena",),
+                ("marinovaná",),
+                ("marinovana",),
+                ("plnená",),
+                ("plnena",),
+                ("pečená",),
+                ("pecena",),
+                ("grilovaná",),
+                ("grilovana",),
+                ("v", "slanine"),
+                ("s",),
+                ("so",),
+            )
+        ),
+        # Liquid pasteurised egg whites; dried powder, meringue or protein
+        # drinks are not a raw egg-white substitute.
+        "egg_white": frozenset(
+            (
+                ("sušené",),
+                ("susene",),
+                ("sušený",),
+                ("suseny",),
+                ("prášok",),
+                ("prasok",),
+                ("prášku",),
+                ("prasku",),
+                ("nápoj",),
+                ("napoj",),
+                ("pena",),
+                ("pusinky",),
+            )
+        ),
     }
 )
 

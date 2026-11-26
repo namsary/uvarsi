@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "445dfcc3b9b93db87c6fb2a463a107dfab1778d05e6e8908a1221342b1c9168b",
+  "promoted_to": "05-vegan.json",
+  "recipe_ids": [
+    "protein_tofu_bean_chili"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

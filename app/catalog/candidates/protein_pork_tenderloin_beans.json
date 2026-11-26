@@ -1,0 +1,52 @@
+{
+  "recipes": [
+    {
+      "id": "protein_pork_tenderloin_beans",
+      "version": 2,
+      "active": true,
+      "name_template": "Bravčová panenka s fazuľovým pyré",
+      "family": "protein_pork_tenderloin_beans",
+      "method": "pan",
+      "minutes": 40,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["panvica s pokrievkou", "hrniec", "sitko", "ponorný mixér", "miska", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "pork", "role": "protein", "candidates": ["pork_tenderloin"], "amount_per_adult": "160", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na medailóny hrubé 3 cm", "water_ml_per_adult": "40"},
+        {"key": "beans", "role": "protein", "candidates": ["white_beans_canned"], "amount_per_adult": "220", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "45"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "na plátky"},
+        {"key": "butter", "role": "fat", "candidates": ["butter"], "amount_per_adult": "10", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "thyme", "role": "seasoning", "candidates": ["thyme"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "8", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "150", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na mesiačiky"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "25", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "na tenké plátky"},
+        {"key": "vinegar", "role": "seasoning", "candidates": ["apple_cider_vinegar"], "amount_per_adult": "5", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "salad_oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "5", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nakrájaj {pork.amount} {pork.name} {pork.cut}. Osoľ ich z oboch strán a okoreň čiernym korením.", "requires": ["pork:raw"], "produces": ["pork:cut"]},
+        {"text": "Nakrájaj {garlic.amount} {garlic.name} {garlic.cut}, {tomato.amount} {tomato.name} {tomato.cut}, {onion.amount} {onion.name} {onion.cut} a {parsley.amount} {parsley.name} {parsley.cut}.", "requires": ["garlic:raw", "tomato:raw", "onion:raw", "parsley:raw"], "produces": ["garlic:cut", "tomato:cut", "onion:cut", "parsley:cut"]},
+        {"text": "Sceď {beans.amount} {beans.name} v sitku a prepláchni ju studenou vodou.", "requires": ["beans:raw", "sitko:free"], "produces": ["beans:drained", "sitko:free"]},
+        {"text": "Vlož bielu fazuľu a cesnak do hrnca a prilej {beans.water} vody. Var bielu fazuľu s cesnakom v hrnci na miernom ohni 8 minút, kým cesnak úplne zmäkne.", "requires": ["beans:drained", "garlic:cut", "hrniec:free"], "produces": ["beans:cooked", "garlic:cooked", "hrniec:occupied"]},
+        {"text": "Pridaj {butter.amount} {butter.name} do hrnca. Rozmixuj fazuľu ponorným mixérom na hladké pyré a ak je príliš husté, rozrieď ho lyžicou horúcej vody. Pyré osoľ a nechaj ho prikryté v teple.", "requires": ["butter:raw", "beans:cooked", "garlic:cooked", "hrniec:occupied"], "produces": ["butter:cooked", "beans:pureed", "garlic:pureed"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v panvici na strednom ohni 2 minúty, kým sa začne lesknúť.", "requires": ["oil:raw", "panvica_s_pokrievkou:free"], "produces": ["oil:hot", "panvica_s_pokrievkou:occupied"]},
+        {"text": "Opekaj medailóny z bravčovej panenky v panvici na strednom ohni 3 minúty z každej strany, kým budú zlatisté. Pri väčšej dávke ich opekaj po častiach, aby sa neprekrývali.", "requires": ["pork:cut", "oil:hot", "panvica_s_pokrievkou:occupied"], "produces": ["pork:seared"]},
+        {"text": "Pridaj {thyme.amount} {thyme.name} do panvice a prilej {pork.water} vody. Prikry panvicu a dus medailóny z bravčovej panenky na miernom ohni 4 minúty, kým mäso po nakrojení pustí číru šťavu. Potom ich nechaj 3 minúty odpočívať.", "requires": ["thyme:raw", "pork:seared", "panvica_s_pokrievkou:occupied"], "produces": ["thyme:cooked", "pork:cooked", "oil:used"]},
+        {"text": "Premiešaj v miske paradajky, cibuľu, {vinegar.amount} {vinegar.name}, {salad_oil.amount} {salad_oil.name}, soľ a čierne korenie.", "requires": ["tomato:cut", "onion:cut", "vinegar:raw", "salad_oil:raw"], "produces": ["tomato:salad", "onion:salad", "vinegar:salad", "salad_oil:salad"]},
+        {"text": "Rozdeľ fazuľové pyré na {portions} porcií, navrch polož medailóny z bravčovej panenky a polej ich výpekom z panvice. Podávaj so šalátom a posypané petržlenovou vňaťou.", "requires": ["beans:pureed", "garlic:pureed", "butter:cooked", "pork:cooked", "thyme:cooked", "oil:used", "tomato:salad", "onion:salad", "vinegar:salad", "salad_oil:salad", "parsley:cut"], "produces": ["beans:served", "garlic:served", "butter:served", "pork:served", "thyme:served", "oil:served", "tomato:served", "onion:served", "vinegar:served", "salad_oil:served", "parsley:served", "panvica_s_pokrievkou:free", "hrniec:free"]}
+      ],
+      "storage": {"refrigerated_days": 2, "instruction": "Medailóny s výpekom, pyré a šalát ulož oddelene do uzatvárateľných nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 2 dní; mäso prehrej s výpekom pod pokrievkou na miernom ohni a pyré rozrieď lyžicou vody, šalát podávaj studený."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "protein_pork_tenderloin_beans",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/panenka-s-dvojakou-fazulou-na-vine/72295-recept.html", "title": "Panenka s dvojakou fazuľou na víne - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/68973/bravcova-panenka-s-jablkovo-zelerovym-pyre/", "title": "Bravčová panenka s jablkovo-zelerovým pyré | Dobruchut.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/4670/fazulove-pyre/", "title": "Fazuľové pyré | Dobruchut.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

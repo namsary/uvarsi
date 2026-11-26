@@ -1,0 +1,49 @@
+{
+  "recipes": [
+    {
+      "id": "protein_tuna_egg_salad_potatoes",
+      "version": 2,
+      "active": true,
+      "name_template": "Tuniakový šalát so zemiakmi a vajcom",
+      "family": "protein_tuna_egg_salad_potatoes",
+      "method": "salad",
+      "minutes": 50,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["hrniec", "malý hrniec", "veľká miska", "miska", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "potato", "role": "starch", "candidates": ["potato"], "amount_per_adult": "220", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "tuna", "role": "protein", "candidates": ["tuna"], "amount_per_adult": "120", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "egg", "role": "protein", "candidates": ["egg"], "amount_per_adult": "2", "unit": "piece", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "pickle", "role": "vegetable", "candidates": ["pickled_cucumber"], "amount_per_adult": "1", "unit": "piece", "child_factor": "0.5", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "30", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "yogurt", "role": "dairy", "candidates": ["plain_yogurt"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "mustard", "role": "seasoning", "candidates": ["mustard"], "amount_per_adult": "8", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "lemon", "role": "seasoning", "candidates": ["lemon"], "amount_per_adult": "10", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "dill", "role": "seasoning", "candidates": ["dill"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "5", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Vlož {potato.amount} {potato.name} do hrnca. Nechaj ich v šupke, dolej studenú vodu tak, aby boli ponorené, a vodu osoľ.", "requires": ["potato:raw", "hrniec:free"], "produces": ["potato:pot", "hrniec:occupied"]},
+        {"text": "Var zemiaky v hrnci na miernom ohni 25 minút, kým zmäknú. Potom ich sceď a nechaj 15 minút vychladnúť.", "requires": ["potato:pot", "hrniec:occupied"], "produces": ["potato:cooked", "hrniec:free"]},
+        {"text": "Vlož {egg.amount} {egg.name} do malého hrnca. Dolej studenú vodu do výšky asi 2 cm nad vajcia. Var vajcia v malom hrnci na strednom ohni 10 minút od začiatku varu, kým žĺtok úplne stuhne. Uvarené vajcia schlaď v studenej vode a ošúp.", "requires": ["egg:raw", "maly_hrniec:free"], "produces": ["egg:cooked", "maly_hrniec:free"]},
+        {"text": "Sceď {tuna.amount} {tuna.name} a vidličkou ho rozober na väčšie kúsky.", "requires": ["tuna:raw"], "produces": ["tuna:flaked"]},
+        {"text": "Nakrájaj {onion.amount} {onion.name} {onion.cut}, {pickle.amount} {pickle.name} {pickle.cut} a {dill.amount} {dill.name} {dill.cut}. Priprav {lemon.amount} {lemon.name} a vytlač z neho šťavu.", "requires": ["onion:raw", "pickle:raw", "dill:raw", "lemon:raw"], "produces": ["onion:cut", "pickle:cut", "dill:cut", "lemon:juiced"]},
+        {"text": "Premiešaj v miske {yogurt.amount} {yogurt.name}, {mustard.amount} {mustard.name}, {oil.amount} {oil.name}, citrónovú šťavu, soľ a čierne korenie na hladkú zálievku.", "requires": ["yogurt:raw", "mustard:raw", "oil:raw", "lemon:juiced"], "produces": ["yogurt:dressing", "mustard:dressing", "oil:dressing", "lemon:dressing"]},
+        {"text": "Ošúp vychladnuté zemiaky a nakrájaj ich na kocky. Premiešaj ich vo veľkej miske s cibuľou, uhorkami, kôprom a zálievkou.", "requires": ["potato:cooked", "onion:cut", "pickle:cut", "dill:cut", "yogurt:dressing", "mustard:dressing", "oil:dressing", "lemon:dressing"], "produces": ["potato:salad", "onion:salad", "pickle:salad", "dill:salad", "yogurt:salad", "mustard:salad", "oil:salad", "lemon:salad"]},
+        {"text": "Pridaj tuniaka vo vlastnej šťave do veľkej misky. Šalát jemne premiešaj, aby sa ryba nerozpadla na drobné kúsky, a nechaj ho 15 minút v chladničke odležať.", "requires": ["tuna:flaked", "potato:salad"], "produces": ["tuna:salad"]},
+        {"text": "Rozdeľ šalát na {portions} porcií, na každú porciu polož vajcia nakrájané na štvrtiny a podávaj.", "requires": ["tuna:salad", "potato:salad", "onion:salad", "pickle:salad", "dill:salad", "yogurt:salad", "mustard:salad", "oil:salad", "lemon:salad", "egg:cooked"], "produces": ["tuna:served", "potato:served", "onion:served", "pickle:served", "dill:served", "yogurt:served", "mustard:served", "oil:served", "lemon:served", "egg:served"]}
+      ],
+      "storage": {"refrigerated_days": 2, "instruction": "Šalát ulož do uzavretej nádoby a hneď ho odlož do chladničky. Zjedz ho do 2 dní a podávaj ho studený; vajcia nakrájaj a pridaj až na tanier."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "protein_tuna_egg_salad_potatoes",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/tuniakovo-zemiakovy-salat-fotorecept/73917-recept.html", "title": "Tuniakovo-zemiakový šalát (fotorecept) - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/77856/salat-nicoise-fit-salat-so-zemiakmi-a-tuniakom/", "title": "Šalát Niçoise: Fit šalát so zemiakmi a tuniakom  | Dobruchut.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

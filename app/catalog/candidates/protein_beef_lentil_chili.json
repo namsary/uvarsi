@@ -1,0 +1,53 @@
+{
+  "recipes": [
+    {
+      "id": "protein_beef_lentil_chili",
+      "version": 2,
+      "active": true,
+      "name_template": "Hovädzie chilli so šošovicou",
+      "family": "protein_beef_lentil_chili",
+      "method": "pot",
+      "minutes": 55,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["veľký hrniec", "hrniec", "sitko", "vareška", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "beef", "role": "protein", "candidates": ["beef_mince"], "amount_per_adult": "130", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "lentils", "role": "protein", "candidates": ["red_lentils"], "amount_per_adult": "40", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "180"},
+        {"key": "beans", "role": "protein", "candidates": ["beans_canned"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "150", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "paste", "role": "vegetable", "candidates": ["tomato_paste"], "amount_per_adult": "20", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "cumin", "role": "seasoning", "candidates": ["cumin"], "amount_per_adult": "1.5", "unit": "g", "child_factor": "0.4", "required": true, "use": "addition", "cut": null},
+        {"key": "chili", "role": "seasoning", "candidates": ["chili_powder"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.25", "required": true, "use": "addition", "cut": null},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "2", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "8", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "rice", "role": "starch", "candidates": ["rice"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nakrájaj {onion.amount} {onion.name} {onion.cut} a {garlic.amount} {garlic.name} {garlic.cut}. Nakrájaj {pepper.amount} {pepper.name} a {tomato.amount} {tomato.name} na malé kocky.", "requires": ["onion:raw", "garlic:raw", "pepper:raw", "tomato:raw"], "produces": ["onion:cut", "garlic:cut", "pepper:cut", "tomato:cut"]},
+        {"text": "Prepláchni {lentils.amount} {lentils.name} v sitku pod studenou vodou, kým voda nebude číra.", "requires": ["lentils:raw", "sitko:free"], "produces": ["lentils:rinsed", "sitko:free"]},
+        {"text": "Sceď {beans.amount} {beans.name} v sitku a prepláchni ju studenou vodou.", "requires": ["beans:raw", "sitko:free"], "produces": ["beans:drained", "sitko:free"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cibuľu a papriku 5 minút, kým zmäknú. Pridaj cesnak a opekaj ho 30 sekúnd, kým zavonia.", "requires": ["oil:raw", "onion:cut", "pepper:cut", "garlic:cut", "velky_hrniec:free"], "produces": ["oil:used", "onion:cooked", "pepper:cooked", "garlic:cooked", "velky_hrniec:occupied"]},
+        {"text": "Pridaj {beef.amount} {beef.name} do hrnca. Opekaj mleté hovädzie mäso na strednom ohni 7 minút a rozbíjaj ho vareškou, kým bude miestami zlatisté a rozpadne sa na drobné kúsky. Pridaj {paste.amount} {paste.name}, {cumin.amount} {cumin.name} a {chili.amount} {chili.name} a opekaj ich 1 minútu, kým zavoňajú.", "requires": ["beef:raw", "paste:raw", "cumin:raw", "chili:raw", "onion:cooked", "velky_hrniec:occupied"], "produces": ["beef:browned", "paste:cooked", "cumin:cooked", "chili:cooked"]},
+        {"text": "Odstav hrniec z ohňa a vmiešaj {paprika.amount} {paprika.name}. Hneď pridaj paradajky, šošovicu a {lentils.water} vody a všetko premiešaj.", "requires": ["paprika:raw", "tomato:cut", "lentils:rinsed", "beef:browned"], "produces": ["paprika:cooked", "tomato:pot", "lentils:pot"]},
+        {"text": "Var červenú šošovicu s mäsom vo veľkom hrnci na miernom ohni 20 minút, kým šošovica zmäkne a chilli zhustne. Občas premiešaj, aby sa nič neprichytilo, a ak treba, dolej trochu vody.", "requires": ["lentils:pot", "tomato:pot", "beef:browned", "velky_hrniec:occupied"], "produces": ["lentils:cooked", "tomato:cooked", "beef:cooked"]},
+        {"text": "Pridaj červenú fazuľu do hrnca a var ju na miernom ohni 5 minút, kým chilli opäť začne bublať.", "requires": ["beans:drained", "lentils:cooked"], "produces": ["beans:cooked"]},
+        {"text": "Nalej {rice.water} vody do hrnca a pridaj štipku soli. Vsyp {rice.amount} {rice.name} do hrnca a prikry ho. Var ryžu na miernom ohni 15 minút, kým vsiakne vodu a zmäkne. Potom ju nechaj 5 minút prikrytú postáť.", "requires": ["rice:raw", "hrniec:free"], "produces": ["rice:cooked", "hrniec:free"]},
+        {"text": "Dochuť chilli soľou a čiernym korením. Rozdeľ ryžu a chilli na {portions} porcií a podávaj.", "requires": ["beef:cooked", "lentils:cooked", "beans:cooked", "tomato:cooked", "paste:cooked", "onion:cooked", "pepper:cooked", "garlic:cooked", "cumin:cooked", "chili:cooked", "paprika:cooked", "oil:used", "rice:cooked"], "produces": ["beef:served", "lentils:served", "beans:served", "tomato:served", "paste:served", "onion:served", "pepper:served", "garlic:served", "cumin:served", "chili:served", "paprika:served", "oil:served", "rice:served", "velky_hrniec:free"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Chilli a ryžu ulož oddelene do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; chilli prehrej v hrnci na miernom ohni, kým začne bublať, a podľa potreby prilej trochu vody."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "protein_beef_lentil_chili",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://dobruchut.aktuality.sk/recept/16829/chilli-con-carne/", "title": "Chilli con carne | Dobruchut.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/cili-z-cervenej-sosovice/72550-recept.html", "title": "Čili z červenej šošovice - recept | Varecha.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

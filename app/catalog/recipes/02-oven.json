@@ -10353,6 +10353,1312 @@
         "refrigerated_days": 3,
         "instruction": "Mäso odobraté od kosti, zemiaky a výpek rozdeľ do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní a porciu prehrej iba raz, prikrytú a s lyžicou výpeku, kým bude celá horúca."
       }
+    },
+    {
+      "id": "protein_chicken_cottage_bake",
+      "version": 2,
+      "active": true,
+      "name_template": "Zapekané kuracie prsia s cottage syrom",
+      "family": "protein_chicken_cottage_bake",
+      "method": "oven",
+      "minutes": 55,
+      "modes": [
+        "standard",
+        "high_protein"
+      ],
+      "equipment": [
+        "rúra",
+        "pekáč",
+        "hrniec",
+        "miska",
+        "nôž",
+        "doska na krájanie",
+        "strúhadlo",
+        "štetec"
+      ],
+      "slots": [
+        {
+          "key": "chicken",
+          "role": "protein",
+          "candidates": [
+            "chicken_breast"
+          ],
+          "amount_per_adult": "170",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "40"
+        },
+        {
+          "key": "cottage",
+          "role": "protein",
+          "candidates": [
+            "cottage_cheese"
+          ],
+          "amount_per_adult": "100",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "100",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na plátky"
+        },
+        {
+          "key": "cheese",
+          "role": "dairy",
+          "candidates": [
+            "hard_cheese"
+          ],
+          "amount_per_adult": "15",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "chives",
+          "role": "seasoning",
+          "candidates": [
+            "chives"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "potato",
+          "role": "starch",
+          "candidates": [
+            "potato"
+          ],
+          "amount_per_adult": "250",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na štvrtiny"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "6",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "parsley",
+          "role": "seasoning",
+          "candidates": [
+            "parsley"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Predhrej rúru na 200 °C.",
+          "requires": [
+            "rura:free"
+          ],
+          "produces": [
+            "rura:hot"
+          ]
+        },
+        {
+          "text": "Nakrájaj {garlic.amount} {garlic.name} {garlic.cut}, {chives.amount} {chives.name} {chives.cut} a {parsley.amount} {parsley.name} {parsley.cut}. Nastrúhaj {cheese.amount} {cheese.name} nahrubo.",
+          "requires": [
+            "garlic:raw",
+            "chives:raw",
+            "parsley:raw",
+            "cheese:raw"
+          ],
+          "produces": [
+            "garlic:cut",
+            "chives:cut",
+            "parsley:cut",
+            "cheese:grated"
+          ]
+        },
+        {
+          "text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich {potato.cut}. Vlož zemiaky do hrnca, dolej studenú vodu tak, aby boli ponorené, a vodu osoľ.",
+          "requires": [
+            "potato:raw",
+            "hrniec:free"
+          ],
+          "produces": [
+            "potato:pot",
+            "hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Var zemiaky v hrnci na miernom ohni 20 minút, kým zmäknú. Potom ich sceď, premiešaj s petržlenovou vňaťou a nechaj ich prikryté v teple. Kým sa zemiaky varia, priprav mäso.",
+          "requires": [
+            "potato:pot",
+            "parsley:cut",
+            "hrniec:occupied"
+          ],
+          "produces": [
+            "potato:cooked",
+            "parsley:mixed",
+            "hrniec:free"
+          ]
+        },
+        {
+          "text": "Nakrájaj {chicken.amount} {chicken.name} pozdĺžne na plátky hrubé asi 2 cm. Osoľ ich z oboch strán a okoreň čiernym korením.",
+          "requires": [
+            "chicken:raw"
+          ],
+          "produces": [
+            "chicken:sliced"
+          ]
+        },
+        {
+          "text": "Nalej {oil.amount} {oil.name} do pekáča. Rozotri ho štetcom po dne a rozlož kuracie prsia do pekáča vedľa seba.",
+          "requires": [
+            "oil:raw",
+            "chicken:sliced",
+            "pekac:free"
+          ],
+          "produces": [
+            "oil:pan",
+            "chicken:pan",
+            "pekac:occupied"
+          ]
+        },
+        {
+          "text": "Premiešaj v miske {cottage.amount} {cottage.name} s cesnakom, pažítkou a štipkou čierneho korenia. Zmes rovnomerne rozotri na kuracie prsia.",
+          "requires": [
+            "cottage:raw",
+            "garlic:cut",
+            "chives:cut",
+            "chicken:pan"
+          ],
+          "produces": [
+            "cottage:topping",
+            "garlic:topping",
+            "chives:topping",
+            "chicken:topped"
+          ]
+        },
+        {
+          "text": "Nakrájaj {tomato.amount} {tomato.name} {tomato.cut}. Rozlož paradajky na kuracie prsia a navrch rozlož tvrdý syr.",
+          "requires": [
+            "tomato:raw",
+            "cheese:grated",
+            "chicken:topped"
+          ],
+          "produces": [
+            "tomato:topping",
+            "cheese:topping",
+            "chicken:ready"
+          ]
+        },
+        {
+          "text": "Prilej {chicken.water} vody do pekáča, aby mäso pod syrom zostalo šťavnaté.",
+          "requires": [
+            "chicken:ready"
+          ],
+          "produces": [
+            "chicken:watered"
+          ]
+        },
+        {
+          "text": "Peč kuracie prsia v pekáči v rúre pri 200 °C 22 minút, kým bude syr zlatistý a mäso v strede biele a šťavnaté.",
+          "requires": [
+            "chicken:watered",
+            "cottage:topping",
+            "garlic:topping",
+            "chives:topping",
+            "tomato:topping",
+            "cheese:topping",
+            "oil:pan",
+            "rura:hot"
+          ],
+          "produces": [
+            "chicken:baked",
+            "cottage:baked",
+            "garlic:baked",
+            "chives:baked",
+            "tomato:baked",
+            "cheese:baked",
+            "oil:baked"
+          ]
+        },
+        {
+          "text": "Rozdeľ kuracie prsia so šťavou z pekáča a zemiaky s petržlenovou vňaťou na {portions} porcií a podávaj.",
+          "requires": [
+            "chicken:baked",
+            "cottage:baked",
+            "garlic:baked",
+            "chives:baked",
+            "tomato:baked",
+            "cheese:baked",
+            "oil:baked",
+            "potato:cooked",
+            "parsley:mixed"
+          ],
+          "produces": [
+            "chicken:served",
+            "cottage:served",
+            "garlic:served",
+            "chives:served",
+            "tomato:served",
+            "cheese:served",
+            "oil:served",
+            "potato:served",
+            "parsley:served",
+            "pekac:free",
+            "rura:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Kuracie prsia so šťavou a zemiaky ulož do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní a prehrej ich prikryté alobalom v rúre pri 180 °C asi 15 minút, kým budú horúce."
+      }
+    },
+    {
+      "id": "protein_beef_potato_pan",
+      "version": 2,
+      "active": true,
+      "name_template": "Hovädzie s pečenými zemiakmi a zeleninou",
+      "family": "protein_beef_potato_pan",
+      "method": "oven",
+      "minutes": 150,
+      "modes": [
+        "standard",
+        "high_protein"
+      ],
+      "equipment": [
+        "rúra",
+        "panvica",
+        "pekáč s pokrievkou",
+        "pekáč",
+        "miska",
+        "nôž",
+        "doska na krájanie",
+        "papierová utierka"
+      ],
+      "slots": [
+        {
+          "key": "beef",
+          "role": "protein",
+          "candidates": [
+            "beef_round"
+          ],
+          "amount_per_adult": "180",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "150"
+        },
+        {
+          "key": "potato",
+          "role": "starch",
+          "candidates": [
+            "potato"
+          ],
+          "amount_per_adult": "260",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na mesiačiky"
+        },
+        {
+          "key": "carrot",
+          "role": "vegetable",
+          "candidates": [
+            "carrot"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "celeriac",
+          "role": "vegetable",
+          "candidates": [
+            "celeriac"
+          ],
+          "amount_per_adult": "40",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "na mesiačiky"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "na plátky"
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "10",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "thyme",
+          "role": "seasoning",
+          "candidates": [
+            "thyme"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "caraway",
+          "role": "seasoning",
+          "candidates": [
+            "caraway"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "8",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "potato_oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "8",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "parsley",
+          "role": "seasoning",
+          "candidates": [
+            "parsley"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Predhrej rúru na 170 °C.",
+          "requires": [
+            "rura:free"
+          ],
+          "produces": [
+            "rura:hot"
+          ]
+        },
+        {
+          "text": "Osuš {beef.amount} {beef.name} papierovou utierkou. Osoľ ho zo všetkých strán a okoreň čiernym korením.",
+          "requires": [
+            "beef:raw"
+          ],
+          "produces": [
+            "beef:seasoned"
+          ]
+        },
+        {
+          "text": "Ošúp {carrot.amount} {carrot.name} a {celeriac.amount} {celeriac.name}, mrkvu nakrájaj na hrubé kolieska a zeler na kocky. Nakrájaj {onion.amount} {onion.name} {onion.cut} a {garlic.amount} {garlic.name} {garlic.cut}.",
+          "requires": [
+            "carrot:raw",
+            "celeriac:raw",
+            "onion:raw",
+            "garlic:raw"
+          ],
+          "produces": [
+            "carrot:cut",
+            "celeriac:cut",
+            "onion:cut",
+            "garlic:cut"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} v panvici na silnom ohni 2 minúty, kým sa začne lesknúť. Opekaj hovädzie zadné v celku v panvici na silnom ohni 8 minút a obracaj ho, kým bude zo všetkých strán zlatisté. Viac kusov mäsa opekaj postupne.",
+          "requires": [
+            "oil:raw",
+            "beef:seasoned",
+            "panvica:free"
+          ],
+          "produces": [
+            "oil:used",
+            "beef:seared",
+            "panvica:free"
+          ]
+        },
+        {
+          "text": "Rozlož mrkvu, zeler, cibuľu a cesnak do pekáča s pokrievkou a polož na ne opečené mäso. Premiešaj v miske {paste.amount} {paste.name}, {thyme.amount} {thyme.name} a {beef.water} vody a vylej to do pekáča okolo mäsa.",
+          "requires": [
+            "carrot:cut",
+            "celeriac:cut",
+            "onion:cut",
+            "garlic:cut",
+            "beef:seared",
+            "paste:raw",
+            "thyme:raw",
+            "pekac_s_pokrievkou:free"
+          ],
+          "produces": [
+            "carrot:pan",
+            "celeriac:pan",
+            "onion:pan",
+            "garlic:pan",
+            "beef:pan",
+            "paste:pan",
+            "thyme:pan",
+            "pekac_s_pokrievkou:occupied"
+          ]
+        },
+        {
+          "text": "Prikry pekáč pokrievkou. Peč hovädzie zadné v pekáči v rúre pri 170 °C 75 minút, kým mäso začne byť mäkké.",
+          "requires": [
+            "beef:pan",
+            "carrot:pan",
+            "celeriac:pan",
+            "onion:pan",
+            "garlic:pan",
+            "paste:pan",
+            "thyme:pan",
+            "rura:hot"
+          ],
+          "produces": [
+            "beef:braising",
+            "carrot:braising",
+            "celeriac:braising",
+            "onion:braising",
+            "garlic:braising",
+            "paste:braising",
+            "thyme:braising"
+          ]
+        },
+        {
+          "text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich {potato.cut}. Rozlož zemiaky do druhého pekáča. Pridaj {potato_oil.amount} {potato_oil.name}, {caraway.amount} {caraway.name} a štipku soli a zemiaky premiešaj.",
+          "requires": [
+            "potato:raw",
+            "potato_oil:raw",
+            "caraway:raw",
+            "pekac:free"
+          ],
+          "produces": [
+            "potato:pan",
+            "potato_oil:pan",
+            "caraway:pan",
+            "pekac:occupied"
+          ]
+        },
+        {
+          "text": "Peč zemiaky v pekáči v rúre pri 200 °C 40 minút, kým budú zlatisté a mäkké; v polovici ich premiešaj. Teplotu rúry zvýš na 200 °C hneď, ako zemiaky vložíš k mäsu. Mäso sa zatiaľ pečie ďalej pod pokrievkou, kým bude celkom mäkké.",
+          "requires": [
+            "potato:pan",
+            "potato_oil:pan",
+            "caraway:pan",
+            "beef:braising",
+            "carrot:braising",
+            "celeriac:braising",
+            "onion:braising",
+            "garlic:braising",
+            "paste:braising",
+            "thyme:braising"
+          ],
+          "produces": [
+            "potato:roasted",
+            "potato_oil:roasted",
+            "caraway:roasted",
+            "beef:cooked",
+            "carrot:cooked",
+            "celeriac:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "paste:cooked",
+            "thyme:cooked"
+          ]
+        },
+        {
+          "text": "Vyber mäso z pekáča a nechaj ho 10 minút odpočívať. Potom ho nakrájaj naprieč vláknami na tenké plátky a nakrájaj {parsley.amount} {parsley.name} {parsley.cut}.",
+          "requires": [
+            "beef:cooked",
+            "parsley:raw"
+          ],
+          "produces": [
+            "beef:sliced",
+            "parsley:cut"
+          ]
+        },
+        {
+          "text": "Rozdeľ plátky mäsa, zeleninu s výpekom a zemiaky na {portions} porcií. Podávaj posypané petržlenovou vňaťou.",
+          "requires": [
+            "beef:sliced",
+            "carrot:cooked",
+            "celeriac:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "paste:cooked",
+            "thyme:cooked",
+            "potato:roasted",
+            "potato_oil:roasted",
+            "caraway:roasted",
+            "oil:used",
+            "parsley:cut"
+          ],
+          "produces": [
+            "beef:served",
+            "carrot:served",
+            "celeriac:served",
+            "onion:served",
+            "garlic:served",
+            "paste:served",
+            "thyme:served",
+            "potato:served",
+            "potato_oil:served",
+            "caraway:served",
+            "oil:served",
+            "parsley:served",
+            "pekac:free",
+            "pekac_s_pokrievkou:free",
+            "rura:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Plátky mäsa ulož s výpekom a zeleninou do plytkej nádoby, zemiaky zvlášť, a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; mäso prehrej s výpekom pod pokrievkou na miernom ohni, aby nevyschlo."
+      }
+    },
+    {
+      "id": "protein_salmon_lentils",
+      "version": 2,
+      "active": true,
+      "name_template": "Losos so šošovicou",
+      "family": "protein_salmon_lentils",
+      "method": "oven",
+      "minutes": 45,
+      "modes": [
+        "standard",
+        "high_protein"
+      ],
+      "equipment": [
+        "rúra",
+        "plech",
+        "papier na pečenie",
+        "hrniec",
+        "sitko",
+        "panvica",
+        "miska",
+        "štetec",
+        "nôž",
+        "doska na krájanie"
+      ],
+      "slots": [
+        {
+          "key": "salmon",
+          "role": "protein",
+          "candidates": [
+            "salmon"
+          ],
+          "amount_per_adult": "140",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "lentils",
+          "role": "protein",
+          "candidates": [
+            "lentils"
+          ],
+          "amount_per_adult": "70",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "320"
+        },
+        {
+          "key": "carrot",
+          "role": "vegetable",
+          "candidates": [
+            "carrot"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "40",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "thyme",
+          "role": "seasoning",
+          "candidates": [
+            "thyme"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "mustard",
+          "role": "seasoning",
+          "candidates": [
+            "mustard"
+          ],
+          "amount_per_adult": "6",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "lemon",
+          "role": "seasoning",
+          "candidates": [
+            "lemon"
+          ],
+          "amount_per_adult": "15",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "parsley",
+          "role": "seasoning",
+          "candidates": [
+            "parsley"
+          ],
+          "amount_per_adult": "6",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "8",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "salmon_oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "4",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Prepláchni {lentils.amount} {lentils.name} v sitku pod studenou vodou. Vsyp šošovicu do hrnca a prilej {lentils.water} vody.",
+          "requires": [
+            "lentils:raw",
+            "sitko:free",
+            "hrniec:free"
+          ],
+          "produces": [
+            "lentils:pot",
+            "sitko:free",
+            "hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Var šošovicu v hrnci na miernom ohni 25 minút, kým zmäkne, ale nerozpadne sa. Na konci ju osoľ a zvyšnú vodu sceď cez sitko.",
+          "requires": [
+            "lentils:pot",
+            "hrniec:occupied"
+          ],
+          "produces": [
+            "lentils:cooked",
+            "hrniec:free"
+          ]
+        },
+        {
+          "text": "Predhrej rúru na 200 °C.",
+          "requires": [
+            "rura:free"
+          ],
+          "produces": [
+            "rura:hot"
+          ]
+        },
+        {
+          "text": "Nakrájaj {carrot.amount} {carrot.name} {carrot.cut}, {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {parsley.amount} {parsley.name} {parsley.cut}. Priprav {lemon.amount} {lemon.name} a vytlač z neho šťavu.",
+          "requires": [
+            "carrot:raw",
+            "onion:raw",
+            "garlic:raw",
+            "parsley:raw",
+            "lemon:raw"
+          ],
+          "produces": [
+            "carrot:cut",
+            "onion:cut",
+            "garlic:cut",
+            "parsley:cut",
+            "lemon:juiced"
+          ]
+        },
+        {
+          "text": "Osuš {salmon.amount} {salmon.name} papierovou utierkou, osoľ ho a okoreň čiernym korením. Polož ho kožou nadol na plech vystlaný papierom na pečenie. Nalej {salmon_oil.amount} {salmon_oil.name} do misky. Štetcom ním natri vrch ryby.",
+          "requires": [
+            "salmon:raw",
+            "salmon_oil:raw",
+            "plech:free"
+          ],
+          "produces": [
+            "salmon:tray",
+            "salmon_oil:tray",
+            "plech:occupied"
+          ]
+        },
+        {
+          "text": "Peč lososa na plechu v rúre pri 200 °C 13 minút, kým sa dá ľahko rozdeliť vidličkou a povrch bude jemne zlatistý.",
+          "requires": [
+            "salmon:tray",
+            "salmon_oil:tray",
+            "rura:hot"
+          ],
+          "produces": [
+            "salmon:baked",
+            "salmon_oil:baked"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} v panvici na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cibuľu a mrkvu 6 minút, kým mrkva zmäkne. Pridaj cesnak a {thyme.amount} {thyme.name} a opekaj ich 30 sekúnd, kým zavoňajú.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "carrot:cut",
+            "garlic:cut",
+            "thyme:raw",
+            "panvica:free"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "carrot:cooked",
+            "garlic:cooked",
+            "thyme:cooked",
+            "panvica:occupied"
+          ]
+        },
+        {
+          "text": "Pridaj šošovicu do panvice. Zohrievaj šošovicu so zeleninou na miernom ohni 3 minúty, kým z nej začne pariť. Odstav panvicu z ohňa a vmiešaj {mustard.amount} {mustard.name}, citrónovú šťavu a petržlenovú vňať.",
+          "requires": [
+            "lentils:cooked",
+            "onion:cooked",
+            "carrot:cooked",
+            "mustard:raw",
+            "lemon:juiced",
+            "parsley:cut",
+            "panvica:occupied"
+          ],
+          "produces": [
+            "lentils:finished",
+            "mustard:mixed",
+            "lemon:mixed",
+            "parsley:mixed",
+            "panvica:free"
+          ]
+        },
+        {
+          "text": "Rozdeľ šošovicu na {portions} porcií, navrch polož lososa a podávaj.",
+          "requires": [
+            "lentils:finished",
+            "onion:cooked",
+            "carrot:cooked",
+            "garlic:cooked",
+            "thyme:cooked",
+            "oil:used",
+            "mustard:mixed",
+            "lemon:mixed",
+            "parsley:mixed",
+            "salmon:baked",
+            "salmon_oil:baked"
+          ],
+          "produces": [
+            "lentils:served",
+            "onion:served",
+            "carrot:served",
+            "garlic:served",
+            "thyme:served",
+            "oil:served",
+            "mustard:served",
+            "lemon:served",
+            "parsley:served",
+            "salmon:served",
+            "salmon_oil:served",
+            "plech:free",
+            "rura:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 2,
+        "instruction": "Lososa a šošovicu ulož do uzatvárateľnej nádoby a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 2 dní; šošovicu prehrej na panvici s lyžicou vody a lososa podávaj studeného alebo ho len krátko zohrej."
+      }
+    },
+    {
+      "id": "protein_chicken_broccoli_bake",
+      "version": 2,
+      "active": true,
+      "name_template": "Zapekané kura s brokolicou a ryžou",
+      "family": "protein_chicken_broccoli_bake",
+      "method": "oven",
+      "minutes": 55,
+      "modes": [
+        "standard",
+        "high_protein"
+      ],
+      "equipment": [
+        "rúra",
+        "pekáč",
+        "hrniec",
+        "panvica",
+        "sitko",
+        "miska",
+        "nôž",
+        "doska na krájanie",
+        "strúhadlo"
+      ],
+      "slots": [
+        {
+          "key": "rice",
+          "role": "starch",
+          "candidates": [
+            "rice"
+          ],
+          "amount_per_adult": "70",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "chicken",
+          "role": "protein",
+          "candidates": [
+            "chicken_breast"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na kocky veľké asi 3 cm"
+        },
+        {
+          "key": "broccoli",
+          "role": "vegetable",
+          "candidates": [
+            "broccoli"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na ružičky"
+        },
+        {
+          "key": "milk",
+          "role": "dairy",
+          "candidates": [
+            "milk"
+          ],
+          "amount_per_adult": "80",
+          "unit": "ml",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "cream",
+          "role": "dairy",
+          "candidates": [
+            "cream"
+          ],
+          "amount_per_adult": "40",
+          "unit": "ml",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "cheese",
+          "role": "dairy",
+          "candidates": [
+            "hard_cheese"
+          ],
+          "amount_per_adult": "30",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "thyme",
+          "role": "seasoning",
+          "candidates": [
+            "thyme"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "6",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Predhrej rúru na 200 °C.",
+          "requires": [
+            "rura:free"
+          ],
+          "produces": [
+            "rura:hot"
+          ]
+        },
+        {
+          "text": "Nakrájaj {chicken.amount} {chicken.name} {chicken.cut}, osoľ ich a okoreň čiernym korením. Rozober {broccoli.amount} {broccoli.name} {broccoli.cut} a nakrájaj {garlic.amount} {garlic.name} {garlic.cut}. Nastrúhaj {cheese.amount} {cheese.name} nahrubo.",
+          "requires": [
+            "chicken:raw",
+            "broccoli:raw",
+            "garlic:raw",
+            "cheese:raw"
+          ],
+          "produces": [
+            "chicken:cut",
+            "broccoli:cut",
+            "garlic:cut",
+            "cheese:grated"
+          ]
+        },
+        {
+          "text": "Var brokolicu v hrnci s osolenou vodou na strednom ohni 3 minúty, kým trochu zmäkne, ale ostane jasne zelená. Potom ju sceď v sitku. Mrazenú brokolicu nerozmrazuj ani nevar, použi ju rovno z mrazničky.",
+          "requires": [
+            "broccoli:cut",
+            "hrniec:free",
+            "sitko:free"
+          ],
+          "produces": [
+            "broccoli:blanched",
+            "hrniec:free",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Nalej {rice.water} vody do hrnca a pridaj štipku soli. Vsyp {rice.amount} {rice.name} do hrnca a prikry ho. Var ryžu na miernom ohni 12 minút, kým vsiakne takmer všetku vodu. Ryža dovarí v rúre.",
+          "requires": [
+            "rice:raw",
+            "hrniec:free"
+          ],
+          "produces": [
+            "rice:parcooked",
+            "hrniec:free"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} v panvici na silnom ohni 1 minútu, kým sa začne lesknúť. Opekaj kuracie prsia 3 minúty, kým budú zo všetkých strán zlatisté, ale v strede ešte surové. Pri väčšej dávke ich opekaj po častiach.",
+          "requires": [
+            "oil:raw",
+            "chicken:cut",
+            "panvica:free"
+          ],
+          "produces": [
+            "oil:used",
+            "chicken:seared",
+            "panvica:free"
+          ]
+        },
+        {
+          "text": "Rozlož ryžu do pekáča a navrch rozlož kuracie prsia a brokolicu.",
+          "requires": [
+            "rice:parcooked",
+            "chicken:seared",
+            "broccoli:blanched",
+            "pekac:free"
+          ],
+          "produces": [
+            "rice:pan",
+            "chicken:pan",
+            "broccoli:pan",
+            "pekac:occupied"
+          ]
+        },
+        {
+          "text": "Premiešaj v miske {milk.amount} {milk.name}, {cream.amount} {cream.name}, cesnak, {thyme.amount} {thyme.name}, štipku soli a čierne korenie a zmes rovnomerne vylej do pekáča.",
+          "requires": [
+            "milk:raw",
+            "cream:raw",
+            "garlic:cut",
+            "thyme:raw",
+            "rice:pan"
+          ],
+          "produces": [
+            "milk:pan",
+            "cream:pan",
+            "garlic:pan",
+            "thyme:pan"
+          ]
+        },
+        {
+          "text": "Rozlož tvrdý syr na kuracie prsia a brokolicu. Peč kuracie prsia s ryžou v pekáči v rúre pri 200 °C 20 minút, kým bude syr zlatistý a omáčka na okrajoch bublá.",
+          "requires": [
+            "cheese:grated",
+            "chicken:pan",
+            "broccoli:pan",
+            "rice:pan",
+            "milk:pan",
+            "cream:pan",
+            "garlic:pan",
+            "thyme:pan",
+            "oil:used",
+            "rura:hot"
+          ],
+          "produces": [
+            "cheese:baked",
+            "chicken:baked",
+            "broccoli:baked",
+            "rice:baked",
+            "milk:baked",
+            "cream:baked",
+            "garlic:baked",
+            "thyme:baked",
+            "oil:baked"
+          ]
+        },
+        {
+          "text": "Nechaj jedlo 5 minút postáť, aby ryža vsiakla zvyšnú omáčku. Rozdeľ ho na {portions} porcií a podávaj.",
+          "requires": [
+            "cheese:baked",
+            "chicken:baked",
+            "broccoli:baked",
+            "rice:baked",
+            "milk:baked",
+            "cream:baked",
+            "garlic:baked",
+            "thyme:baked",
+            "oil:baked"
+          ],
+          "produces": [
+            "cheese:served",
+            "chicken:served",
+            "broccoli:served",
+            "rice:served",
+            "milk:served",
+            "cream:served",
+            "garlic:served",
+            "thyme:served",
+            "oil:served",
+            "pekac:free",
+            "rura:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Zapekané jedlo nechaj krátko vychladnúť, rozdeľ ho do plytkých nádob a najneskôr do 2 hodín ho odlož do chladničky. Zjedz ho do 3 dní; pred ohriatím pokvapkaj ryžu lyžicou mlieka alebo vody a prehrej ju prikrytú, kým bude horúca."
+      }
     }
   ]
 }

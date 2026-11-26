@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "8b1aa30912165bafe304b340c0cee09081b54f3a719f31ddb7fbe81f586452fb",
+  "promoted_to": "03-one-pot.json",
+  "recipe_ids": [
+    "protein_beef_lentil_chili"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

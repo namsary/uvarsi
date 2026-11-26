@@ -1,0 +1,48 @@
+{
+  "recipes": [
+    {
+      "id": "protein_greek_yogurt_chicken_rice",
+      "version": 2,
+      "active": true,
+      "name_template": "Jogurtové kura s ryžou a uhorkou",
+      "family": "protein_greek_yogurt_chicken_rice",
+      "method": "pan",
+      "minutes": 45,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["panvica", "hrniec", "miska", "strúhadlo", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "chicken", "role": "protein", "candidates": ["chicken_breast"], "amount_per_adult": "160", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na kocky veľké asi 3 cm"},
+        {"key": "yogurt", "role": "dairy", "candidates": ["plain_yogurt"], "amount_per_adult": "130", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "lemon", "role": "seasoning", "candidates": ["lemon"], "amount_per_adult": "15", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "2", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oregano", "role": "seasoning", "candidates": ["oregano"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "cucumber", "role": "vegetable", "candidates": ["cucumber"], "amount_per_adult": "120", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "dill", "role": "seasoning", "candidates": ["dill"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "rice", "role": "starch", "candidates": ["rice"], "amount_per_adult": "75", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "8", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nakrájaj {chicken.amount} {chicken.name} {chicken.cut} a {garlic.amount} {garlic.name} {garlic.cut}. Priprav {lemon.amount} {lemon.name} a vytlač z neho šťavu.", "requires": ["chicken:raw", "garlic:raw", "lemon:raw"], "produces": ["chicken:cut", "garlic:cut", "lemon:juiced"]},
+        {"text": "Rozdeľ {yogurt.amount} {yogurt.name} na dve polovice. Premiešaj v miske prvú polovicu jogurtu, polovicu cesnaku, citrónovú šťavu, {paprika.amount} {paprika.name}, {oregano.amount} {oregano.name} a soľ. Vmiešaj kuracie prsia, misku prikry a nechaj mäso aspoň 20 minút marinovať v chladničke.", "requires": ["yogurt:raw", "garlic:cut", "lemon:juiced", "paprika:raw", "oregano:raw", "chicken:cut"], "produces": ["yogurt:split", "garlic:split", "lemon:marinade", "paprika:marinade", "oregano:marinade", "chicken:marinated"]},
+        {"text": "Nalej {rice.water} vody do hrnca a pridaj štipku soli. Vsyp {rice.amount} {rice.name} do hrnca a prikry ho. Var ryžu na miernom ohni 15 minút, kým vsiakne vodu a zmäkne. Potom ju nechaj 5 minút prikrytú postáť.", "requires": ["rice:raw", "hrniec:free"], "produces": ["rice:cooked", "hrniec:free"]},
+        {"text": "Nakrájaj {dill.amount} {dill.name} {dill.cut}. Nastrúhaj {cucumber.amount} {cucumber.name} nahrubo, zľahka ju osoľ, nechaj ju 5 minút postáť a potom z nej vytlač vodu.", "requires": ["dill:raw", "cucumber:raw"], "produces": ["dill:cut", "cucumber:grated"]},
+        {"text": "Premiešaj druhú polovicu jogurtu s uhorkou, kôprom, zvyšným cesnakom a štipkou soli na hustú omáčku.", "requires": ["yogurt:split", "garlic:split", "cucumber:grated", "dill:cut"], "produces": ["yogurt:sauce", "garlic:sauce", "cucumber:sauce", "dill:sauce"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Kuracie prsia nechaj odkvapkať od prebytočnej marinády. Opekaj kuracie prsia v panvici na strednom ohni 8 minút a priebežne ich obracaj, kým budú zlatisté a v strede biele. Pri väčšej dávke ich opekaj po častiach.", "requires": ["oil:raw", "chicken:marinated", "lemon:marinade", "paprika:marinade", "oregano:marinade", "panvica:free"], "produces": ["oil:used", "chicken:cooked", "lemon:cooked", "paprika:cooked", "oregano:cooked", "panvica:free"]},
+        {"text": "Rozdeľ ryžu a kuracie prsia na {portions} porcií a podávaj s jogurtovou omáčkou s uhorkou.", "requires": ["rice:cooked", "chicken:cooked", "lemon:cooked", "paprika:cooked", "oregano:cooked", "oil:used", "yogurt:sauce", "garlic:sauce", "cucumber:sauce", "dill:sauce"], "produces": ["rice:served", "chicken:served", "lemon:served", "paprika:served", "oregano:served", "oil:served", "yogurt:served", "garlic:served", "cucumber:served", "dill:served"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Kuracie mäso s ryžou a jogurtovú omáčku ulož oddelene do uzatvárateľných nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; mäso s ryžou prehrej, kým bude horúce, omáčku podávaj studenú."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "protein_greek_yogurt_chicken_rice",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://dobruchut.aktuality.sk/recept/47631/jogurtove-kuracie-kusky/", "title": "Jogurtové kuracie kúsky | Dobruchut.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/tzatziky-kuracie-prsia/65932-recept.html", "title": "Tzatziky kuracie prsia - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/kuracie-rezne-v-jogurtovej-marinade-fotorecept/88731-recept.html", "title": "Kuracie rezne v jogurtovej marináde (fotorecept) - recept | Varecha.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

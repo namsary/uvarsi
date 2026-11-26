@@ -1,0 +1,52 @@
+{
+  "recipes": [
+    {
+      "id": "protein_beef_potato_pan",
+      "version": 2,
+      "active": true,
+      "name_template": "Hovädzie s pečenými zemiakmi a zeleninou",
+      "family": "protein_beef_potato_pan",
+      "method": "oven",
+      "minutes": 150,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["rúra", "panvica", "pekáč s pokrievkou", "pekáč", "miska", "nôž", "doska na krájanie", "papierová utierka"],
+      "slots": [
+        {"key": "beef", "role": "protein", "candidates": ["beef_round"], "amount_per_adult": "180", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "150"},
+        {"key": "potato", "role": "starch", "candidates": ["potato"], "amount_per_adult": "260", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na mesiačiky"},
+        {"key": "carrot", "role": "vegetable", "candidates": ["carrot"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "celeriac", "role": "vegetable", "candidates": ["celeriac"], "amount_per_adult": "40", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "na mesiačiky"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "na plátky"},
+        {"key": "paste", "role": "vegetable", "candidates": ["tomato_paste"], "amount_per_adult": "10", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "thyme", "role": "seasoning", "candidates": ["thyme"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "caraway", "role": "seasoning", "candidates": ["caraway"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "8", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "potato_oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "8", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Predhrej rúru na 170 °C.", "requires": ["rura:free"], "produces": ["rura:hot"]},
+        {"text": "Osuš {beef.amount} {beef.name} papierovou utierkou. Osoľ ho zo všetkých strán a okoreň čiernym korením.", "requires": ["beef:raw"], "produces": ["beef:seasoned"]},
+        {"text": "Ošúp {carrot.amount} {carrot.name} a {celeriac.amount} {celeriac.name}, mrkvu nakrájaj na hrubé kolieska a zeler na kocky. Nakrájaj {onion.amount} {onion.name} {onion.cut} a {garlic.amount} {garlic.name} {garlic.cut}.", "requires": ["carrot:raw", "celeriac:raw", "onion:raw", "garlic:raw"], "produces": ["carrot:cut", "celeriac:cut", "onion:cut", "garlic:cut"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v panvici na silnom ohni 2 minúty, kým sa začne lesknúť. Opekaj hovädzie zadné v celku v panvici na silnom ohni 8 minút a obracaj ho, kým bude zo všetkých strán zlatisté. Viac kusov mäsa opekaj postupne.", "requires": ["oil:raw", "beef:seasoned", "panvica:free"], "produces": ["oil:used", "beef:seared", "panvica:free"]},
+        {"text": "Rozlož mrkvu, zeler, cibuľu a cesnak do pekáča s pokrievkou a polož na ne opečené mäso. Premiešaj v miske {paste.amount} {paste.name}, {thyme.amount} {thyme.name} a {beef.water} vody a vylej to do pekáča okolo mäsa.", "requires": ["carrot:cut", "celeriac:cut", "onion:cut", "garlic:cut", "beef:seared", "paste:raw", "thyme:raw", "pekac_s_pokrievkou:free"], "produces": ["carrot:pan", "celeriac:pan", "onion:pan", "garlic:pan", "beef:pan", "paste:pan", "thyme:pan", "pekac_s_pokrievkou:occupied"]},
+        {"text": "Prikry pekáč pokrievkou. Peč hovädzie zadné v pekáči v rúre pri 170 °C 75 minút, kým mäso začne byť mäkké.", "requires": ["beef:pan", "carrot:pan", "celeriac:pan", "onion:pan", "garlic:pan", "paste:pan", "thyme:pan", "rura:hot"], "produces": ["beef:braising", "carrot:braising", "celeriac:braising", "onion:braising", "garlic:braising", "paste:braising", "thyme:braising"]},
+        {"text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich {potato.cut}. Rozlož zemiaky do druhého pekáča. Pridaj {potato_oil.amount} {potato_oil.name}, {caraway.amount} {caraway.name} a štipku soli a zemiaky premiešaj.", "requires": ["potato:raw", "potato_oil:raw", "caraway:raw", "pekac:free"], "produces": ["potato:pan", "potato_oil:pan", "caraway:pan", "pekac:occupied"]},
+        {"text": "Peč zemiaky v pekáči v rúre pri 200 °C 40 minút, kým budú zlatisté a mäkké; v polovici ich premiešaj. Teplotu rúry zvýš na 200 °C hneď, ako zemiaky vložíš k mäsu. Mäso sa zatiaľ pečie ďalej pod pokrievkou, kým bude celkom mäkké.", "requires": ["potato:pan", "potato_oil:pan", "caraway:pan", "beef:braising", "carrot:braising", "celeriac:braising", "onion:braising", "garlic:braising", "paste:braising", "thyme:braising"], "produces": ["potato:roasted", "potato_oil:roasted", "caraway:roasted", "beef:cooked", "carrot:cooked", "celeriac:cooked", "onion:cooked", "garlic:cooked", "paste:cooked", "thyme:cooked"]},
+        {"text": "Vyber mäso z pekáča a nechaj ho 10 minút odpočívať. Potom ho nakrájaj naprieč vláknami na tenké plátky a nakrájaj {parsley.amount} {parsley.name} {parsley.cut}.", "requires": ["beef:cooked", "parsley:raw"], "produces": ["beef:sliced", "parsley:cut"]},
+        {"text": "Rozdeľ plátky mäsa, zeleninu s výpekom a zemiaky na {portions} porcií. Podávaj posypané petržlenovou vňaťou.", "requires": ["beef:sliced", "carrot:cooked", "celeriac:cooked", "onion:cooked", "garlic:cooked", "paste:cooked", "thyme:cooked", "potato:roasted", "potato_oil:roasted", "caraway:roasted", "oil:used", "parsley:cut"], "produces": ["beef:served", "carrot:served", "celeriac:served", "onion:served", "garlic:served", "paste:served", "thyme:served", "potato:served", "potato_oil:served", "caraway:served", "oil:served", "parsley:served", "pekac:free", "pekac_s_pokrievkou:free", "rura:free"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Plátky mäsa ulož s výpekom a zeleninou do plytkej nádoby, zemiaky zvlášť, a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; mäso prehrej s výpekom pod pokrievkou na miernom ohni, aby nevyschlo."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "protein_beef_potato_pan",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://dobruchut.aktuality.sk/recept/50334/hovadzia-pecienka-na-zelenine/", "title": "Hovädzia pečienka na zelenine | Dobruchut.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/hovadzie-zadne-s-americkymi-zemiakmi/50397-recept.html", "title": "Hovädzie zadné s americkými zemiakmi - recept | Varecha.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

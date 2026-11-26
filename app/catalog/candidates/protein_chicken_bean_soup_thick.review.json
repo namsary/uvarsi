@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "a75ca3cd167aff9ea883c8000165fddd437bad5b3215bf4eabbbe422d9e8caea",
+  "promoted_to": "06-soup-salad.json",
+  "recipe_ids": [
+    "protein_chicken_bean_soup_thick"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

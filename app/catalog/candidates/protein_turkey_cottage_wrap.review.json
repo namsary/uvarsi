@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "ba37fb11d883f49d5d920445136e70dfbcb9243e8c9864d7fe4ad5b1110e0236",
+  "promoted_to": "01-pan.json",
+  "recipe_ids": [
+    "protein_turkey_cottage_wrap"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "df31bfb8ccf6827daf4bb53751295cfee4b3075bf90f1c8ebe41b717e46d36d8",
+  "promoted_to": "02-oven.json",
+  "recipe_ids": [
+    "protein_chicken_cottage_bake"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}
