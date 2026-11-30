@@ -15640,6 +15640,1506 @@
         "refrigerated_days": 3,
         "instruction": "Guláš a rezance rozdeľ oddelene do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní. Guláš prehrej s lyžicou vody, kým začne bublať, rezance krátko prelej vriacou vodou."
       }
+    },
+    {
+      "id": "protein_beef_lentil_chili",
+      "version": 2,
+      "active": true,
+      "name_template": "Hovädzie chilli so šošovicou",
+      "family": "protein_beef_lentil_chili",
+      "method": "pot",
+      "minutes": 55,
+      "modes": [
+        "standard",
+        "high_protein"
+      ],
+      "equipment": [
+        "veľký hrniec",
+        "hrniec",
+        "sitko",
+        "vareška",
+        "nôž",
+        "doska na krájanie"
+      ],
+      "slots": [
+        {
+          "key": "beef",
+          "role": "protein",
+          "candidates": [
+            "beef_mince"
+          ],
+          "amount_per_adult": "130",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "lentils",
+          "role": "protein",
+          "candidates": [
+            "red_lentils"
+          ],
+          "amount_per_adult": "40",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "180"
+        },
+        {
+          "key": "beans",
+          "role": "protein",
+          "candidates": [
+            "beans_canned"
+          ],
+          "amount_per_adult": "100",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "20",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "pepper",
+          "role": "vegetable",
+          "candidates": [
+            "bell_pepper"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "cumin",
+          "role": "seasoning",
+          "candidates": [
+            "cumin"
+          ],
+          "amount_per_adult": "1.5",
+          "unit": "g",
+          "child_factor": "0.4",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "chili",
+          "role": "seasoning",
+          "candidates": [
+            "chili_powder"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.25",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "2",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "8",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "rice",
+          "role": "starch",
+          "candidates": [
+            "rice"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Nakrájaj {onion.amount} {onion.name} {onion.cut} a {garlic.amount} {garlic.name} {garlic.cut}. Nakrájaj {pepper.amount} {pepper.name} a {tomato.amount} {tomato.name} na malé kocky.",
+          "requires": [
+            "onion:raw",
+            "garlic:raw",
+            "pepper:raw",
+            "tomato:raw"
+          ],
+          "produces": [
+            "onion:cut",
+            "garlic:cut",
+            "pepper:cut",
+            "tomato:cut"
+          ]
+        },
+        {
+          "text": "Prepláchni {lentils.amount} {lentils.name} v sitku pod studenou vodou, kým voda nebude číra.",
+          "requires": [
+            "lentils:raw",
+            "sitko:free"
+          ],
+          "produces": [
+            "lentils:rinsed",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Sceď {beans.amount} {beans.name} v sitku a prepláchni ju studenou vodou.",
+          "requires": [
+            "beans:raw",
+            "sitko:free"
+          ],
+          "produces": [
+            "beans:drained",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cibuľu a papriku 5 minút, kým zmäknú. Pridaj cesnak a opekaj ho 30 sekúnd, kým zavonia.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "pepper:cut",
+            "garlic:cut",
+            "velky_hrniec:free"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "pepper:cooked",
+            "garlic:cooked",
+            "velky_hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Pridaj {beef.amount} {beef.name} do hrnca. Opekaj mleté hovädzie mäso na strednom ohni 7 minút a rozbíjaj ho vareškou, kým bude miestami zlatisté a rozpadne sa na drobné kúsky. Pridaj {paste.amount} {paste.name}, {cumin.amount} {cumin.name} a {chili.amount} {chili.name} a opekaj ich 1 minútu, kým zavoňajú.",
+          "requires": [
+            "beef:raw",
+            "paste:raw",
+            "cumin:raw",
+            "chili:raw",
+            "onion:cooked",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "beef:browned",
+            "paste:cooked",
+            "cumin:cooked",
+            "chili:cooked"
+          ]
+        },
+        {
+          "text": "Odstav hrniec z ohňa a vmiešaj {paprika.amount} {paprika.name}. Hneď pridaj paradajky, šošovicu a {lentils.water} vody a všetko premiešaj.",
+          "requires": [
+            "paprika:raw",
+            "tomato:cut",
+            "lentils:rinsed",
+            "beef:browned"
+          ],
+          "produces": [
+            "paprika:cooked",
+            "tomato:pot",
+            "lentils:pot"
+          ]
+        },
+        {
+          "text": "Var červenú šošovicu s mäsom vo veľkom hrnci na miernom ohni 20 minút, kým šošovica zmäkne a chilli zhustne. Občas premiešaj, aby sa nič neprichytilo, a ak treba, dolej trochu vody.",
+          "requires": [
+            "lentils:pot",
+            "tomato:pot",
+            "beef:browned",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "lentils:cooked",
+            "tomato:cooked",
+            "beef:cooked"
+          ]
+        },
+        {
+          "text": "Pridaj červenú fazuľu do hrnca a var ju na miernom ohni 5 minút, kým chilli opäť začne bublať.",
+          "requires": [
+            "beans:drained",
+            "lentils:cooked"
+          ],
+          "produces": [
+            "beans:cooked"
+          ]
+        },
+        {
+          "text": "Nalej {rice.water} vody do hrnca a pridaj štipku soli. Vsyp {rice.amount} {rice.name} do hrnca a prikry ho. Var ryžu na miernom ohni 15 minút, kým vsiakne vodu a zmäkne. Potom ju nechaj 5 minút prikrytú postáť.",
+          "requires": [
+            "rice:raw",
+            "hrniec:free"
+          ],
+          "produces": [
+            "rice:cooked",
+            "hrniec:free"
+          ]
+        },
+        {
+          "text": "Dochuť chilli soľou a čiernym korením. Rozdeľ ryžu a chilli na {portions} porcií a podávaj.",
+          "requires": [
+            "beef:cooked",
+            "lentils:cooked",
+            "beans:cooked",
+            "tomato:cooked",
+            "paste:cooked",
+            "onion:cooked",
+            "pepper:cooked",
+            "garlic:cooked",
+            "cumin:cooked",
+            "chili:cooked",
+            "paprika:cooked",
+            "oil:used",
+            "rice:cooked"
+          ],
+          "produces": [
+            "beef:served",
+            "lentils:served",
+            "beans:served",
+            "tomato:served",
+            "paste:served",
+            "onion:served",
+            "pepper:served",
+            "garlic:served",
+            "cumin:served",
+            "chili:served",
+            "paprika:served",
+            "oil:served",
+            "rice:served",
+            "velky_hrniec:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Chilli a ryžu ulož oddelene do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; chilli prehrej v hrnci na miernom ohni, kým začne bublať, a podľa potreby prilej trochu vody."
+      }
+    },
+    {
+      "id": "protein_tuna_bean_pasta",
+      "version": 2,
+      "active": true,
+      "name_template": "Cestoviny s tuniakom a fazuľou",
+      "family": "protein_tuna_bean_pasta",
+      "method": "pot",
+      "minutes": 35,
+      "modes": [
+        "standard",
+        "high_protein"
+      ],
+      "equipment": [
+        "hrniec",
+        "široký hrniec",
+        "sitko",
+        "vareška",
+        "nôž",
+        "doska na krájanie"
+      ],
+      "slots": [
+        {
+          "key": "pasta",
+          "role": "starch",
+          "candidates": [
+            "pasta"
+          ],
+          "amount_per_adult": "85",
+          "unit": "g",
+          "child_factor": "0.55",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "50"
+        },
+        {
+          "key": "tuna",
+          "role": "protein",
+          "candidates": [
+            "tuna"
+          ],
+          "amount_per_adult": "100",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "beans",
+          "role": "protein",
+          "candidates": [
+            "white_beans_canned"
+          ],
+          "amount_per_adult": "120",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "180",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "15",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "40",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "oregano",
+          "role": "seasoning",
+          "candidates": [
+            "oregano"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "parsley",
+          "role": "seasoning",
+          "candidates": [
+            "parsley"
+          ],
+          "amount_per_adult": "5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Nakrájaj {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut}, {tomato.amount} {tomato.name} {tomato.cut} a {parsley.amount} {parsley.name} {parsley.cut}.",
+          "requires": [
+            "onion:raw",
+            "garlic:raw",
+            "tomato:raw",
+            "parsley:raw"
+          ],
+          "produces": [
+            "onion:cut",
+            "garlic:cut",
+            "tomato:cut",
+            "parsley:cut"
+          ]
+        },
+        {
+          "text": "Sceď {beans.amount} {beans.name} v sitku a prepláchni ju studenou vodou. Zlej nálev z {tuna.amount} {tuna.name} a rybu vidličkou rozober na väčšie kúsky.",
+          "requires": [
+            "beans:raw",
+            "tuna:raw",
+            "sitko:free"
+          ],
+          "produces": [
+            "beans:drained",
+            "tuna:flaked",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} v širokom hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cibuľu 4 minúty, kým zmäkne. Pridaj cesnak a {paste.amount} {paste.name} a opekaj ich 1 minútu, kým pretlak zavonia.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "garlic:cut",
+            "paste:raw",
+            "siroky_hrniec:free"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "garlic:cooked",
+            "paste:cooked",
+            "siroky_hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Pridaj paradajky a {oregano.amount} {oregano.name} do hrnca. Dus paradajky v širokom hrnci na miernom ohni 10 minút, kým zmäknú a omáčka zhustne.",
+          "requires": [
+            "tomato:cut",
+            "oregano:raw",
+            "paste:cooked",
+            "siroky_hrniec:occupied"
+          ],
+          "produces": [
+            "tomato:cooked",
+            "oregano:cooked"
+          ]
+        },
+        {
+          "text": "Uvar {pasta.amount} {pasta.name} v hrnci s osolenou vodou na strednom ohni 9 minút, kým budú mäkké, ale stále pevné. Odober z hrnca {pasta.water} vody a potom cestoviny sceď cez sitko.",
+          "requires": [
+            "pasta:raw",
+            "hrniec:free",
+            "sitko:free"
+          ],
+          "produces": [
+            "pasta:cooked",
+            "hrniec:free",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Pridaj bielu fazuľu a tuniaka vo vlastnej šťave do hrnca. Zohrievaj bielu fazuľu s tuniakom v omáčke na miernom ohni 3 minúty, kým omáčka začne bublať.",
+          "requires": [
+            "beans:drained",
+            "tuna:flaked",
+            "tomato:cooked"
+          ],
+          "produces": [
+            "beans:cooked",
+            "tuna:cooked"
+          ]
+        },
+        {
+          "text": "Pridaj cestoviny do hrnca. Zohrievaj cestoviny v omáčke na miernom ohni 2 minúty, kým sa omáčkou obalia a začne jemne bublať. Ak je omáčka hustá, prilievaj po troškách odloženú vodu z cestovín, kým bude krémová.",
+          "requires": [
+            "pasta:cooked",
+            "beans:cooked",
+            "tuna:cooked",
+            "siroky_hrniec:occupied"
+          ],
+          "produces": [
+            "pasta:combined",
+            "siroky_hrniec:free"
+          ]
+        },
+        {
+          "text": "Dochuť jedlo soľou a čiernym korením až po ochutnaní. Rozdeľ ho na {portions} porcií a podávaj posypané petržlenovou vňaťou.",
+          "requires": [
+            "pasta:combined",
+            "beans:cooked",
+            "tuna:cooked",
+            "tomato:cooked",
+            "paste:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "oregano:cooked",
+            "parsley:cut",
+            "oil:used"
+          ],
+          "produces": [
+            "pasta:served",
+            "beans:served",
+            "tuna:served",
+            "tomato:served",
+            "paste:served",
+            "onion:served",
+            "garlic:served",
+            "oregano:served",
+            "parsley:served",
+            "oil:served"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Cestoviny s omáčkou rozdeľ do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; pri ohrievaní prilej lyžicu vody, aby omáčka ostala šťavnatá."
+      }
+    },
+    {
+      "id": "protein_chicken_chickpea_curry",
+      "version": 2,
+      "active": true,
+      "name_template": "Kuracie kari s cícerom",
+      "family": "protein_chicken_chickpea_curry",
+      "method": "pot",
+      "minutes": 45,
+      "modes": [
+        "standard",
+        "high_protein"
+      ],
+      "equipment": [
+        "veľký hrniec",
+        "hrniec",
+        "sitko",
+        "vareška",
+        "tanier",
+        "nôž",
+        "doska na krájanie"
+      ],
+      "slots": [
+        {
+          "key": "chicken",
+          "role": "protein",
+          "candidates": [
+            "chicken_breast"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na kocky veľké asi 2 cm",
+          "water_ml_per_adult": "80"
+        },
+        {
+          "key": "chickpeas",
+          "role": "protein",
+          "candidates": [
+            "chickpeas_canned"
+          ],
+          "amount_per_adult": "130",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "15",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "curry",
+          "role": "seasoning",
+          "candidates": [
+            "curry_powder"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.4",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "yogurt",
+          "role": "dairy",
+          "candidates": [
+            "plain_yogurt"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "spinach",
+          "role": "vegetable",
+          "candidates": [
+            "spinach"
+          ],
+          "amount_per_adult": "50",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "rice",
+          "role": "starch",
+          "candidates": [
+            "rice"
+          ],
+          "amount_per_adult": "70",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Nakrájaj {chicken.amount} {chicken.name} {chicken.cut} a osoľ ich. Nakrájaj {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {tomato.amount} {tomato.name} {tomato.cut}.",
+          "requires": [
+            "chicken:raw",
+            "onion:raw",
+            "garlic:raw",
+            "tomato:raw"
+          ],
+          "produces": [
+            "chicken:cut",
+            "onion:cut",
+            "garlic:cut",
+            "tomato:cut"
+          ]
+        },
+        {
+          "text": "Sceď {chickpeas.amount} {chickpeas.name} v sitku a prepláchni ho studenou vodou.",
+          "requires": [
+            "chickpeas:raw",
+            "sitko:free"
+          ],
+          "produces": [
+            "chickpeas:drained",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj kuracie prsia 4 minúty, kým budú zo všetkých strán svetlo zlatisté, a vyber ich na tanier. Pri väčšej dávke ich opekaj po častiach.",
+          "requires": [
+            "oil:raw",
+            "chicken:cut",
+            "velky_hrniec:free"
+          ],
+          "produces": [
+            "oil:used",
+            "chicken:browned",
+            "velky_hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Opekaj cibuľu v tom istom hrnci na strednom ohni 5 minút, kým zmäkne. Pridaj cesnak, {curry.amount} {curry.name} a {paste.amount} {paste.name} a opekaj ich 1 minútu, kým zavoňajú.",
+          "requires": [
+            "onion:cut",
+            "garlic:cut",
+            "curry:raw",
+            "paste:raw",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "onion:cooked",
+            "garlic:cooked",
+            "curry:cooked",
+            "paste:cooked"
+          ]
+        },
+        {
+          "text": "Pridaj paradajky a cícer do hrnca a prilej {chicken.water} vody. Dus paradajky s cícerom vo veľkom hrnci na miernom ohni 10 minút, kým paradajky zmäknú a omáčka zhustne.",
+          "requires": [
+            "tomato:cut",
+            "chickpeas:drained",
+            "curry:cooked",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "tomato:cooked",
+            "chickpeas:cooked"
+          ]
+        },
+        {
+          "text": "Vráť kuracie prsia do hrnca a pridaj {spinach.amount} {spinach.name}. Var kuracie prsia v omáčke na miernom ohni 6 minút, kým budú v strede biele a mäkké a špenát zvädne. Mrazený špenát nerozmrazuj, daj ho do hrnca rovno z mrazničky a var ho o 3 minúty dlhšie.",
+          "requires": [
+            "chicken:browned",
+            "spinach:raw",
+            "tomato:cooked",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "chicken:cooked",
+            "spinach:cooked"
+          ]
+        },
+        {
+          "text": "Odstav hrniec z ohňa a vmiešaj {yogurt.amount} {yogurt.name}. Kari potom už nevar, aby sa jogurt nezrazil.",
+          "requires": [
+            "yogurt:raw",
+            "chicken:cooked",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "yogurt:mixed"
+          ]
+        },
+        {
+          "text": "Nalej {rice.water} vody do hrnca a pridaj štipku soli. Vsyp {rice.amount} {rice.name} do hrnca a prikry ho. Var ryžu na miernom ohni 15 minút, kým vsiakne vodu a zmäkne. Potom ju nechaj 5 minút prikrytú postáť.",
+          "requires": [
+            "rice:raw",
+            "hrniec:free"
+          ],
+          "produces": [
+            "rice:cooked",
+            "hrniec:free"
+          ]
+        },
+        {
+          "text": "Dochuť kari soľou a čiernym korením. Rozdeľ ryžu a kari na {portions} porcií a podávaj.",
+          "requires": [
+            "chicken:cooked",
+            "chickpeas:cooked",
+            "tomato:cooked",
+            "paste:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "curry:cooked",
+            "yogurt:mixed",
+            "spinach:cooked",
+            "oil:used",
+            "rice:cooked"
+          ],
+          "produces": [
+            "chicken:served",
+            "chickpeas:served",
+            "tomato:served",
+            "paste:served",
+            "onion:served",
+            "garlic:served",
+            "curry:served",
+            "yogurt:served",
+            "spinach:served",
+            "oil:served",
+            "rice:served",
+            "velky_hrniec:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Kari a ryžu ulož oddelene do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; kari prehrej na miernom ohni len kým začne bublať, aby sa jogurt nezrazil."
+      }
+    },
+    {
+      "id": "protein_cottage_pasta_ham",
+      "version": 2,
+      "active": true,
+      "name_template": "Cestoviny s cottage syrom a šunkou",
+      "family": "protein_cottage_pasta_ham",
+      "method": "pot",
+      "minutes": 30,
+      "modes": [
+        "standard",
+        "high_protein"
+      ],
+      "equipment": [
+        "hrniec",
+        "široký hrniec",
+        "sitko",
+        "vareška",
+        "nôž",
+        "doska na krájanie",
+        "strúhadlo"
+      ],
+      "slots": [
+        {
+          "key": "pasta",
+          "role": "starch",
+          "candidates": [
+            "pasta"
+          ],
+          "amount_per_adult": "85",
+          "unit": "g",
+          "child_factor": "0.55",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "60"
+        },
+        {
+          "key": "cottage",
+          "role": "protein",
+          "candidates": [
+            "cottage_cheese"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "ham",
+          "role": "protein",
+          "candidates": [
+            "ham"
+          ],
+          "amount_per_adult": "70",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na prúžky"
+        },
+        {
+          "key": "peas",
+          "role": "vegetable",
+          "candidates": [
+            "peas"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "40",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "cheese",
+          "role": "dairy",
+          "candidates": [
+            "hard_cheese"
+          ],
+          "amount_per_adult": "15",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "chives",
+          "role": "seasoning",
+          "candidates": [
+            "chives"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "6",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Nakrájaj {ham.amount} {ham.name} {ham.cut}, {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {chives.amount} {chives.name} {chives.cut}. Nastrúhaj {cheese.amount} {cheese.name} najemno.",
+          "requires": [
+            "ham:raw",
+            "onion:raw",
+            "garlic:raw",
+            "chives:raw",
+            "cheese:raw"
+          ],
+          "produces": [
+            "ham:cut",
+            "onion:cut",
+            "garlic:cut",
+            "chives:cut",
+            "cheese:grated"
+          ]
+        },
+        {
+          "text": "Uvar {pasta.amount} {pasta.name} v hrnci s osolenou vodou na strednom ohni 9 minút, kým budú mäkké, ale stále pevné. Posledné 2 minúty var s cestovinami aj {peas.amount} {peas.name}; mrazený hrášok nerozmrazuj. Odober z hrnca {pasta.water} vody a potom cestoviny s hráškom sceď cez sitko.",
+          "requires": [
+            "pasta:raw",
+            "peas:raw",
+            "hrniec:free",
+            "sitko:free"
+          ],
+          "produces": [
+            "pasta:cooked",
+            "peas:cooked",
+            "hrniec:free",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} v širokom hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cibuľu 4 minúty, kým zmäkne. Pridaj varenú šunku a cesnak a opekaj ich 2 minúty, kým šunka bude na okrajoch zlatistá.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "ham:cut",
+            "garlic:cut",
+            "siroky_hrniec:free"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "ham:cooked",
+            "garlic:cooked",
+            "siroky_hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Stíš oheň na mierny a pridaj {cottage.amount} {cottage.name} do hrnca. Prilievaj polovicu odloženej vody z cestovín a miešaj. Zohrievaj cottage cheese v širokom hrnci na miernom ohni 2 minúty, kým sa začne topiť a omáčka začne jemne bublať.",
+          "requires": [
+            "cottage:raw",
+            "ham:cooked",
+            "siroky_hrniec:occupied",
+            "pasta:cooked"
+          ],
+          "produces": [
+            "cottage:sauce"
+          ]
+        },
+        {
+          "text": "Pridaj cestoviny a zelený hrášok do hrnca. Zohrievaj cestoviny v omáčke na miernom ohni 2 minúty, kým sa omáčkou obalia a začne jemne bublať. Ak je omáčka hustá, prilievaj po troškách zvyšnú vodu z cestovín, kým bude krémová.",
+          "requires": [
+            "pasta:cooked",
+            "peas:cooked",
+            "cottage:sauce",
+            "siroky_hrniec:occupied"
+          ],
+          "produces": [
+            "pasta:combined",
+            "peas:combined",
+            "cottage:combined",
+            "siroky_hrniec:free"
+          ]
+        },
+        {
+          "text": "Dochuť jedlo čiernym korením a soľou až po ochutnaní, šunka aj syr sú slané. Rozdeľ ho na {portions} porcií, navrch nasyp tvrdý syr a pažítku a podávaj.",
+          "requires": [
+            "pasta:combined",
+            "peas:combined",
+            "cottage:combined",
+            "ham:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "oil:used",
+            "cheese:grated",
+            "chives:cut"
+          ],
+          "produces": [
+            "pasta:served",
+            "peas:served",
+            "cottage:served",
+            "ham:served",
+            "onion:served",
+            "garlic:served",
+            "oil:served",
+            "cheese:served",
+            "chives:served"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Cestoviny s omáčkou rozdeľ do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; pri ohrievaní prilej lyžicu vody a syr s pažítkou pridaj až na tanier."
+      }
+    },
+    {
+      "id": "protein_beef_bean_stew",
+      "version": 2,
+      "active": true,
+      "name_template": "Hovädzí guláš s fazuľou",
+      "family": "protein_beef_bean_stew",
+      "method": "pot",
+      "minutes": 135,
+      "modes": [
+        "standard",
+        "high_protein"
+      ],
+      "equipment": [
+        "veľký hrniec s pokrievkou",
+        "sitko",
+        "vareška",
+        "nôž",
+        "doska na krájanie"
+      ],
+      "slots": [
+        {
+          "key": "beef",
+          "role": "protein",
+          "candidates": [
+            "beef_chuck"
+          ],
+          "amount_per_adult": "170",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na kocky veľké asi 3 cm",
+          "water_ml_per_adult": "350"
+        },
+        {
+          "key": "beans",
+          "role": "protein",
+          "candidates": [
+            "beans_canned"
+          ],
+          "amount_per_adult": "120",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "120",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "caraway",
+          "role": "seasoning",
+          "candidates": [
+            "caraway"
+          ],
+          "amount_per_adult": "1",
+          "unit": "g",
+          "child_factor": "0.4",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "marjoram",
+          "role": "seasoning",
+          "candidates": [
+            "marjoram"
+          ],
+          "amount_per_adult": "1",
+          "unit": "g",
+          "child_factor": "0.4",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "15",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "12",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "bread",
+          "role": "starch",
+          "candidates": [
+            "bread"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na krajce"
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Nakrájaj {beef.amount} {beef.name} {beef.cut} a osoľ ho. Nakrájaj {onion.amount} {onion.name} {onion.cut} a {garlic.amount} {garlic.name} {garlic.cut}.",
+          "requires": [
+            "beef:raw",
+            "onion:raw",
+            "garlic:raw"
+          ],
+          "produces": [
+            "beef:cut",
+            "onion:cut",
+            "garlic:cut"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cibuľu 12 minút a často ju premiešaj, kým bude zlatistá a mäkká.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "velky_hrniec_s_pokrievkou:free"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "velky_hrniec_s_pokrievkou:occupied"
+          ]
+        },
+        {
+          "text": "Pridaj hovädzie kocky do hrnca a opekaj ich na strednom ohni 8 minút, kým sa šťava z mäsa odparí a kocky budú zo všetkých strán zlatisté. Pri veľkej dávke opekaj mäso po častiach.",
+          "requires": [
+            "beef:cut",
+            "onion:cooked",
+            "velky_hrniec_s_pokrievkou:occupied"
+          ],
+          "produces": [
+            "beef:browned"
+          ]
+        },
+        {
+          "text": "Odstav hrniec z ohňa a vmiešaj {paprika.amount} {paprika.name}, cesnak, {caraway.amount} {caraway.name} a {paste.amount} {paste.name}. Hneď prilej {beef.water} vody, aby korenie nezhorklo.",
+          "requires": [
+            "paprika:raw",
+            "garlic:cut",
+            "caraway:raw",
+            "paste:raw",
+            "beef:browned"
+          ],
+          "produces": [
+            "paprika:cooked",
+            "garlic:cooked",
+            "caraway:cooked",
+            "paste:cooked",
+            "beef:stewing"
+          ]
+        },
+        {
+          "text": "Prikry hrniec pokrievkou. Dus hovädzie kocky vo veľkom hrnci na miernom ohni 90 minút, kým budú mäkké. Občas ich premiešaj a ak sa šťava príliš odparí, dolej trochu vody.",
+          "requires": [
+            "beef:stewing",
+            "velky_hrniec_s_pokrievkou:occupied"
+          ],
+          "produces": [
+            "beef:cooked"
+          ]
+        },
+        {
+          "text": "Sceď {beans.amount} {beans.name} v sitku a prepláchni ju studenou vodou.",
+          "requires": [
+            "beans:raw",
+            "sitko:free"
+          ],
+          "produces": [
+            "beans:drained",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Pridaj červenú fazuľu a {marjoram.amount} {marjoram.name} do hrnca a var ju na miernom ohni 10 minút, kým guláš zhustne a začne bublať.",
+          "requires": [
+            "beans:drained",
+            "marjoram:raw",
+            "beef:cooked"
+          ],
+          "produces": [
+            "beans:cooked",
+            "marjoram:cooked"
+          ]
+        },
+        {
+          "text": "Nakrájaj {bread.amount} {bread.name} {bread.cut}.",
+          "requires": [
+            "bread:raw"
+          ],
+          "produces": [
+            "bread:cut"
+          ]
+        },
+        {
+          "text": "Dochuť guláš soľou a čiernym korením. Rozdeľ ho na {portions} porcií a podávaj s chlebom.",
+          "requires": [
+            "beef:cooked",
+            "beans:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "paprika:cooked",
+            "caraway:cooked",
+            "marjoram:cooked",
+            "paste:cooked",
+            "oil:used",
+            "bread:cut"
+          ],
+          "produces": [
+            "beef:served",
+            "beans:served",
+            "onion:served",
+            "garlic:served",
+            "paprika:served",
+            "caraway:served",
+            "marjoram:served",
+            "paste:served",
+            "oil:served",
+            "bread:served",
+            "velky_hrniec_s_pokrievkou:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Guláš nechaj krátko vychladnúť, rozdeľ ho do plytkých nádob a najneskôr do 2 hodín ho odlož do chladničky. Zjedz ho do 3 dní a prehrej ho na miernom ohni, kým začne bublať. Chlieb skladuj oddelene."
+      }
     }
   ]
 }

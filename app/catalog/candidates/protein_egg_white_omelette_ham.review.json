@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "0e6dde7c2b8a684677595d809ad5b0133bdfe14cfb0d23c697dacefd116473e7",
+  "promoted_to": "01-pan.json",
+  "recipe_ids": [
+    "protein_egg_white_omelette_ham"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "d0342d176ccd6a51acedceef78239e46930f0a0f68f6ec7a24608ac0760a24e0",
+  "promoted_to": "03-one-pot.json",
+  "recipe_ids": [
+    "protein_beef_bean_stew"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "83bd1315f9afa689d9d2f06c30d301e8b60f020b47da2fac6eea5ebbf5ae7547",
+  "promoted_to": "06-soup-salad.json",
+  "recipe_ids": [
+    "protein_chicken_bulgur_salad"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

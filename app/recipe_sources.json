@@ -5058,6 +5058,406 @@
           "accessed_on": "2026-11-26"
         }
       ]
+    },
+    {
+      "recipe_id": "protein_chicken_cottage_bake",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kuraci-steak-s-bylinkovym-cottage-fotorecept/49194-recept.html",
+          "title": "Kurací steak s bylinkovým cottage (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/32800/zapekane-kuracie-prsia/",
+          "title": "Zapekané kuracie prsia | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/60033-plnena-kureci-prsa-spenatem-sunkou-a-cottagem/",
+          "title": "Plněná kuřecí prsa špenátem, šunkou a cottagem - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_beef_lentil_chili",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/16829/chilli-con-carne/",
+          "title": "Chilli con carne | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/cili-z-cervenej-sosovice/72550-recept.html",
+          "title": "Čili z červenej šošovice - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_egg_cottage_frittata",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/frittata-omeleta-spenatova/32080-recept.html",
+          "title": "Frittata - omeleta špenátová - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://recepty.aktuality.sk/recept/8826/rychla-frittata-so-spenatom-a-slaninkou/",
+          "title": "Rýchla frittata so špenátom a slaninkou - recept 25min. | RECEPTY.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/28429/zeleninova-frittata/",
+          "title": "Zeleninová frittata | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_chicken_bean_soup_thick",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/husta-fazulova-polievka-s-klobasou-videorecept/94759-recept.html",
+          "title": "Hustá fazuľová polievka s klobásou (videorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/75137-francouzska-kureci-polevka-s-fazolemi/",
+          "title": "Francouzská kuřecí polévka s fazolemi - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_tuna_bean_pasta",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://www.toprecepty.cz/recept/28148-testoviny-s-tunakem-rajcaty-fazolemi-a-kukurici/",
+          "title": "Těstoviny s tuňákem, rajčaty, fazolemi a kukuřicí - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/42808/cestoviny-s-tuniakom/",
+          "title": "Cestoviny s tuniakom | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_pork_tenderloin_beans",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/panenka-s-dvojakou-fazulou-na-vine/72295-recept.html",
+          "title": "Panenka s dvojakou fazuľou na víne - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/68973/bravcova-panenka-s-jablkovo-zelerovym-pyre/",
+          "title": "Bravčová panenka s jablkovo-zelerovým pyré | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/4670/fazulove-pyre/",
+          "title": "Fazuľové pyré | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_chicken_bulgur_salad",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/17778/kuraci-salat-z-bulguru-a-zeleniny/",
+          "title": "Kurací šalát z bulguru a zeleniny | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/funky-bulgur-salat-podla-kapely-funkiez-videorecept/83728-recept.html",
+          "title": "Funky bulgur šalát podľa kapely Funkiez (videorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_turkey_cottage_wrap",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://www.toprecepty.cz/recept/60950-celozrnne-tortilla-wraps-s-krutim-masem-a-velkou-zeleninovou-oblohou/",
+          "title": "Celozrnné Tortilla Wraps s krůtím  masem a velkou zeleninovou oblohou - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/domace-tortilly-plnene-morcacim-masom-videorecept/76578-recept.html",
+          "title": "Domáce tortilly plnené morčacím mäsom (videorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/84645-rychly-wrap-z-cottage-a-vajec/",
+          "title": "Rychlý wrap z cottage a vajec - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_greek_yogurt_chicken_rice",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/47631/jogurtove-kuracie-kusky/",
+          "title": "Jogurtové kuracie kúsky | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/tzatziky-kuracie-prsia/65932-recept.html",
+          "title": "Tzatziky kuracie prsia - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/kuracie-rezne-v-jogurtovej-marinade-fotorecept/88731-recept.html",
+          "title": "Kuracie rezne v jogurtovej marináde (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_beef_potato_pan",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/50334/hovadzia-pecienka-na-zelenine/",
+          "title": "Hovädzia pečienka na zelenine | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/hovadzie-zadne-s-americkymi-zemiakmi/50397-recept.html",
+          "title": "Hovädzie zadné s americkými zemiakmi - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_salmon_lentils",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/losos-s-teplym-sosovicovym-salatom-fotorecept/60873-recept.html",
+          "title": "Losos s teplým šošovicovým šalátom (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/63115-losos-na-tymianu-se-zelenou-cockou-a-posirovanym-vejcem/",
+          "title": "Losos na tymiánu se zelenou čočkou a pošírovaným vejcem - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/losos-s-francuzskou-sosovicou/45241-recept.html",
+          "title": "Losos s francúzskou šošovicou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_chicken_chickpea_curry",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/69861/cicerove-kari-s-paradajkovou-ryzou-a-kuracimi/",
+          "title": "FOTORECEPT: Cícerové kari s paradajkovou ryžou a kuracími prsiami | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/54891-kureci-kari-s-porkem-a-cizrnou/",
+          "title": "Kuřecí kari s pórkem a cizrnou - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/19342/kuracina-s-cicerom/",
+          "title": "Kuracina s cícerom | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_egg_white_omelette_ham",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/27473/fotorecept-bielkovinova-omeleta-s-porkom-a-harisou/",
+          "title": "FOTORECEPT: Bielkovinová omeleta s pórkom a harisou | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://recepty.aktuality.sk/recept/8999/rychla-omeleta-so-sunkou-a-syrom/",
+          "title": "Rýchla omeleta so šunkou a syrom - recept 10min. | RECEPTY.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_cottage_pasta_ham",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/68371/cestoviny-s-cottage-cheese/",
+          "title": "Cestoviny s cottage cheese | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/66407-testoviny-s-cottage/",
+          "title": "Těstoviny s cottage - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/85377-testoviny-se-sunkou-a-hraskem/",
+          "title": "Těstoviny se šunkou a hráškem - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_tofu_bean_chili",
+      "editorial_lane": "plant_based",
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/26971/chilli-tofu-s-fazulou/",
+          "title": "Chilli tofu s fazuľou | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/13485-vegetarianske-chilli-s-tofu/",
+          "title": "Vegetariánské chilli s tofu - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/cili-z-cervenej-sosovice/72550-recept.html",
+          "title": "Čili z červenej šošovice - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_chicken_broccoli_bake",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kuracie-prsia-s-kremovou-ryzou-a-brokolicou/87152-recept.html",
+          "title": "Kuracie prsia s krémovou ryžou a brokolicou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/42144/zapekana-brokolica-s-kuracim-maskom/",
+          "title": "Zapekaná brokolica s kuracím mäskom | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/zapekane-kuracie-prsia-s-brokolicou/80658-recept.html",
+          "title": "Zapekané kuracie prsia s brokolicou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_turkey_rice_bowl",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/morcacie-so-zeleninou/16343-recept.html",
+          "title": "Morčacie so zeleninou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/75077-kruti-nudlicky-na-zelenine-s-ryzi/",
+          "title": "Krůtí nudličky na zelenině s rýží - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_beef_bean_stew",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/45692/gulas-s-fazulou/",
+          "title": "Guláš s fazuľou | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/hovadzi-gulas-s-fazulou-a-so-salviovou-polentou/68496-recept.html",
+          "title": "Hovädzí guláš s fazuľou a so šalviovou polentou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/35455-hovezi-gulas-na-pivu-a-cervenych-fazolich/",
+          "title": "Hovězí guláš na pivu a červených fazolích - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_tuna_egg_salad_potatoes",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/tuniakovo-zemiakovy-salat-fotorecept/73917-recept.html",
+          "title": "Tuniakovo-zemiakový šalát (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/77856/salat-nicoise-fit-salat-so-zemiakmi-a-tuniakom/",
+          "title": "Šalát Niçoise: Fit šalát so zemiakmi a tuniakom  | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "protein_lentil_egg_bowl",
+      "editorial_lane": "high_protein",
+      "core": true,
+      "references": [
+        {
+          "url": "https://dobruchut.aktuality.sk/recept/60776/sosovicovy-salat-s-vajcom/",
+          "title": "Šošovicový šalát s vajcom | Dobruchut.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/10203-cockovy-salat-s-vejcem/",
+          "title": "Čočkový salát s vejcem - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/salat-so-sosovicou-fotorecept/26664-recept.html",
+          "title": "Šalát so šošovicou (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
     }
   ]
 }

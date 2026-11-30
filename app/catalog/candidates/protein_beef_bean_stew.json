@@ -1,0 +1,50 @@
+{
+  "recipes": [
+    {
+      "id": "protein_beef_bean_stew",
+      "version": 2,
+      "active": true,
+      "name_template": "Hovädzí guláš s fazuľou",
+      "family": "protein_beef_bean_stew",
+      "method": "pot",
+      "minutes": 135,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["veľký hrniec s pokrievkou", "sitko", "vareška", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "beef", "role": "protein", "candidates": ["beef_chuck"], "amount_per_adult": "170", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na kocky veľké asi 3 cm", "water_ml_per_adult": "350"},
+        {"key": "beans", "role": "protein", "candidates": ["beans_canned"], "amount_per_adult": "120", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "120", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "caraway", "role": "seasoning", "candidates": ["caraway"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.4", "required": true, "use": "addition", "cut": null},
+        {"key": "marjoram", "role": "seasoning", "candidates": ["marjoram"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.4", "required": true, "use": "addition", "cut": null},
+        {"key": "paste", "role": "vegetable", "candidates": ["tomato_paste"], "amount_per_adult": "15", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "12", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "bread", "role": "starch", "candidates": ["bread"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na krajce"}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nakrájaj {beef.amount} {beef.name} {beef.cut} a osoľ ho. Nakrájaj {onion.amount} {onion.name} {onion.cut} a {garlic.amount} {garlic.name} {garlic.cut}.", "requires": ["beef:raw", "onion:raw", "garlic:raw"], "produces": ["beef:cut", "onion:cut", "garlic:cut"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cibuľu 12 minút a často ju premiešaj, kým bude zlatistá a mäkká.", "requires": ["oil:raw", "onion:cut", "velky_hrniec_s_pokrievkou:free"], "produces": ["oil:used", "onion:cooked", "velky_hrniec_s_pokrievkou:occupied"]},
+        {"text": "Pridaj hovädzie kocky do hrnca a opekaj ich na strednom ohni 8 minút, kým sa šťava z mäsa odparí a kocky budú zo všetkých strán zlatisté. Pri veľkej dávke opekaj mäso po častiach.", "requires": ["beef:cut", "onion:cooked", "velky_hrniec_s_pokrievkou:occupied"], "produces": ["beef:browned"]},
+        {"text": "Odstav hrniec z ohňa a vmiešaj {paprika.amount} {paprika.name}, cesnak, {caraway.amount} {caraway.name} a {paste.amount} {paste.name}. Hneď prilej {beef.water} vody, aby korenie nezhorklo.", "requires": ["paprika:raw", "garlic:cut", "caraway:raw", "paste:raw", "beef:browned"], "produces": ["paprika:cooked", "garlic:cooked", "caraway:cooked", "paste:cooked", "beef:stewing"]},
+        {"text": "Prikry hrniec pokrievkou. Dus hovädzie kocky vo veľkom hrnci na miernom ohni 90 minút, kým budú mäkké. Občas ich premiešaj a ak sa šťava príliš odparí, dolej trochu vody.", "requires": ["beef:stewing", "velky_hrniec_s_pokrievkou:occupied"], "produces": ["beef:cooked"]},
+        {"text": "Sceď {beans.amount} {beans.name} v sitku a prepláchni ju studenou vodou.", "requires": ["beans:raw", "sitko:free"], "produces": ["beans:drained", "sitko:free"]},
+        {"text": "Pridaj červenú fazuľu a {marjoram.amount} {marjoram.name} do hrnca a var ju na miernom ohni 10 minút, kým guláš zhustne a začne bublať.", "requires": ["beans:drained", "marjoram:raw", "beef:cooked"], "produces": ["beans:cooked", "marjoram:cooked"]},
+        {"text": "Nakrájaj {bread.amount} {bread.name} {bread.cut}.", "requires": ["bread:raw"], "produces": ["bread:cut"]},
+        {"text": "Dochuť guláš soľou a čiernym korením. Rozdeľ ho na {portions} porcií a podávaj s chlebom.", "requires": ["beef:cooked", "beans:cooked", "onion:cooked", "garlic:cooked", "paprika:cooked", "caraway:cooked", "marjoram:cooked", "paste:cooked", "oil:used", "bread:cut"], "produces": ["beef:served", "beans:served", "onion:served", "garlic:served", "paprika:served", "caraway:served", "marjoram:served", "paste:served", "oil:served", "bread:served", "velky_hrniec_s_pokrievkou:free"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Guláš nechaj krátko vychladnúť, rozdeľ ho do plytkých nádob a najneskôr do 2 hodín ho odlož do chladničky. Zjedz ho do 3 dní a prehrej ho na miernom ohni, kým začne bublať. Chlieb skladuj oddelene."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "protein_beef_bean_stew",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://dobruchut.aktuality.sk/recept/45692/gulas-s-fazulou/", "title": "Guláš s fazuľou | Dobruchut.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/hovadzi-gulas-s-fazulou-a-so-salviovou-polentou/68496-recept.html", "title": "Hovädzí guláš s fazuľou a so šalviovou polentou - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.toprecepty.cz/recept/35455-hovezi-gulas-na-pivu-a-cervenych-fazolich/", "title": "Hovězí guláš na pivu a červených fazolích - Toprecepty.cz", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

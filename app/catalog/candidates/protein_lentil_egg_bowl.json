@@ -1,0 +1,51 @@
+{
+  "recipes": [
+    {
+      "id": "protein_lentil_egg_bowl",
+      "version": 2,
+      "active": true,
+      "name_template": "Šošovicová miska s vajcom a zeleninou",
+      "family": "protein_lentil_egg_bowl",
+      "method": "pot",
+      "minutes": 45,
+      "modes": ["standard", "high_protein", "vegetarian"],
+      "equipment": ["hrniec", "malý hrniec", "panvica", "sitko", "miska", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "lentils", "role": "protein", "candidates": ["lentils"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "350"},
+        {"key": "egg", "role": "protein", "candidates": ["egg"], "amount_per_adult": "2", "unit": "piece", "child_factor": "0.5", "required": true, "use": "main", "cut": null},
+        {"key": "carrot", "role": "vegetable", "candidates": ["carrot"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "zucchini", "role": "vegetable", "candidates": ["zucchini"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na kocky"},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na kocky"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "40", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "feta", "role": "dairy", "candidates": ["feta"], "amount_per_adult": "30", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "6", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "mustard", "role": "seasoning", "candidates": ["mustard"], "amount_per_adult": "5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "lemon", "role": "seasoning", "candidates": ["lemon"], "amount_per_adult": "15", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "8", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "dressing_oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "8", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Prepláchni {lentils.amount} {lentils.name} v sitku pod studenou vodou. Vsyp šošovicu do hrnca a prilej {lentils.water} vody.", "requires": ["lentils:raw", "sitko:free", "hrniec:free"], "produces": ["lentils:pot", "sitko:free", "hrniec:occupied"]},
+        {"text": "Var šošovicu v hrnci na miernom ohni 25 minút, kým zmäkne, ale nerozpadne sa. Na konci ju zľahka osoľ a zvyšnú vodu sceď cez sitko.", "requires": ["lentils:pot", "hrniec:occupied"], "produces": ["lentils:cooked", "hrniec:free"]},
+        {"text": "Nakrájaj {carrot.amount} {carrot.name} {carrot.cut}, {zucchini.amount} {zucchini.name} {zucchini.cut}, {pepper.amount} {pepper.name} {pepper.cut}, {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {parsley.amount} {parsley.name} {parsley.cut}. Priprav {lemon.amount} {lemon.name} a vytlač z neho šťavu.", "requires": ["carrot:raw", "zucchini:raw", "pepper:raw", "onion:raw", "garlic:raw", "parsley:raw", "lemon:raw"], "produces": ["carrot:cut", "zucchini:cut", "pepper:cut", "onion:cut", "garlic:cut", "parsley:cut", "lemon:juiced"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v panvici na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj mrkvu a cibuľu 5 minút, kým zmäknú. Pridaj cuketu a papriku a opekaj ich 6 minút, kým budú mäkké a miestami zlatisté. Pridaj cesnak a opekaj ho 30 sekúnd, kým zavonia.", "requires": ["oil:raw", "carrot:cut", "onion:cut", "zucchini:cut", "pepper:cut", "garlic:cut", "panvica:free"], "produces": ["oil:used", "carrot:cooked", "onion:cooked", "zucchini:cooked", "pepper:cooked", "garlic:cooked", "panvica:occupied"]},
+        {"text": "Premiešaj v miske {dressing_oil.amount} {dressing_oil.name}, {mustard.amount} {mustard.name}, citrónovú šťavu, soľ a čierne korenie na zálievku. Premiešaj teplú šošovicu so zeleninou z panvice, zálievkou a petržlenovou vňaťou.", "requires": ["dressing_oil:raw", "mustard:raw", "lemon:juiced", "lentils:cooked", "carrot:cooked", "onion:cooked", "zucchini:cooked", "pepper:cooked", "garlic:cooked", "parsley:cut", "panvica:occupied"], "produces": ["dressing_oil:mixed", "mustard:mixed", "lemon:mixed", "lentils:mixed", "carrot:mixed", "onion:mixed", "zucchini:mixed", "pepper:mixed", "garlic:mixed", "parsley:mixed", "panvica:free"]},
+        {"text": "Uvar {egg.amount} {egg.name} na hniličku v malom hrnci na strednom ohni. Od začiatku varu počítaj 6 minút, kým bielok stuhne a žĺtok ostane mäkký. Potom {egg.reference_name} krátko schlaď v studenej vode a ošúp.", "requires": ["egg:raw", "maly_hrniec:free"], "produces": ["egg:cooked", "maly_hrniec:free"]},
+        {"text": "Dochuť šošovicu soľou len opatrne a až po ochutnaní, feta je slaná. Rozdeľ šošovicu so zeleninou na {portions} porcií, navrch rozdrob {feta.amount} {feta.name}, polož rozpolené vajcia a podávaj.", "requires": ["lentils:mixed", "carrot:mixed", "onion:mixed", "zucchini:mixed", "pepper:mixed", "garlic:mixed", "parsley:mixed", "dressing_oil:mixed", "mustard:mixed", "lemon:mixed", "oil:used", "egg:cooked", "feta:raw"], "produces": ["lentils:served", "carrot:served", "onion:served", "zucchini:served", "pepper:served", "garlic:served", "parsley:served", "dressing_oil:served", "mustard:served", "lemon:served", "oil:served", "egg:served", "feta:served"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Šošovicu so zeleninou ulož do uzatvárateľnej nádoby a najneskôr do 2 hodín ju odlož do chladničky. Zjedz ju do 3 dní studenú alebo krátko prehriatu, vajcia na hniličku var vždy čerstvé a fetu pridaj až na tanier."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "protein_lentil_egg_bowl",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://dobruchut.aktuality.sk/recept/60776/sosovicovy-salat-s-vajcom/", "title": "Šošovicový šalát s vajcom | Dobruchut.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.toprecepty.cz/recept/10203-cockovy-salat-s-vejcem/", "title": "Čočkový salát s vejcem - Toprecepty.cz", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/salat-so-sosovicou-fotorecept/26664-recept.html", "title": "Šalát so šošovicou (fotorecept) - recept | Varecha.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

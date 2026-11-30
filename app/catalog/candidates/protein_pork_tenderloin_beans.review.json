@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "666874c5fe0dd3df66c95a4dbd84ed2871329c83b9a30b2aa706a102aba4b3e9",
+  "promoted_to": "01-pan.json",
+  "recipe_ids": [
+    "protein_pork_tenderloin_beans"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

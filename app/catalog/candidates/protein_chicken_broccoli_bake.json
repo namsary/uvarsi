@@ -1,0 +1,49 @@
+{
+  "recipes": [
+    {
+      "id": "protein_chicken_broccoli_bake",
+      "version": 2,
+      "active": true,
+      "name_template": "Zapekané kura s brokolicou a ryžou",
+      "family": "protein_chicken_broccoli_bake",
+      "method": "oven",
+      "minutes": 55,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["rúra", "pekáč", "hrniec", "panvica", "sitko", "miska", "nôž", "doska na krájanie", "strúhadlo"],
+      "slots": [
+        {"key": "rice", "role": "starch", "candidates": ["rice"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "chicken", "role": "protein", "candidates": ["chicken_breast"], "amount_per_adult": "150", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na kocky veľké asi 3 cm"},
+        {"key": "broccoli", "role": "vegetable", "candidates": ["broccoli"], "amount_per_adult": "150", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na ružičky"},
+        {"key": "milk", "role": "dairy", "candidates": ["milk"], "amount_per_adult": "80", "unit": "ml", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "cream", "role": "dairy", "candidates": ["cream"], "amount_per_adult": "40", "unit": "ml", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "cheese", "role": "dairy", "candidates": ["hard_cheese"], "amount_per_adult": "30", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "thyme", "role": "seasoning", "candidates": ["thyme"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "6", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Predhrej rúru na 200 °C.", "requires": ["rura:free"], "produces": ["rura:hot"]},
+        {"text": "Nakrájaj {chicken.amount} {chicken.name} {chicken.cut}, osoľ ich a okoreň čiernym korením. Rozober {broccoli.amount} {broccoli.name} {broccoli.cut} a nakrájaj {garlic.amount} {garlic.name} {garlic.cut}. Nastrúhaj {cheese.amount} {cheese.name} nahrubo.", "requires": ["chicken:raw", "broccoli:raw", "garlic:raw", "cheese:raw"], "produces": ["chicken:cut", "broccoli:cut", "garlic:cut", "cheese:grated"]},
+        {"text": "Var brokolicu v hrnci s osolenou vodou na strednom ohni 3 minúty, kým trochu zmäkne, ale ostane jasne zelená. Potom ju sceď v sitku. Mrazenú brokolicu nerozmrazuj ani nevar, použi ju rovno z mrazničky.", "requires": ["broccoli:cut", "hrniec:free", "sitko:free"], "produces": ["broccoli:blanched", "hrniec:free", "sitko:free"]},
+        {"text": "Nalej {rice.water} vody do hrnca a pridaj štipku soli. Vsyp {rice.amount} {rice.name} do hrnca a prikry ho. Var ryžu na miernom ohni 12 minút, kým vsiakne takmer všetku vodu. Ryža dovarí v rúre.", "requires": ["rice:raw", "hrniec:free"], "produces": ["rice:parcooked", "hrniec:free"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v panvici na silnom ohni 1 minútu, kým sa začne lesknúť. Opekaj kuracie prsia 3 minúty, kým budú zo všetkých strán zlatisté, ale v strede ešte surové. Pri väčšej dávke ich opekaj po častiach.", "requires": ["oil:raw", "chicken:cut", "panvica:free"], "produces": ["oil:used", "chicken:seared", "panvica:free"]},
+        {"text": "Rozlož ryžu do pekáča a navrch rozlož kuracie prsia a brokolicu.", "requires": ["rice:parcooked", "chicken:seared", "broccoli:blanched", "pekac:free"], "produces": ["rice:pan", "chicken:pan", "broccoli:pan", "pekac:occupied"]},
+        {"text": "Premiešaj v miske {milk.amount} {milk.name}, {cream.amount} {cream.name}, cesnak, {thyme.amount} {thyme.name}, štipku soli a čierne korenie a zmes rovnomerne vylej do pekáča.", "requires": ["milk:raw", "cream:raw", "garlic:cut", "thyme:raw", "rice:pan"], "produces": ["milk:pan", "cream:pan", "garlic:pan", "thyme:pan"]},
+        {"text": "Rozlož tvrdý syr na kuracie prsia a brokolicu. Peč kuracie prsia s ryžou v pekáči v rúre pri 200 °C 20 minút, kým bude syr zlatistý a omáčka na okrajoch bublá.", "requires": ["cheese:grated", "chicken:pan", "broccoli:pan", "rice:pan", "milk:pan", "cream:pan", "garlic:pan", "thyme:pan", "oil:used", "rura:hot"], "produces": ["cheese:baked", "chicken:baked", "broccoli:baked", "rice:baked", "milk:baked", "cream:baked", "garlic:baked", "thyme:baked", "oil:baked"]},
+        {"text": "Nechaj jedlo 5 minút postáť, aby ryža vsiakla zvyšnú omáčku. Rozdeľ ho na {portions} porcií a podávaj.", "requires": ["cheese:baked", "chicken:baked", "broccoli:baked", "rice:baked", "milk:baked", "cream:baked", "garlic:baked", "thyme:baked", "oil:baked"], "produces": ["cheese:served", "chicken:served", "broccoli:served", "rice:served", "milk:served", "cream:served", "garlic:served", "thyme:served", "oil:served", "pekac:free", "rura:free"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Zapekané jedlo nechaj krátko vychladnúť, rozdeľ ho do plytkých nádob a najneskôr do 2 hodín ho odlož do chladničky. Zjedz ho do 3 dní; pred ohriatím pokvapkaj ryžu lyžicou mlieka alebo vody a prehrej ju prikrytú, kým bude horúca."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "protein_chicken_broccoli_bake",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/kuracie-prsia-s-kremovou-ryzou-a-brokolicou/87152-recept.html", "title": "Kuracie prsia s krémovou ryžou a brokolicou - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/42144/zapekana-brokolica-s-kuracim-maskom/", "title": "Zapekaná brokolica s kuracím mäskom | Dobruchut.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/zapekane-kuracie-prsia-s-brokolicou/80658-recept.html", "title": "Zapekané kuracie prsia s brokolicou - recept | Varecha.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

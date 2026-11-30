@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "f22f6649bffad75b12d0776ba0559504572e06c5ad981c8f846a8204cd964a85",
+  "promoted_to": "03-one-pot.json",
+  "recipe_ids": [
+    "protein_tuna_bean_pasta"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

@@ -8722,6 +8722,340 @@
         "refrigerated_days": 1,
         "instruction": "Falafel je najlepší čerstvý. Zvyšné placky ulož do uzavretej nádoby v chladničke, zjedz ich do nasledujúceho dňa a prehrej ich v suchej panvici."
       }
+    },
+    {
+      "id": "protein_tofu_bean_chili",
+      "version": 2,
+      "active": true,
+      "name_template": "Tofu chilli s fazuľou",
+      "family": "protein_tofu_bean_chili",
+      "method": "pot",
+      "minutes": 50,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan",
+        "high_protein"
+      ],
+      "equipment": [
+        "veľký hrniec",
+        "hrniec",
+        "sitko",
+        "vareška",
+        "tanier",
+        "nôž",
+        "doska na krájanie",
+        "papierová utierka"
+      ],
+      "slots": [
+        {
+          "key": "tofu",
+          "role": "protein",
+          "candidates": [
+            "tofu"
+          ],
+          "amount_per_adult": "200",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "beans",
+          "role": "protein",
+          "candidates": [
+            "beans_canned"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "100"
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "20",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "50",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "pepper",
+          "role": "vegetable",
+          "candidates": [
+            "bell_pepper"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "cumin",
+          "role": "seasoning",
+          "candidates": [
+            "cumin"
+          ],
+          "amount_per_adult": "1.5",
+          "unit": "g",
+          "child_factor": "0.4",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "chili",
+          "role": "seasoning",
+          "candidates": [
+            "chili_powder"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.25",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "2",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "rice",
+          "role": "starch",
+          "candidates": [
+            "rice"
+          ],
+          "amount_per_adult": "55",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Osuš {tofu.amount} {tofu.name} papierovou utierkou a vidličkou ho rozdrob na malé kúsky.",
+          "requires": [
+            "tofu:raw"
+          ],
+          "produces": [
+            "tofu:crumbled"
+          ]
+        },
+        {
+          "text": "Nakrájaj {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut}, {pepper.amount} {pepper.name} {pepper.cut} a {tomato.amount} {tomato.name} {tomato.cut}.",
+          "requires": [
+            "onion:raw",
+            "garlic:raw",
+            "pepper:raw",
+            "tomato:raw"
+          ],
+          "produces": [
+            "onion:cut",
+            "garlic:cut",
+            "pepper:cut",
+            "tomato:cut"
+          ]
+        },
+        {
+          "text": "Sceď {beans.amount} {beans.name} v sitku a prepláchni ju studenou vodou.",
+          "requires": [
+            "beans:raw",
+            "sitko:free"
+          ],
+          "produces": [
+            "beans:drained",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj tofu 8 minút a občas ho premiešaj, kým bude zlatisté, potom ho vyber na tanier. Pri väčšej dávke ho opekaj po častiach.",
+          "requires": [
+            "oil:raw",
+            "tofu:crumbled",
+            "velky_hrniec:free"
+          ],
+          "produces": [
+            "oil:used",
+            "tofu:browned",
+            "velky_hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Opekaj cibuľu a papriku v tom istom hrnci na strednom ohni 5 minút, kým zmäknú. Pridaj cesnak, {paste.amount} {paste.name}, {cumin.amount} {cumin.name} a {chili.amount} {chili.name} a opekaj ich 1 minútu, kým zavoňajú.",
+          "requires": [
+            "onion:cut",
+            "pepper:cut",
+            "garlic:cut",
+            "paste:raw",
+            "cumin:raw",
+            "chili:raw",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "onion:cooked",
+            "pepper:cooked",
+            "garlic:cooked",
+            "paste:cooked",
+            "cumin:cooked",
+            "chili:cooked"
+          ]
+        },
+        {
+          "text": "Odstav hrniec z ohňa a vmiešaj {paprika.amount} {paprika.name}. Hneď pridaj paradajky, červenú fazuľu a {beans.water} vody a všetko premiešaj.",
+          "requires": [
+            "paprika:raw",
+            "tomato:cut",
+            "beans:drained",
+            "onion:cooked"
+          ],
+          "produces": [
+            "paprika:cooked",
+            "tomato:pot",
+            "beans:pot"
+          ]
+        },
+        {
+          "text": "Vráť tofu do hrnca. Dus tofu s fazuľou vo veľkom hrnci na miernom ohni 15 minút, kým paradajky zmäknú a chilli zhustne. Občas premiešaj a ak treba, dolej trochu vody.",
+          "requires": [
+            "tofu:browned",
+            "tomato:pot",
+            "beans:pot",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "tofu:cooked",
+            "tomato:cooked",
+            "beans:cooked"
+          ]
+        },
+        {
+          "text": "Nalej {rice.water} vody do hrnca a pridaj štipku soli. Vsyp {rice.amount} {rice.name} do hrnca a prikry ho. Var ryžu na miernom ohni 15 minút, kým vsiakne vodu a zmäkne. Potom ju nechaj 5 minút prikrytú postáť.",
+          "requires": [
+            "rice:raw",
+            "hrniec:free"
+          ],
+          "produces": [
+            "rice:cooked",
+            "hrniec:free"
+          ]
+        },
+        {
+          "text": "Dochuť chilli soľou a čiernym korením. Rozdeľ ryžu a chilli na {portions} porcií a podávaj.",
+          "requires": [
+            "tofu:cooked",
+            "beans:cooked",
+            "tomato:cooked",
+            "paste:cooked",
+            "onion:cooked",
+            "pepper:cooked",
+            "garlic:cooked",
+            "cumin:cooked",
+            "chili:cooked",
+            "paprika:cooked",
+            "oil:used",
+            "rice:cooked"
+          ],
+          "produces": [
+            "tofu:served",
+            "beans:served",
+            "tomato:served",
+            "paste:served",
+            "onion:served",
+            "pepper:served",
+            "garlic:served",
+            "cumin:served",
+            "chili:served",
+            "paprika:served",
+            "oil:served",
+            "rice:served",
+            "velky_hrniec:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Chilli a ryžu ulož oddelene do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; chilli prehrej v hrnci na miernom ohni, kým začne bublať, a podľa potreby prilej trochu vody."
+      }
     }
   ]
 }

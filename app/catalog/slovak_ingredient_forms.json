@@ -123,6 +123,8 @@
     "eggplant": {"genitive": "baklažánu", "instrumental": "baklažánom"},
     "buckwheat": {"genitive": "pohánky", "instrumental": "pohánkou"},
     "ginger": {"genitive": "zázvoru", "instrumental": "zázvorom"},
-    "peanut_butter": {"genitive": "arašidového krému", "instrumental": "arašidovým krémom"}
+    "peanut_butter": {"genitive": "arašidového krému", "instrumental": "arašidovým krémom"},
+    "pork_tenderloin": {"genitive": "bravčovej panenky", "instrumental": "bravčovou panenkou"},
+    "egg_white": {"genitive": "vaječných bielkov", "instrumental": "vaječnými bielkami"}
   }
 }
