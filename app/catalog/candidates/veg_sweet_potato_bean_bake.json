@@ -1,0 +1,51 @@
+{
+  "recipes": [
+    {
+      "id": "veg_sweet_potato_bean_bake",
+      "version": 2,
+      "active": true,
+      "name_template": "Pečené bataty s bielou fazuľou",
+      "family": "veg_sweet_potato_bean_bake",
+      "method": "oven",
+      "minutes": 55,
+      "modes": ["standard", "vegetarian", "vegan"],
+      "equipment": ["rúra", "pekáč", "hrniec", "sitko", "nôž", "doska na krájanie", "vareška"],
+      "slots": [
+        {"key": "sweet_potato", "role": "starch", "candidates": ["sweet_potato"], "amount_per_adult": "300", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na trojcentimetrové kocky"},
+        {"key": "beans", "role": "protein", "candidates": ["white_beans_canned"], "amount_per_adult": "220", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "60"},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "160", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "paste", "role": "vegetable", "candidates": ["tomato_paste"], "amount_per_adult": "15", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "spinach", "role": "vegetable", "candidates": ["spinach"], "amount_per_adult": "50", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "na mesiačiky"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "oregano", "role": "seasoning", "candidates": ["oregano"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "2", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil_tray", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "5", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Predhrej rúru na 200 °C.", "requires": ["rura:free"], "produces": ["rura:hot"]},
+        {"text": "Ošúp {sweet_potato.amount} {sweet_potato.name} a nakrájaj ho {sweet_potato.cut}. Nakrájaj {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut}, {tomato.amount} {tomato.name} {tomato.cut} a {parsley.amount} {parsley.name} {parsley.cut}.", "requires": ["sweet_potato:raw", "onion:raw", "garlic:raw", "tomato:raw", "parsley:raw"], "produces": ["sweet_potato:cut", "onion:cut", "garlic:cut", "tomato:cut", "parsley:cut"]},
+        {"text": "Rozlož batat a cibuľu do pekáča v jednej vrstve. Prilej {oil_tray.amount} {oil_tray.name} do pekáča, posyp {oregano.amount} {oregano.name}, osoľ a premiešaj.", "requires": ["sweet_potato:cut", "onion:cut", "oil_tray:raw", "oregano:raw"], "produces": ["sweet_potato:tray", "onion:tray", "oil_tray:tray", "oregano:tray"]},
+        {"text": "Peč batat s cibuľou v pekáči pri 200 °C 25 minút, kým batat na hranách zozlatne a takmer zmäkne. V polovici pečenia ho raz premiešaj.", "requires": ["sweet_potato:tray", "onion:tray", "rura:hot"], "produces": ["sweet_potato:roasted", "onion:roasted"]},
+        {"text": "Sceď {beans.amount} {beans.name} cez sitko a prepláchni ju studenou vodou.", "requires": ["beans:raw"], "produces": ["beans:drained"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cesnak v hrnci na miernom ohni 30 sekúnd, kým zavonia. Odstav hrniec z ohňa a vmiešaj {paprika.amount} {paprika.name} a {paste.amount} {paste.name}.", "requires": ["oil:raw", "garlic:cut", "paprika:raw", "paste:raw"], "produces": ["oil:used", "garlic:cooked", "paprika:cooked", "paste:cooked"]},
+        {"text": "Pridaj paradajky a bielu fazuľu do hrnca a prilej {beans.water} vody. Var paradajky s fazuľou v hrnci na miernom ohni 8 minút, kým sa paradajky rozpadnú na hustú omáčku. Vmiešaj {spinach.amount} {spinach.name}. Var špenát s fazuľou v hrnci na miernom ohni ešte 2 minúty, kým zmäkne. Mrazený špenát daj do hrnca rovno z mrazničky a var ho o 3 minúty dlhšie. Dochuť soľou a čiernym korením.", "requires": ["tomato:cut", "beans:drained", "spinach:raw", "paprika:cooked"], "produces": ["tomato:sauce", "beans:sauce", "spinach:sauce"]},
+        {"text": "Rozlož bielu fazuľu s omáčkou medzi kúsky batatu v pekáči. Peč batat s fazuľou v pekáči pri 200 °C 10 minút, kým omáčka začne na okrajoch bublať a batat bude celkom mäkký.", "requires": ["beans:sauce", "tomato:sauce", "spinach:sauce", "sweet_potato:roasted", "onion:roasted"], "produces": ["beans:baked", "tomato:baked", "spinach:baked", "sweet_potato:baked", "onion:baked"]},
+        {"text": "Podávaj pečené bataty s fazuľou s petržlenovou vňaťou navrchu a rozdeľ ich na {portions} porcií.", "requires": ["beans:baked", "tomato:baked", "spinach:baked", "sweet_potato:baked", "onion:baked", "parsley:cut", "paste:cooked", "garlic:cooked", "paprika:cooked", "oregano:tray", "oil:used", "oil_tray:tray"], "produces": ["beans:served", "tomato:served", "spinach:served", "sweet_potato:served", "onion:served", "parsley:served", "paste:served", "garlic:served", "paprika:served", "oregano:served", "oil:served", "oil_tray:served"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Vychladnuté bataty s fazuľou rozdeľ do plytkých nádob a do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní a prehrej ich prikryté, kým budú celé horúce."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "veg_sweet_potato_bean_bake",
+    "editorial_lane": "plant_based",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/pecene-bataty-plnene-fazulou/91239-recept.html", "title": "Pečené bataty plnené fazuľou - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.recepty.cz/recept/plnene-bataty-162911", "title": "Plněné batáty  - Recepty.cz - On-line kuchařka", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

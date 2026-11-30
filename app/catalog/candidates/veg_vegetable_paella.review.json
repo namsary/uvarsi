@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "6b9ecba524d37ae3f1322772ddaffc7ec0a9da2aa88a02a378d58a7cb3c6e8f6",
+  "promoted_to": "05-vegan.json",
+  "recipe_ids": [
+    "veg_vegetable_paella"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

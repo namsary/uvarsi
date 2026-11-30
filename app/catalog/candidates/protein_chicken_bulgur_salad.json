@@ -1,0 +1,50 @@
+{
+  "recipes": [
+    {
+      "id": "protein_chicken_bulgur_salad",
+      "version": 2,
+      "active": true,
+      "name_template": "Kurací šalát s bulgurom",
+      "family": "protein_chicken_bulgur_salad",
+      "method": "salad",
+      "minutes": 40,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["hrniec", "panvica", "veľká miska", "miska", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "chicken", "role": "protein", "candidates": ["chicken_breast"], "amount_per_adult": "150", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "bulgur", "role": "starch", "candidates": ["bulgur"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "cucumber", "role": "vegetable", "candidates": ["cucumber"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "20", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "10", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "lemon", "role": "seasoning", "candidates": ["lemon"], "amount_per_adult": "20", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oregano", "role": "seasoning", "candidates": ["oregano"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "5", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "dressing_oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nalej {bulgur.water} vody do hrnca, pridaj štipku soli a priveď ju na strednom ohni do varu, kým začne bublať. Vsyp {bulgur.amount} {bulgur.name} do hrnca, prikry ho a var bulgur na miernom ohni 10 minút, kým vsiakne vodu a zmäkne.", "requires": ["bulgur:raw", "hrniec:free"], "produces": ["bulgur:cooked", "hrniec:occupied"]},
+        {"text": "Premiešaj bulgur vidličkou, aby sa zrnká oddelili, preber ho do veľkej misky a nechaj ho 15 minút vychladnúť.", "requires": ["bulgur:cooked", "hrniec:occupied"], "produces": ["bulgur:cooled", "hrniec:free"]},
+        {"text": "Nakrájaj {chicken.amount} {chicken.name} pozdĺžne na dva tenšie plátky. Premiešaj v miske soľ, čierne korenie a {oregano.amount} {oregano.name} a touto zmesou ochuť kuracie prsia z oboch strán.", "requires": ["chicken:raw", "oregano:raw"], "produces": ["chicken:seasoned", "oregano:used"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v panvici na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj kuracie prsia v panvici na strednom ohni 4 minúty z každej strany, kým budú zlatisté a v strede biele. Pri väčšej dávke ich opekaj po častiach.", "requires": ["oil:raw", "chicken:seasoned", "panvica:free"], "produces": ["oil:used", "chicken:cooked", "panvica:free"]},
+        {"text": "Nechaj kuracie prsia 5 minút odpočívať a potom ich nakrájaj na prúžky.", "requires": ["chicken:cooked"], "produces": ["chicken:sliced"]},
+        {"text": "Nakrájaj {cucumber.amount} {cucumber.name} {cucumber.cut}, {tomato.amount} {tomato.name} {tomato.cut}, {pepper.amount} {pepper.name} {pepper.cut}, {onion.amount} {onion.name} {onion.cut} a {parsley.amount} {parsley.name} {parsley.cut}. Priprav {lemon.amount} {lemon.name} a vytlač z neho šťavu.", "requires": ["cucumber:raw", "tomato:raw", "pepper:raw", "onion:raw", "parsley:raw", "lemon:raw"], "produces": ["cucumber:cut", "tomato:cut", "pepper:cut", "onion:cut", "parsley:cut", "lemon:juiced"]},
+        {"text": "Premiešaj v miske citrónovú šťavu, {dressing_oil.amount} {dressing_oil.name}, soľ a čierne korenie na zálievku.", "requires": ["lemon:juiced", "dressing_oil:raw"], "produces": ["lemon:dressing", "dressing_oil:dressing"]},
+        {"text": "Premiešaj vychladnutý bulgur vo veľkej miske s uhorkou, paradajkami, paprikou, cibuľou, petržlenovou vňaťou a zálievkou.", "requires": ["bulgur:cooled", "cucumber:cut", "tomato:cut", "pepper:cut", "onion:cut", "parsley:cut", "lemon:dressing", "dressing_oil:dressing"], "produces": ["bulgur:salad", "cucumber:salad", "tomato:salad", "pepper:salad", "onion:salad", "parsley:salad", "lemon:salad", "dressing_oil:salad"]},
+        {"text": "Rozdeľ šalát na {portions} porcií, navrch polož kuracie prsia a podávaj.", "requires": ["bulgur:salad", "cucumber:salad", "tomato:salad", "pepper:salad", "onion:salad", "parsley:salad", "lemon:salad", "dressing_oil:salad", "chicken:sliced", "oregano:used", "oil:used"], "produces": ["bulgur:served", "cucumber:served", "tomato:served", "pepper:served", "onion:served", "parsley:served", "lemon:served", "dressing_oil:served", "chicken:served", "oregano:served", "oil:served"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Šalát a nakrájané kuracie prsia ulož do uzatvárateľných nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; šalát pred podávaním premiešaj a podľa chuti ho dochuť citrónovou šťavou."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "protein_chicken_bulgur_salad",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://dobruchut.aktuality.sk/recept/17778/kuraci-salat-z-bulguru-a-zeleniny/", "title": "Kurací šalát z bulguru a zeleniny | Dobruchut.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/funky-bulgur-salat-podla-kapely-funkiez-videorecept/83728-recept.html", "title": "Funky bulgur šalát podľa kapely Funkiez (videorecept) - recept | Varecha.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

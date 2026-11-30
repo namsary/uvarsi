@@ -1055,6 +1055,11 @@ def test_search_never_considers_candidate_thirteen(monkeypatch):
         "rank_candidates",
         lambda *args, **kwargs: forced_order,
     )
+    monkeypatch.setattr(
+        deterministic_plan,
+        "rank_candidates_reusing_base",
+        lambda *args, **kwargs: forced_order,
+    )
 
     with pytest.raises(NoCompatiblePlan):
         _build(
@@ -1239,3 +1244,40 @@ def test_high_protein_gate_still_rejects_an_adult_serving_below_thirty_grams():
         )
 
     assert captured.value.code == "diet_too_strict"
+
+
+def test_reused_offer_matching_ranks_exactly_like_a_fresh_ranking():
+    from app.recipe_matcher import rank_candidates, rank_candidates_reusing_base
+    from app.offer_matcher import match_offers
+
+    ingredients = load_ingredient_catalog()
+    catalog = load_recipe_catalog(ingredients)
+    rows = tuple(
+        _offer(
+            ingredients.by_id(ingredient_id).name,
+            offer_key=f"fixture-{ingredient_id}", package=package,
+            sale=sale, original=ordinary, store=store,
+        )
+        for ingredient_id, store, package, sale, ordinary in VERIFIED_WEEKLY_OFFERS
+    )
+    offers = tuple(match_offers(rows, ingredients))
+    templates = catalog.all()
+    for mode in ("standard", "high_protein", "vegan"):
+        for seed, families, methods, recent in (
+            ("a:PO", (), (), ()),
+            ("a:UT", ("modern_chicken_mushroom_pasta",), ("pan",), ("classic_tokan_rice",)),
+            ("b:NE", ("classic_beef_goulash",), ("pot", "oven"), ()),
+        ):
+            fresh = rank_candidates(
+                templates, offers, (), mode, seed,
+                ingredient_catalog=ingredients,
+                recent_families=families, recent_methods=methods,
+                recent_template_ids=recent,
+            )
+            reused = rank_candidates_reusing_base(
+                templates, offers, mode, seed,
+                ingredient_catalog=ingredients,
+                recent_families=families, recent_methods=methods,
+                recent_template_ids=recent,
+            )
+            assert reused == fresh, (mode, seed)

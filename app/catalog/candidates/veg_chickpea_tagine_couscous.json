@@ -1,0 +1,51 @@
+{
+  "recipes": [
+    {
+      "id": "veg_chickpea_tagine_couscous",
+      "version": 2,
+      "active": true,
+      "name_template": "Cícerový tajine s kuskusom",
+      "family": "veg_chickpea_tagine_couscous",
+      "method": "pot",
+      "minutes": 45,
+      "modes": ["standard", "vegetarian", "vegan"],
+      "equipment": ["veľký hrniec s pokrievkou", "miska s tanierom na prikrytie", "sitko", "vidlička", "nôž", "doska na krájanie", "vareška"],
+      "slots": [
+        {"key": "chickpeas", "role": "protein", "candidates": ["chickpeas_canned"], "amount_per_adult": "200", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "couscous", "role": "starch", "candidates": ["couscous"], "amount_per_adult": "75", "unit": "g", "child_factor": "0.55", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "90"},
+        {"key": "sweet_potato", "role": "vegetable", "candidates": ["sweet_potato"], "amount_per_adult": "130", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na dvojcentimetrové kocky", "water_ml_per_adult": "150"},
+        {"key": "carrot", "role": "vegetable", "candidates": ["carrot"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na kolieska"},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "150", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "nahrubo"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "cumin", "role": "seasoning", "candidates": ["cumin"], "amount_per_adult": "2", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "2", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "lemon", "role": "seasoning", "candidates": ["lemon"], "amount_per_adult": "0.25", "unit": "piece", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil_couscous", "role": "fat", "candidates": ["oil"], "amount_per_adult": "4", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Sceď {chickpeas.amount} {chickpeas.name} cez sitko a prepláchni ho studenou vodou.", "requires": ["chickpeas:raw"], "produces": ["chickpeas:drained"]},
+        {"text": "Ošúp {sweet_potato.amount} {sweet_potato.name} a nakrájaj ho {sweet_potato.cut}. Nakrájaj {carrot.amount} {carrot.name} {carrot.cut}, {tomato.amount} {tomato.name} {tomato.cut}, {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {parsley.amount} {parsley.name} {parsley.cut}.", "requires": ["sweet_potato:raw", "carrot:raw", "tomato:raw", "onion:raw", "garlic:raw", "parsley:raw"], "produces": ["sweet_potato:cut", "carrot:cut", "tomato:cut", "onion:cut", "garlic:cut", "parsley:cut"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu s mrkvou vo veľkom hrnci na strednom ohni 5 minút, kým cibuľa zmäkne.", "requires": ["oil:raw", "onion:cut", "carrot:cut"], "produces": ["oil:used", "onion:cooked", "carrot:cooked"]},
+        {"text": "Pridaj cesnak a {cumin.amount} {cumin.name} do hrnca. Opekaj cesnak s korením vo veľkom hrnci na miernom ohni 30 sekúnd, kým zavonia a cibuľa sa zlatisto zafarbí. Odstav hrniec z ohňa a vmiešaj {paprika.amount} {paprika.name}.", "requires": ["garlic:cut", "cumin:raw", "paprika:raw", "onion:cooked"], "produces": ["garlic:cooked", "cumin:cooked", "paprika:cooked"]},
+        {"text": "Pridaj batat, paradajky a cícer do hrnca a prilej {sweet_potato.water} vody. Osoľ, prikry a dus batat s cícerom vo veľkom hrnci na miernom ohni 20 minút, kým batat zmäkne a šťava zhustne na omáčku.", "requires": ["sweet_potato:cut", "tomato:cut", "chickpeas:drained", "paprika:cooked", "carrot:cooked"], "produces": ["sweet_potato:stew", "tomato:stew", "chickpeas:stew"]},
+        {"text": "Vsyp {couscous.amount} {couscous.name} do misky. Osoľ ho. Prilej {oil_couscous.amount} {oil_couscous.name} a {couscous.water} vody. Použi práve zovretú vodu z kanvice. Prikry misku tanierom a nechaj kuskus 5 minút napučať, potom ho prehrab vidličkou.", "requires": ["couscous:raw", "oil_couscous:raw"], "produces": ["couscous:cooked", "oil_couscous:used"]},
+        {"text": "Priprav {lemon.amount} {lemon.name}: vytlač z neho šťavu a primiešaj ju do tajine. Dochuť tajine soľou a čiernym korením.", "requires": ["lemon:raw", "sweet_potato:stew"], "produces": ["lemon:used", "sweet_potato:seasoned"]},
+        {"text": "Podávaj cícerový tajine na kuskuse s petržlenovou vňaťou navrchu a rozdeľ jedlo na {portions} porcií.", "requires": ["sweet_potato:seasoned", "chickpeas:stew", "tomato:stew", "carrot:cooked", "onion:cooked", "garlic:cooked", "cumin:cooked", "paprika:cooked", "lemon:used", "couscous:cooked", "oil:used", "oil_couscous:used", "parsley:cut"], "produces": ["sweet_potato:served", "chickpeas:served", "tomato:served", "carrot:served", "onion:served", "garlic:served", "cumin:served", "paprika:served", "lemon:served", "couscous:served", "oil:served", "oil_couscous:served", "parsley:served"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Tajine a kuskus rozdeľ do plytkých nádob a do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; tajine prehrej s lyžicou vody, kým bude celý horúci."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "veg_chickpea_tagine_couscous",
+    "editorial_lane": "plant_based",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/cicerovy-kuskus/45495-recept.html", "title": "Cícerový kuskus - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.toprecepty.cz/recept/85522-kuskus-s-dusenou-zeleninou/", "title": "Kuskus s dušenou zeleninou - Toprecepty.cz", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

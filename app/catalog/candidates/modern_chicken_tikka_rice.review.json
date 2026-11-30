@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "5f929a0a3b87351c8ba2e8cb36ae9228096fa734f9347c3bd250aa2edf299498",
+  "promoted_to": "01-pan.json",
+  "recipe_ids": [
+    "modern_chicken_tikka_rice"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

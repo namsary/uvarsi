@@ -1,0 +1,48 @@
+{
+  "recipes": [
+    {
+      "id": "protein_tuna_bean_pasta",
+      "version": 2,
+      "active": true,
+      "name_template": "Cestoviny s tuniakom a fazuľou",
+      "family": "protein_tuna_bean_pasta",
+      "method": "pot",
+      "minutes": 35,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["hrniec", "široký hrniec", "sitko", "vareška", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "pasta", "role": "starch", "candidates": ["pasta"], "amount_per_adult": "85", "unit": "g", "child_factor": "0.55", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "50"},
+        {"key": "tuna", "role": "protein", "candidates": ["tuna"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "beans", "role": "protein", "candidates": ["white_beans_canned"], "amount_per_adult": "120", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "180", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "paste", "role": "vegetable", "candidates": ["tomato_paste"], "amount_per_adult": "15", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "40", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "oregano", "role": "seasoning", "candidates": ["oregano"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nakrájaj {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut}, {tomato.amount} {tomato.name} {tomato.cut} a {parsley.amount} {parsley.name} {parsley.cut}.", "requires": ["onion:raw", "garlic:raw", "tomato:raw", "parsley:raw"], "produces": ["onion:cut", "garlic:cut", "tomato:cut", "parsley:cut"]},
+        {"text": "Sceď {beans.amount} {beans.name} v sitku a prepláchni ju studenou vodou. Zlej nálev z {tuna.amount} {tuna.name} a rybu vidličkou rozober na väčšie kúsky.", "requires": ["beans:raw", "tuna:raw", "sitko:free"], "produces": ["beans:drained", "tuna:flaked", "sitko:free"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v širokom hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cibuľu 4 minúty, kým zmäkne. Pridaj cesnak a {paste.amount} {paste.name} a opekaj ich 1 minútu, kým pretlak zavonia.", "requires": ["oil:raw", "onion:cut", "garlic:cut", "paste:raw", "siroky_hrniec:free"], "produces": ["oil:used", "onion:cooked", "garlic:cooked", "paste:cooked", "siroky_hrniec:occupied"]},
+        {"text": "Pridaj paradajky a {oregano.amount} {oregano.name} do hrnca. Dus paradajky v širokom hrnci na miernom ohni 10 minút, kým zmäknú a omáčka zhustne.", "requires": ["tomato:cut", "oregano:raw", "paste:cooked", "siroky_hrniec:occupied"], "produces": ["tomato:cooked", "oregano:cooked"]},
+        {"text": "Uvar {pasta.amount} {pasta.name} v hrnci s osolenou vodou na strednom ohni 9 minút, kým budú mäkké, ale stále pevné. Odober z hrnca {pasta.water} vody a potom cestoviny sceď cez sitko.", "requires": ["pasta:raw", "hrniec:free", "sitko:free"], "produces": ["pasta:cooked", "hrniec:free", "sitko:free"]},
+        {"text": "Pridaj bielu fazuľu a tuniaka vo vlastnej šťave do hrnca. Zohrievaj bielu fazuľu s tuniakom v omáčke na miernom ohni 3 minúty, kým omáčka začne bublať.", "requires": ["beans:drained", "tuna:flaked", "tomato:cooked"], "produces": ["beans:cooked", "tuna:cooked"]},
+        {"text": "Pridaj cestoviny do hrnca. Zohrievaj cestoviny v omáčke na miernom ohni 2 minúty, kým sa omáčkou obalia a začne jemne bublať. Ak je omáčka hustá, prilievaj po troškách odloženú vodu z cestovín, kým bude krémová.", "requires": ["pasta:cooked", "beans:cooked", "tuna:cooked", "siroky_hrniec:occupied"], "produces": ["pasta:combined", "siroky_hrniec:free"]},
+        {"text": "Dochuť jedlo soľou a čiernym korením až po ochutnaní. Rozdeľ ho na {portions} porcií a podávaj posypané petržlenovou vňaťou.", "requires": ["pasta:combined", "beans:cooked", "tuna:cooked", "tomato:cooked", "paste:cooked", "onion:cooked", "garlic:cooked", "oregano:cooked", "parsley:cut", "oil:used"], "produces": ["pasta:served", "beans:served", "tuna:served", "tomato:served", "paste:served", "onion:served", "garlic:served", "oregano:served", "parsley:served", "oil:served"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Cestoviny s omáčkou rozdeľ do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; pri ohrievaní prilej lyžicu vody, aby omáčka ostala šťavnatá."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "protein_tuna_bean_pasta",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://www.toprecepty.cz/recept/28148-testoviny-s-tunakem-rajcaty-fazolemi-a-kukurici/", "title": "Těstoviny s tuňákem, rajčaty, fazolemi a kukuřicí - Toprecepty.cz", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/42808/cestoviny-s-tuniakom/", "title": "Cestoviny s tuniakom | Dobruchut.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

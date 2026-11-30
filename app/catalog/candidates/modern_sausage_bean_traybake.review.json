@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "072d80374bdf4c76e0b1b3143b13fddd8c9a850451336773cf7902b475cb9f93",
+  "promoted_to": "02-oven.json",
+  "recipe_ids": [
+    "modern_sausage_bean_traybake"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

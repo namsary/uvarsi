@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "17fdee69235f3291f54ec6dcb24df32207194d75f6cf14b77193891496a8e678",
+  "promoted_to": "01-pan.json",
+  "recipe_ids": [
+    "modern_chicken_satay_rice"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

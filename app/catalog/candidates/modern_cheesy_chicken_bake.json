@@ -1,0 +1,49 @@
+{
+  "recipes": [
+    {
+      "id": "modern_cheesy_chicken_bake",
+      "version": 2,
+      "active": true,
+      "name_template": "Zapekané kura so syrom a zemiakmi",
+      "family": "modern_cheesy_chicken_bake",
+      "method": "oven",
+      "minutes": 75,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["hrniec", "sitko", "pekáč", "miska", "alobal", "nôž", "doska na krájanie", "strúhadlo"],
+      "slots": [
+        {"key": "chicken", "role": "protein", "candidates": ["chicken_breast"], "amount_per_adult": "170", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na kocky veľké asi 4 cm"},
+        {"key": "potato", "role": "starch", "candidates": ["potato"], "amount_per_adult": "250", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na plátky hrubé asi 3 mm"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "50", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "na tenké plátky"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na plátky"},
+        {"key": "cream", "role": "dairy", "candidates": ["cream"], "amount_per_adult": "60", "unit": "ml", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "milk", "role": "dairy", "candidates": ["milk"], "amount_per_adult": "60", "unit": "ml", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "cheese", "role": "dairy", "candidates": ["hard_cheese"], "amount_per_adult": "30", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "nahrubo nastrúhaný"},
+        {"key": "thyme", "role": "seasoning", "candidates": ["thyme"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "chives", "role": "seasoning", "candidates": ["chives"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "5", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Predhrej rúru na 200 °C.", "requires": ["pekac:free"], "produces": ["pekac:ready"]},
+        {"text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich na plátky hrubé asi 3 mm. Vlož zemiaky do hrnca. Dolej toľko studenej vody, aby boli ponorené, a osoľ ju. Var zemiaky v hrnci na strednom ohni 6 minút od začiatku varu, kým budú na povrchu mäkké, ale nerozpadnú sa. Sceď zemiaky cez sitko.", "requires": ["potato:raw", "hrniec:free", "sitko:free"], "produces": ["potato:parboiled", "hrniec:free", "sitko:free"]},
+        {"text": "Nakrájaj {chicken.amount} {chicken.name} na kocky veľké asi 4 cm, {onion.amount} {onion.name} na tenké plátky, {garlic.amount} {garlic.name} najemno, {tomato.amount} {tomato.name} na plátky a {chives.amount} {chives.name} nadrobno. Nakrájaj {cheese.amount} {cheese.name} na kúsky a nastrúhaj ho nahrubo.", "requires": ["chicken:raw", "onion:raw", "garlic:raw", "tomato:raw", "chives:raw", "cheese:raw"], "produces": ["chicken:cut", "onion:cut", "garlic:cut", "tomato:cut", "chives:cut", "cheese:grated"]},
+        {"text": "Premiešaj v miske {cream.amount} {cream.name}, {milk.amount} {milk.name}, cesnak, {thyme.amount} {thyme.name} a trochu soli a čierneho korenia.", "requires": ["cream:raw", "milk:raw", "garlic:cut", "thyme:raw", "miska:free"], "produces": ["cream:mixed", "milk:mixed", "garlic:mixed", "thyme:mixed", "miska:occupied"]},
+        {"text": "Nalej {oil.amount} {oil.name} do pekáča. Rozotri ho po dne. Rozlož zemiaky a cibuľu v pekáči do rovnomernej vrstvy a ľahko ich osoľ. Polej ich polovicou smotanovej zmesi a prikry pekáč alobalom. Pri väčšej dávke použi dva pekáče. Peč zemiaky v rúre pri 200 °C 15 minút, kým budú takmer mäkké.", "requires": ["oil:raw", "potato:parboiled", "onion:cut", "cream:mixed", "pekac:ready", "alobal:free"], "produces": ["oil:used", "potato:baked", "onion:baked", "cream:half", "pekac:occupied", "alobal:used"]},
+        {"text": "Odokry pekáč. Rozlož na zemiaky kuracie prsia a paradajky, ľahko ich osoľ a polej zvyšnou smotanovou zmesou. Prikry pekáč znova alobalom. Peč kuracie prsia so zemiakmi v rúre pri 200 °C 15 minút, kým omáčka bublá a mäso v strede nebude ružové.", "requires": ["chicken:cut", "tomato:cut", "potato:baked", "cream:half", "milk:mixed", "garlic:mixed", "thyme:mixed", "pekac:occupied", "alobal:used", "miska:occupied"], "produces": ["chicken:baked", "tomato:baked", "cream:baked", "milk:baked", "garlic:baked", "thyme:baked", "miska:free"]},
+        {"text": "Odokry pekáč a rozsyp na povrch tvrdý syr. Peč kuracie prsia so syrom odokryté v rúre pri 200 °C 10 minút, kým sa syr roztopí a bude zlatistý.", "requires": ["cheese:grated", "chicken:baked", "pekac:occupied", "alobal:used"], "produces": ["cheese:melted", "chicken:cooked", "alobal:free"]},
+        {"text": "Nechaj jedlo 5 minút postáť. Rozdeľ ho na {portions} porcií, navrch rozsyp pažítku a podávaj.", "requires": ["chicken:cooked", "potato:baked", "onion:baked", "garlic:baked", "tomato:baked", "cream:baked", "milk:baked", "cheese:melted", "thyme:baked", "chives:cut", "oil:used", "pekac:occupied"], "produces": ["chicken:served", "potato:served", "onion:served", "garlic:served", "tomato:served", "cream:served", "milk:served", "cheese:served", "thyme:served", "chives:served", "oil:served", "pekac:free"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Jedlo nechaj vychladnúť najviac 2 hodiny, rozdeľ ho do plytkých nádob a odlož do chladničky. Zjedz ho do 3 dní. Prehrej ho prikryté v rúre pri 180 °C asi 15 minút, kým bude horúce, pažítku pridaj až na tanier."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "modern_cheesy_chicken_bake",
+    "editorial_lane": "modern_family",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/kuracie-prsia-so-zemiakmi-obed-z-jedneho-pekaca/87711-recept.html", "title": "Kuracie prsia so zemiakmi - obed z jedného pekáča - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/4192/fotorecept-zapekane-kuracie-maso-so-syrom-a-cesnakom/", "title": "FOTORECEPT: Zapekané kuracie mäso so syrom a cesnakom | Dobruchut.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

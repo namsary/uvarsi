@@ -1990,6 +1990,176 @@
         "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 172179, Cheese, cottage, creamed, large or small curd; https://fdc.nal.usda.gov/download-datasets/; closest SR Legacy record for Slovak half-fat quark",
         "verified_on": "2026-11-26"
       }
+    },
+    {
+      "id": "olives",
+      "name": "olivy bez kôstky",
+      "synonyms": ["olivy bez kôstok", "čierne olivy", "čierne olivy bez kôstky", "olivy čierne", "olivy čierne bez kôstky", "zelené olivy", "zelené olivy bez kôstky", "olivy zelené", "olivy zelené bez kôstky"],
+      "category": "zelenina",
+      "roles": ["vegetable"],
+      "diet_tags": ["vegetarian", "vegan"],
+      "allergens": [],
+      "edible_ratio": "0.45",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "116", "protein_g": "0.84", "fat_g": "10.9", "carbs_g": "6.04",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 169094, Olives, ripe, canned (small-extra large); nutrition per drained edible portion, 45% package yield modeled for a typical 340 g jar in brine; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
+    },
+    {
+      "id": "smoked_mackerel",
+      "name": "údená makrela",
+      "synonyms": ["údená makrela celá", "celá údená makrela", "teplo údená makrela", "údené makrely"],
+      "category": "ryby",
+      "roles": ["protein"],
+      "diet_tags": [],
+      "allergens": ["fish"],
+      "edible_ratio": "0.6",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "262", "protein_g": "23.85", "fat_g": "17.81", "carbs_g": "0",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 175120, Fish, mackerel, Atlantic, cooked, dry heat; hot-smoked mackerel is already cooked, 60% edible yield after head, skin and bones; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
+    },
+    {
+      "id": "turkey_thigh",
+      "name": "morčacie stehno",
+      "synonyms": ["morčacie stehná", "morčacie horné stehno", "horné morčacie stehno", "morčacie stehno s kosťou", "morčacie horné stehno s kosťou"],
+      "category": "mäso",
+      "roles": ["protein"],
+      "diet_tags": [],
+      "allergens": [],
+      "edible_ratio": "0.8",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "161", "protein_g": "19.54", "fat_g": "9.16", "carbs_g": "0",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 171533, Turkey, retail parts, thigh, meat and skin, raw; 80% edible yield after bone; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
+    },
+    {
+      "id": "rice_noodles",
+      "name": "ryžové rezance",
+      "synonyms": ["rezance ryžové", "ryžové nudle", "široké ryžové rezance"],
+      "category": "obilniny",
+      "roles": ["starch"],
+      "diet_tags": ["vegetarian", "vegan"],
+      "allergens": [],
+      "edible_ratio": "1",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "364", "protein_g": "5.95", "fat_g": "0.56", "carbs_g": "80.18",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 169742, Rice noodles, dry; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
+    },
+    {
+      "id": "eggplant",
+      "name": "baklažán",
+      "synonyms": ["baklažány", "fialový baklažán", "baklažán fialový"],
+      "category": "zelenina",
+      "roles": ["vegetable"],
+      "diet_tags": ["vegetarian", "vegan"],
+      "allergens": [],
+      "edible_ratio": "0.9",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "25", "protein_g": "0.98", "fat_g": "0.18", "carbs_g": "5.88",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 169228, Eggplant, raw; 90% edible yield after the stem and calyx are trimmed, peel kept; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
+    },
+    {
+      "id": "buckwheat",
+      "name": "lúpaná pohánka",
+      "synonyms": ["pohánka", "pohánka lúpaná", "celá pohánka", "pohánka celá", "pohánka celozrnná"],
+      "category": "obilniny",
+      "roles": ["starch"],
+      "diet_tags": ["vegetarian", "vegan"],
+      "allergens": [],
+      "edible_ratio": "1",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "343", "protein_g": "13.25", "fat_g": "3.4", "carbs_g": "71.5",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 170286, Buckwheat; dry whole hulled groats as sold for cooking; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
+    },
+    {
+      "id": "ginger",
+      "name": "zázvor",
+      "synonyms": ["čerstvý zázvor", "zázvor čerstvý", "zázvorový koreň", "koreň zázvoru"],
+      "category": "zelenina",
+      "roles": ["aromatic", "seasoning"],
+      "diet_tags": ["vegetarian", "vegan"],
+      "allergens": [],
+      "edible_ratio": "0.9",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "80", "protein_g": "1.82", "fat_g": "0.75", "carbs_g": "17.77",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 169231, Ginger root, raw; 90% edible yield after peeling; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
+    },
+    {
+      "id": "peanut_butter",
+      "name": "arašidový krém",
+      "synonyms": ["arašidové maslo", "jemné arašidové maslo", "arašidové maslo jemné", "arašidový krém jemný", "jemný arašidový krém", "krémové arašidové maslo"],
+      "category": "rastlinné výrobky",
+      "roles": ["protein", "fat"],
+      "diet_tags": ["vegetarian", "vegan"],
+      "allergens": ["peanuts"],
+      "edible_ratio": "1",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "598", "protein_g": "22.21", "fat_g": "51.36", "carbs_g": "22.31",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 172470, Peanut butter, smooth style, without salt; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
+    },
+    {
+      "id": "pork_tenderloin",
+      "name": "bravčová panenka",
+      "synonyms": ["panenka bravčová", "bravčová panenka v celku", "bravčová panenka bez kosti"],
+      "category": "mäso",
+      "roles": ["protein"],
+      "diet_tags": [],
+      "allergens": [],
+      "edible_ratio": "1",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "120", "protein_g": "20.65", "fat_g": "3.53", "carbs_g": "0",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 168312, Pork, fresh, loin, tenderloin, separable lean and fat, raw; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
+    },
+    {
+      "id": "egg_white",
+      "name": "vaječné bielky",
+      "synonyms": ["tekuté vaječné bielky", "tekuté bielky", "vaječný bielok", "vaječný bielok tekutý", "pasterizované vaječné bielky"],
+      "category": "vajcia",
+      "roles": ["protein"],
+      "diet_tags": ["vegetarian"],
+      "allergens": ["egg"],
+      "edible_ratio": "1",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "52", "protein_g": "10.9", "fat_g": "0.17", "carbs_g": "0.73",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 172183, Egg, white, raw, fresh; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
     }
   ]
 }

@@ -1,0 +1,46 @@
+{
+  "recipes": [
+    {
+      "id": "protein_cottage_pasta_ham",
+      "version": 2,
+      "active": true,
+      "name_template": "Cestoviny s cottage syrom a šunkou",
+      "family": "protein_cottage_pasta_ham",
+      "method": "pot",
+      "minutes": 30,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["hrniec", "široký hrniec", "sitko", "vareška", "nôž", "doska na krájanie", "strúhadlo"],
+      "slots": [
+        {"key": "pasta", "role": "starch", "candidates": ["pasta"], "amount_per_adult": "85", "unit": "g", "child_factor": "0.55", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "60"},
+        {"key": "cottage", "role": "protein", "candidates": ["cottage_cheese"], "amount_per_adult": "150", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "ham", "role": "protein", "candidates": ["ham"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na prúžky"},
+        {"key": "peas", "role": "vegetable", "candidates": ["peas"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "40", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "cheese", "role": "dairy", "candidates": ["hard_cheese"], "amount_per_adult": "15", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "chives", "role": "seasoning", "candidates": ["chives"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "6", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nakrájaj {ham.amount} {ham.name} {ham.cut}, {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {chives.amount} {chives.name} {chives.cut}. Nastrúhaj {cheese.amount} {cheese.name} najemno.", "requires": ["ham:raw", "onion:raw", "garlic:raw", "chives:raw", "cheese:raw"], "produces": ["ham:cut", "onion:cut", "garlic:cut", "chives:cut", "cheese:grated"]},
+        {"text": "Uvar {pasta.amount} {pasta.name} v hrnci s osolenou vodou na strednom ohni 9 minút, kým budú mäkké, ale stále pevné. Posledné 2 minúty var s cestovinami aj {peas.amount} {peas.name}; mrazený hrášok nerozmrazuj. Odober z hrnca {pasta.water} vody a potom cestoviny s hráškom sceď cez sitko.", "requires": ["pasta:raw", "peas:raw", "hrniec:free", "sitko:free"], "produces": ["pasta:cooked", "peas:cooked", "hrniec:free", "sitko:free"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v širokom hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cibuľu 4 minúty, kým zmäkne. Pridaj varenú šunku a cesnak a opekaj ich 2 minúty, kým šunka bude na okrajoch zlatistá.", "requires": ["oil:raw", "onion:cut", "ham:cut", "garlic:cut", "siroky_hrniec:free"], "produces": ["oil:used", "onion:cooked", "ham:cooked", "garlic:cooked", "siroky_hrniec:occupied"]},
+        {"text": "Stíš oheň na mierny a pridaj {cottage.amount} {cottage.name} do hrnca. Prilievaj polovicu odloženej vody z cestovín a miešaj. Zohrievaj cottage cheese v širokom hrnci na miernom ohni 2 minúty, kým sa začne topiť a omáčka začne jemne bublať.", "requires": ["cottage:raw", "ham:cooked", "siroky_hrniec:occupied", "pasta:cooked"], "produces": ["cottage:sauce"]},
+        {"text": "Pridaj cestoviny a zelený hrášok do hrnca. Zohrievaj cestoviny v omáčke na miernom ohni 2 minúty, kým sa omáčkou obalia a začne jemne bublať. Ak je omáčka hustá, prilievaj po troškách zvyšnú vodu z cestovín, kým bude krémová.", "requires": ["pasta:cooked", "peas:cooked", "cottage:sauce", "siroky_hrniec:occupied"], "produces": ["pasta:combined", "peas:combined", "cottage:combined", "siroky_hrniec:free"]},
+        {"text": "Dochuť jedlo čiernym korením a soľou až po ochutnaní, šunka aj syr sú slané. Rozdeľ ho na {portions} porcií, navrch nasyp tvrdý syr a pažítku a podávaj.", "requires": ["pasta:combined", "peas:combined", "cottage:combined", "ham:cooked", "onion:cooked", "garlic:cooked", "oil:used", "cheese:grated", "chives:cut"], "produces": ["pasta:served", "peas:served", "cottage:served", "ham:served", "onion:served", "garlic:served", "oil:served", "cheese:served", "chives:served"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Cestoviny s omáčkou rozdeľ do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; pri ohrievaní prilej lyžicu vody a syr s pažítkou pridaj až na tanier."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "protein_cottage_pasta_ham",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://dobruchut.aktuality.sk/recept/68371/cestoviny-s-cottage-cheese/", "title": "Cestoviny s cottage cheese | Dobruchut.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.toprecepty.cz/recept/66407-testoviny-s-cottage/", "title": "Těstoviny s cottage - Toprecepty.cz", "accessed_on": "2026-11-26"},
+      {"url": "https://www.toprecepty.cz/recept/85377-testoviny-se-sunkou-a-hraskem/", "title": "Těstoviny se šunkou a hráškem - Toprecepty.cz", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

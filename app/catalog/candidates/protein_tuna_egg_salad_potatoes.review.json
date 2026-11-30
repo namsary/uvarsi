@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "b131cfc4a7c77d694f020b80219b23821b354760cd77e504a275bf176e288db3",
+  "promoted_to": "06-soup-salad.json",
+  "recipe_ids": [
+    "protein_tuna_egg_salad_potatoes"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

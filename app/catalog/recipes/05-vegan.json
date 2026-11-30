@@ -4331,6 +4331,4731 @@
         "refrigerated_days": 3,
         "instruction": "Kuskus rozdeľ do plytkých uzatvárateľných nádob a najneskôr do 2 hodín ho odlož do chladničky. Zjedz ho do 3 dní studený alebo ho raz zohrej, kým bude celý horúci."
       }
+    },
+    {
+      "id": "quick_bean_chili_rice",
+      "version": 2,
+      "active": true,
+      "name_template": "Fazuľové chilli s ryžou a kukuricou",
+      "family": "quick_bean_chili_rice",
+      "method": "pot",
+      "minutes": 40,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "equipment": [
+        "sitko",
+        "hrniec",
+        "veľký hrniec",
+        "nôž",
+        "doska na krájanie"
+      ],
+      "slots": [
+        {
+          "key": "beans",
+          "role": "protein",
+          "candidates": [
+            "beans_canned"
+          ],
+          "amount_per_adult": "240",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "rice",
+          "role": "starch",
+          "candidates": [
+            "rice"
+          ],
+          "amount_per_adult": "70",
+          "unit": "g",
+          "child_factor": "0.55",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "140"
+        },
+        {
+          "key": "pepper",
+          "role": "vegetable",
+          "candidates": [
+            "bell_pepper"
+          ],
+          "amount_per_adult": "100",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na kocky"
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "200",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "nahrubo",
+          "water_ml_per_adult": "60"
+        },
+        {
+          "key": "corn",
+          "role": "vegetable",
+          "candidates": [
+            "sweet_corn"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "20",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "50",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "cumin",
+          "role": "seasoning",
+          "candidates": [
+            "cumin"
+          ],
+          "amount_per_adult": "1",
+          "unit": "g",
+          "child_factor": "0.4",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "chili",
+          "role": "seasoning",
+          "candidates": [
+            "chili_powder"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.3",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "2",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Prepláchni {rice.amount} {rice.name} v sitku pod studenou vodou.",
+          "requires": [
+            "rice:raw",
+            "sitko:free"
+          ],
+          "produces": [
+            "rice:rinsed",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Nalej {rice.water} vody do hrnca a pridaj štipku soli. Priveď vodu v hrnci na silnom ohni do varu, kým začne bublať. Vsyp ryžu do hrnca a prikry ho. Var ryžu na miernom ohni 15 minút, kým voda vsiakne a ryža zmäkne. Potom ju nechaj 5 minút prikrytú postáť.",
+          "requires": [
+            "rice:rinsed",
+            "hrniec:free"
+          ],
+          "produces": [
+            "rice:cooked",
+            "hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Nakrájaj {pepper.amount} {pepper.name} na kocky, {tomato.amount} {tomato.name} nahrubo, {onion.amount} {onion.name} nadrobno a {garlic.amount} {garlic.name} najemno.",
+          "requires": [
+            "pepper:raw",
+            "tomato:raw",
+            "onion:raw",
+            "garlic:raw"
+          ],
+          "produces": [
+            "pepper:cut",
+            "tomato:cut",
+            "onion:cut",
+            "garlic:cut"
+          ]
+        },
+        {
+          "text": "Sceď {beans.amount} {beans.name} a {corn.amount} {corn.name} cez sitko a prepláchni ich studenou vodou.",
+          "requires": [
+            "beans:raw",
+            "corn:raw",
+            "sitko:free"
+          ],
+          "produces": [
+            "beans:drained",
+            "corn:drained",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cibuľu a papriku 5 minút, kým zmäknú. Pridaj cesnak do hrnca a opekaj ho 30 sekúnd, kým zavonia.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "pepper:cut",
+            "garlic:cut",
+            "velky_hrniec:free"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "pepper:cooked",
+            "garlic:cooked",
+            "velky_hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Odstav hrniec z ohňa a vmiešaj {cumin.amount} {cumin.name}, {chili.amount} {chili.name}, {paprika.amount} {paprika.name} a {paste.amount} {paste.name}.",
+          "requires": [
+            "cumin:raw",
+            "chili:raw",
+            "paprika:raw",
+            "paste:raw",
+            "pepper:cooked",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "cumin:mixed",
+            "chili:mixed",
+            "paprika:mixed",
+            "paste:mixed"
+          ]
+        },
+        {
+          "text": "Pridaj paradajky, fazuľu a kukuricu do hrnca. Prilej {tomato.water} vody. Var červenú fazuľu s paradajkami vo veľkom hrnci na miernom ohni 12 minút, kým paradajky zmäknú a omáčka zhustne.",
+          "requires": [
+            "tomato:cut",
+            "beans:drained",
+            "corn:drained",
+            "paste:mixed",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "tomato:cooked",
+            "beans:cooked",
+            "corn:cooked",
+            "paste:cooked",
+            "cumin:cooked",
+            "chili:cooked",
+            "paprika:cooked"
+          ]
+        },
+        {
+          "text": "Dochuť chilli soľou a čiernym korením. Podávaj ho s ryžou a rozdeľ jedlo na {portions} porcií.",
+          "requires": [
+            "beans:cooked",
+            "rice:cooked",
+            "tomato:cooked",
+            "corn:cooked",
+            "paste:cooked",
+            "cumin:cooked",
+            "chili:cooked",
+            "paprika:cooked",
+            "pepper:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "oil:used",
+            "hrniec:occupied",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "beans:served",
+            "rice:served",
+            "tomato:served",
+            "corn:served",
+            "paste:served",
+            "cumin:served",
+            "chili:served",
+            "paprika:served",
+            "pepper:served",
+            "onion:served",
+            "garlic:served",
+            "oil:served",
+            "hrniec:free",
+            "velky_hrniec:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Ryžu a chilli rozdeľ do plytkých nádob, do hodiny ich schlaď a odlož do chladničky. Zjedz ich do 3 dní a prehrievaj s lyžicou vody, kým budú celé horúce."
+      }
+    },
+    {
+      "id": "quick_chickpea_spinach_pan",
+      "version": 2,
+      "active": true,
+      "name_template": "Cícer so špenátom a paradajkami",
+      "family": "quick_chickpea_spinach_pan",
+      "method": "pan",
+      "minutes": 30,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "equipment": [
+        "veľká panvica",
+        "sitko",
+        "nôž",
+        "doska na krájanie"
+      ],
+      "slots": [
+        {
+          "key": "chickpeas",
+          "role": "protein",
+          "candidates": [
+            "chickpeas_canned"
+          ],
+          "amount_per_adult": "240",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "spinach",
+          "role": "vegetable",
+          "candidates": [
+            "spinach"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "200",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na menšie kúsky"
+        },
+        {
+          "key": "bread",
+          "role": "starch",
+          "candidates": [
+            "bread"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na krajce"
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "50",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "na tenké plátky"
+        },
+        {
+          "key": "cumin",
+          "role": "seasoning",
+          "candidates": [
+            "cumin"
+          ],
+          "amount_per_adult": "1",
+          "unit": "g",
+          "child_factor": "0.4",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "2",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "12",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Nakrájaj {onion.amount} {onion.name} nadrobno, {garlic.amount} {garlic.name} na tenké plátky a {tomato.amount} {tomato.name} na menšie kúsky.",
+          "requires": [
+            "onion:raw",
+            "garlic:raw",
+            "tomato:raw"
+          ],
+          "produces": [
+            "onion:cut",
+            "garlic:cut",
+            "tomato:cut"
+          ]
+        },
+        {
+          "text": "Sceď {chickpeas.amount} {chickpeas.name} cez sitko a prepláchni ho studenou vodou.",
+          "requires": [
+            "chickpeas:raw",
+            "sitko:free"
+          ],
+          "produces": [
+            "chickpeas:drained",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cibuľu 5 minút, kým zmäkne a bude dosklovita. Pridaj cesnak do panvice a opekaj ho 30 sekúnd, kým zavonia.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "garlic:cut",
+            "velka_panvica:free"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "garlic:cooked",
+            "velka_panvica:occupied"
+          ]
+        },
+        {
+          "text": "Odstav panvicu z ohňa a vmiešaj {cumin.amount} {cumin.name} a {paprika.amount} {paprika.name}. Pridaj paradajky a cícer do panvice.",
+          "requires": [
+            "cumin:raw",
+            "paprika:raw",
+            "tomato:cut",
+            "chickpeas:drained",
+            "onion:cooked",
+            "velka_panvica:occupied"
+          ],
+          "produces": [
+            "cumin:mixed",
+            "paprika:mixed",
+            "tomato:mixed",
+            "chickpeas:mixed"
+          ]
+        },
+        {
+          "text": "Vráť panvicu na sporák. Var cícer s paradajkami vo veľkej panvici na miernom ohni 8 minút, kým paradajky zmäknú a omáčka jemne bublá.",
+          "requires": [
+            "tomato:mixed",
+            "chickpeas:mixed",
+            "cumin:mixed",
+            "paprika:mixed",
+            "velka_panvica:occupied"
+          ],
+          "produces": [
+            "tomato:cooked",
+            "chickpeas:cooked",
+            "cumin:cooked",
+            "paprika:cooked"
+          ]
+        },
+        {
+          "text": "Pridaj {spinach.amount} {spinach.name} do panvice. Dus špenát s cícerom na miernom ohni 4 minúty, kým zvädne a zmäkne. Mrazený špenát nerozmrazuj, daj ho do panvice rovno z mrazničky a dus ho o 4 minúty dlhšie, kým sa voda odparí.",
+          "requires": [
+            "spinach:raw",
+            "chickpeas:cooked",
+            "velka_panvica:occupied"
+          ],
+          "produces": [
+            "spinach:cooked"
+          ]
+        },
+        {
+          "text": "Nakrájaj {bread.amount} {bread.name} na krajce.",
+          "requires": [
+            "bread:raw"
+          ],
+          "produces": [
+            "bread:cut"
+          ]
+        },
+        {
+          "text": "Dochuť cícer soľou a čiernym korením. Podávaj ho s chlebom a rozdeľ jedlo na {portions} porcií.",
+          "requires": [
+            "chickpeas:cooked",
+            "spinach:cooked",
+            "tomato:cooked",
+            "cumin:cooked",
+            "paprika:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "oil:used",
+            "bread:cut",
+            "velka_panvica:occupied"
+          ],
+          "produces": [
+            "chickpeas:served",
+            "spinach:served",
+            "tomato:served",
+            "cumin:served",
+            "paprika:served",
+            "onion:served",
+            "garlic:served",
+            "oil:served",
+            "bread:served",
+            "velka_panvica:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 2,
+        "instruction": "Cícer so špenátom rozdeľ do plytkých nádob, do hodiny ho schlaď a odlož do chladničky. Zjedz ho do 2 dní, prehrej iba raz a chlieb skladuj oddelene."
+      }
+    },
+    {
+      "id": "quick_tofu_vegetable_stir_fry",
+      "version": 2,
+      "active": true,
+      "name_template": "Tofu so zeleninou a ryžou",
+      "family": "quick_tofu_vegetable_stir_fry",
+      "method": "pan",
+      "minutes": 35,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "equipment": [
+        "sitko",
+        "hrniec",
+        "veľká panvica",
+        "tanier",
+        "nôž",
+        "doska na krájanie"
+      ],
+      "slots": [
+        {
+          "key": "tofu",
+          "role": "protein",
+          "candidates": [
+            "tofu"
+          ],
+          "amount_per_adult": "180",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na kocky"
+        },
+        {
+          "key": "rice",
+          "role": "starch",
+          "candidates": [
+            "rice"
+          ],
+          "amount_per_adult": "70",
+          "unit": "g",
+          "child_factor": "0.55",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "140"
+        },
+        {
+          "key": "pepper",
+          "role": "vegetable",
+          "candidates": [
+            "bell_pepper"
+          ],
+          "amount_per_adult": "100",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na pásiky"
+        },
+        {
+          "key": "zucchini",
+          "role": "vegetable",
+          "candidates": [
+            "zucchini"
+          ],
+          "amount_per_adult": "100",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na polkolieska"
+        },
+        {
+          "key": "carrot",
+          "role": "vegetable",
+          "candidates": [
+            "carrot"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na tenké prúžky"
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "40",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "na tenké pásiky"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "soy",
+          "role": "seasoning",
+          "candidates": [
+            "soy_sauce"
+          ],
+          "amount_per_adult": "20",
+          "unit": "ml",
+          "child_factor": "0.45",
+          "required": true,
+          "use": "addition",
+          "cut": null,
+          "water_ml_per_adult": "40"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "12",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Prepláchni {rice.amount} {rice.name} v sitku pod studenou vodou.",
+          "requires": [
+            "rice:raw",
+            "sitko:free"
+          ],
+          "produces": [
+            "rice:rinsed",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Nalej {rice.water} vody do hrnca a pridaj štipku soli. Priveď vodu v hrnci na silnom ohni do varu, kým začne bublať. Vsyp ryžu do hrnca a prikry ho. Var ryžu na miernom ohni 15 minút, kým voda vsiakne a ryža zmäkne.",
+          "requires": [
+            "rice:rinsed",
+            "hrniec:free"
+          ],
+          "produces": [
+            "rice:cooked",
+            "hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Osuš {tofu.amount} {tofu.name} papierovou utierkou a nakrájaj ho na kocky. Nakrájaj {pepper.amount} {pepper.name} na pásiky, {zucchini.amount} {zucchini.name} na polkolieska, {carrot.amount} {carrot.name} na tenké prúžky, {onion.amount} {onion.name} na tenké pásiky a {garlic.amount} {garlic.name} najemno.",
+          "requires": [
+            "tofu:raw",
+            "pepper:raw",
+            "zucchini:raw",
+            "carrot:raw",
+            "onion:raw",
+            "garlic:raw"
+          ],
+          "produces": [
+            "tofu:cut",
+            "pepper:cut",
+            "zucchini:cut",
+            "carrot:cut",
+            "onion:cut",
+            "garlic:cut"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj tofu v panvici na strednom ohni 8 minút a priebežne ho obracaj, kým bude zo všetkých strán zlatisté. Vyber tofu na tanier.",
+          "requires": [
+            "oil:raw",
+            "tofu:cut",
+            "velka_panvica:free",
+            "tanier:free"
+          ],
+          "produces": [
+            "oil:used",
+            "tofu:browned",
+            "velka_panvica:occupied",
+            "tanier:occupied"
+          ]
+        },
+        {
+          "text": "Opekaj mrkvu a cibuľu v panvici na silnom ohni 3 minúty, kým začnú mäknúť a budú zlatisté. Pridaj papriku, cuketu a cesnak do panvice a opekaj ich 3 minúty, kým zmäknú, ale ostanú chrumkavé.",
+          "requires": [
+            "carrot:cut",
+            "onion:cut",
+            "pepper:cut",
+            "zucchini:cut",
+            "garlic:cut",
+            "oil:used",
+            "velka_panvica:occupied"
+          ],
+          "produces": [
+            "carrot:cooked",
+            "onion:cooked",
+            "pepper:cooked",
+            "zucchini:cooked",
+            "garlic:cooked"
+          ]
+        },
+        {
+          "text": "Vráť tofu do panvice. Vlej {soy.amount} {soy.name} a {soy.water} vody do panvice. Prehrievaj tofu so zeleninou na miernom ohni 2 minúty, kým omáčka začne bublať a obalí zeleninu.",
+          "requires": [
+            "tofu:browned",
+            "soy:raw",
+            "pepper:cooked",
+            "velka_panvica:occupied",
+            "tanier:occupied"
+          ],
+          "produces": [
+            "tofu:cooked",
+            "soy:cooked",
+            "tanier:free"
+          ]
+        },
+        {
+          "text": "Podávaj tofu so zeleninou na ryži a rozdeľ jedlo na {portions} porcií.",
+          "requires": [
+            "tofu:cooked",
+            "rice:cooked",
+            "soy:cooked",
+            "pepper:cooked",
+            "zucchini:cooked",
+            "carrot:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "oil:used",
+            "hrniec:occupied",
+            "velka_panvica:occupied"
+          ],
+          "produces": [
+            "tofu:served",
+            "rice:served",
+            "soy:served",
+            "pepper:served",
+            "zucchini:served",
+            "carrot:served",
+            "onion:served",
+            "garlic:served",
+            "oil:served",
+            "hrniec:free",
+            "velka_panvica:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 2,
+        "instruction": "Tofu so zeleninou a ryžu rozdeľ do plytkých nádob, do hodiny ich schlaď a odlož do chladničky. Zjedz ich do 2 dní a prehrievaj iba raz, kým budú celé horúce."
+      }
+    },
+    {
+      "id": "quick_lentil_curry_rice",
+      "version": 2,
+      "active": true,
+      "name_template": "Šošovicové kari s ryžou",
+      "family": "quick_lentil_curry_rice",
+      "method": "pot",
+      "minutes": 40,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "equipment": [
+        "sitko",
+        "hrniec",
+        "veľký hrniec",
+        "nôž",
+        "doska na krájanie"
+      ],
+      "slots": [
+        {
+          "key": "lentils",
+          "role": "protein",
+          "candidates": [
+            "red_lentils"
+          ],
+          "amount_per_adult": "70",
+          "unit": "g",
+          "child_factor": "0.55",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "200"
+        },
+        {
+          "key": "rice",
+          "role": "starch",
+          "candidates": [
+            "rice"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.55",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "120"
+        },
+        {
+          "key": "coconut",
+          "role": "dairy",
+          "candidates": [
+            "coconut_milk"
+          ],
+          "amount_per_adult": "70",
+          "unit": "ml",
+          "child_factor": "0.55",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "carrot",
+          "role": "vegetable",
+          "candidates": [
+            "carrot"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "nahrubo"
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "50",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "curry",
+          "role": "seasoning",
+          "candidates": [
+            "curry_powder"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.4",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "cumin",
+          "role": "seasoning",
+          "candidates": [
+            "cumin"
+          ],
+          "amount_per_adult": "1",
+          "unit": "g",
+          "child_factor": "0.4",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Prepláchni {lentils.amount} {lentils.name} a {rice.amount} {rice.name} oddelene v sitku pod studenou vodou, kým voda nebude číra.",
+          "requires": [
+            "lentils:raw",
+            "rice:raw",
+            "sitko:free"
+          ],
+          "produces": [
+            "lentils:rinsed",
+            "rice:rinsed",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Nalej {rice.water} vody do hrnca a pridaj štipku soli. Priveď vodu v hrnci na silnom ohni do varu, kým začne bublať. Vsyp ryžu do hrnca a prikry ho. Var ryžu na miernom ohni 15 minút, kým voda vsiakne a ryža zmäkne.",
+          "requires": [
+            "rice:rinsed",
+            "hrniec:free"
+          ],
+          "produces": [
+            "rice:cooked",
+            "hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Nakrájaj {onion.amount} {onion.name} nadrobno, {garlic.amount} {garlic.name} najemno, {carrot.amount} {carrot.name} na malé kocky a {tomato.amount} {tomato.name} nahrubo.",
+          "requires": [
+            "onion:raw",
+            "garlic:raw",
+            "carrot:raw",
+            "tomato:raw"
+          ],
+          "produces": [
+            "onion:cut",
+            "garlic:cut",
+            "carrot:cut",
+            "tomato:cut"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cibuľu a mrkvu 5 minút, kým cibuľa zmäkne. Pridaj cesnak do hrnca a opekaj ho 30 sekúnd, kým zavonia.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "carrot:cut",
+            "garlic:cut",
+            "velky_hrniec:free"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "carrot:softened",
+            "garlic:cooked",
+            "velky_hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Prisyp {curry.amount} {curry.name} a {cumin.amount} {cumin.name} do hrnca. Miešaj korenie s cibuľou 30 sekúnd, kým sa rozvonia.",
+          "requires": [
+            "curry:raw",
+            "cumin:raw",
+            "onion:cooked",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "curry:toasted",
+            "cumin:toasted"
+          ]
+        },
+        {
+          "text": "Pridaj červenú šošovicu a paradajky do hrnca. Prilej {lentils.water} vody, premiešaj a prikry. Var červenú šošovicu vo veľkom hrnci na miernom ohni 15 minút, kým zmäkne a začne sa rozpadať. Občas premiešaj, aby sa neprichytila.",
+          "requires": [
+            "lentils:rinsed",
+            "tomato:cut",
+            "curry:toasted",
+            "cumin:toasted",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "lentils:cooked",
+            "tomato:cooked",
+            "carrot:cooked",
+            "curry:cooked",
+            "cumin:cooked"
+          ]
+        },
+        {
+          "text": "Vmiešaj {coconut.amount} {coconut.name} do hrnca. Var kari na miernom ohni 3 minúty, kým začne jemne bublať a zhustne.",
+          "requires": [
+            "coconut:raw",
+            "lentils:cooked",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "coconut:cooked",
+            "lentils:finished"
+          ]
+        },
+        {
+          "text": "Dochuť kari soľou a čiernym korením. Podávaj ho s ryžou a rozdeľ jedlo na {portions} porcií.",
+          "requires": [
+            "lentils:finished",
+            "rice:cooked",
+            "coconut:cooked",
+            "carrot:cooked",
+            "tomato:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "curry:cooked",
+            "cumin:cooked",
+            "oil:used",
+            "hrniec:occupied",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "lentils:served",
+            "rice:served",
+            "coconut:served",
+            "carrot:served",
+            "tomato:served",
+            "onion:served",
+            "garlic:served",
+            "curry:served",
+            "cumin:served",
+            "oil:served",
+            "hrniec:free",
+            "velky_hrniec:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Kari a ryžu rozdeľ do plytkých nádob, do hodiny ich schlaď a odlož do chladničky. Zjedz ich do 3 dní; kari pri ohrievaní zrieď lyžicou vody, lebo šošovica zhustne."
+      }
+    },
+    {
+      "id": "veg_vegetable_paella",
+      "version": 2,
+      "active": true,
+      "name_template": "Zeleninová paella",
+      "family": "veg_vegetable_paella",
+      "method": "pot",
+      "minutes": 50,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "equipment": [
+        "široký hrniec s pokrievkou",
+        "sitko",
+        "nôž",
+        "doska na krájanie",
+        "vareška"
+      ],
+      "slots": [
+        {
+          "key": "rice",
+          "role": "starch",
+          "candidates": [
+            "rice"
+          ],
+          "amount_per_adult": "85",
+          "unit": "g",
+          "child_factor": "0.55",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "210"
+        },
+        {
+          "key": "chickpeas",
+          "role": "protein",
+          "candidates": [
+            "chickpeas_canned"
+          ],
+          "amount_per_adult": "120",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "pepper",
+          "role": "vegetable",
+          "candidates": [
+            "bell_pepper"
+          ],
+          "amount_per_adult": "120",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na prúžky"
+        },
+        {
+          "key": "zucchini",
+          "role": "vegetable",
+          "candidates": [
+            "zucchini"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na kocky"
+        },
+        {
+          "key": "peas",
+          "role": "vegetable",
+          "candidates": [
+            "peas"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "120",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "50",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "lemon",
+          "role": "seasoning",
+          "candidates": [
+            "lemon"
+          ],
+          "amount_per_adult": "0.25",
+          "unit": "piece",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "na mesiačiky"
+        },
+        {
+          "key": "parsley",
+          "role": "seasoning",
+          "candidates": [
+            "parsley"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "12",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Sceď {chickpeas.amount} {chickpeas.name} cez sitko a prepláchni ho studenou vodou.",
+          "requires": [
+            "chickpeas:raw"
+          ],
+          "produces": [
+            "chickpeas:drained"
+          ]
+        },
+        {
+          "text": "Nakrájaj {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut}, {pepper.amount} {pepper.name} {pepper.cut}, {zucchini.amount} {zucchini.name} {zucchini.cut} a {tomato.amount} {tomato.name} {tomato.cut}. Nakrájaj {parsley.amount} {parsley.name} {parsley.cut} a {lemon.amount} {lemon.name} {lemon.cut}.",
+          "requires": [
+            "onion:raw",
+            "garlic:raw",
+            "pepper:raw",
+            "zucchini:raw",
+            "tomato:raw",
+            "parsley:raw",
+            "lemon:raw"
+          ],
+          "produces": [
+            "onion:cut",
+            "garlic:cut",
+            "pepper:cut",
+            "zucchini:cut",
+            "tomato:cut",
+            "parsley:cut",
+            "lemon:cut"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} v širokom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu s paprikou v hrnci na strednom ohni 5 minút, kým zmäknú. Pridaj cuketu a cesnak do hrnca. Opekaj cuketu v hrnci na strednom ohni ešte 3 minúty, kým začne mäknúť.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "pepper:cut",
+            "zucchini:cut",
+            "garlic:cut"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "pepper:cooked",
+            "zucchini:cooked",
+            "garlic:cooked"
+          ]
+        },
+        {
+          "text": "Odstav hrniec z ohňa. Vmiešaj {paprika.amount} {paprika.name}, aby korenie nezhorklo.",
+          "requires": [
+            "paprika:raw",
+            "onion:cooked"
+          ],
+          "produces": [
+            "paprika:cooked"
+          ]
+        },
+        {
+          "text": "Vsyp {rice.amount} {rice.name} do hrnca. Vráť hrniec na oheň. Opekaj ryžu so zeleninou v hrnci na strednom ohni 1 minútu za stáleho miešania, kým sa zrnká začnú lesknúť.",
+          "requires": [
+            "rice:raw",
+            "paprika:cooked",
+            "oil:used"
+          ],
+          "produces": [
+            "rice:toasted"
+          ]
+        },
+        {
+          "text": "Pridaj paradajky do hrnca a prilej {rice.water} vody. Osoľ a var ryžu v hrnci bez pokrievky na miernom ohni 10 minút, kým ryža vsiakne asi polovicu tekutiny. Od tejto chvíle ryžu už nemiešaj, len hrncom občas jemne zatras.",
+          "requires": [
+            "tomato:cut",
+            "rice:toasted"
+          ],
+          "produces": [
+            "tomato:cooked",
+            "rice:simmering"
+          ]
+        },
+        {
+          "text": "Rozlož {peas.amount} {peas.name} a cícer po povrchu ryže. Var ryžu s hráškom v hrnci bez pokrievky na miernom ohni ešte 8 minút, kým ryža vsiakne všetku tekutinu a zmäkne. Mrazený hrášok nerozmrazuj, daj ho do hrnca rovno z mrazničky.",
+          "requires": [
+            "peas:raw",
+            "chickpeas:drained",
+            "rice:simmering"
+          ],
+          "produces": [
+            "peas:cooked",
+            "chickpeas:cooked",
+            "rice:cooked"
+          ]
+        },
+        {
+          "text": "Odstav hrniec, prikry ho pokrievkou a nechaj paellu 5 minút odpočívať.",
+          "requires": [
+            "rice:cooked"
+          ],
+          "produces": [
+            "rice:rested"
+          ]
+        },
+        {
+          "text": "Rozdeľ paellu na {portions} porcií. Podávaj ju posypanú petržlenovou vňaťou a s mesiačikom citróna na pokvapkanie.",
+          "requires": [
+            "rice:rested",
+            "peas:cooked",
+            "chickpeas:cooked",
+            "tomato:cooked",
+            "pepper:cooked",
+            "zucchini:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "paprika:cooked",
+            "oil:used",
+            "parsley:cut",
+            "lemon:cut"
+          ],
+          "produces": [
+            "rice:served",
+            "peas:served",
+            "chickpeas:served",
+            "tomato:served",
+            "pepper:served",
+            "zucchini:served",
+            "onion:served",
+            "garlic:served",
+            "paprika:served",
+            "oil:served",
+            "parsley:served",
+            "lemon:served"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 2,
+        "instruction": "Vychladnutú paellu rozdeľ do plytkých nádob a do 1 hodiny ju odlož do chladničky. Zjedz ju do 2 dní a prehrej ju iba raz s lyžicou vody, kým bude celá horúca."
+      }
+    },
+    {
+      "id": "veg_ratatouille_rice",
+      "version": 2,
+      "active": true,
+      "name_template": "Ratatouille s ryžou",
+      "family": "veg_ratatouille_rice",
+      "method": "pot",
+      "minutes": 55,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "equipment": [
+        "veľký hrniec s pokrievkou",
+        "malý hrniec s pokrievkou",
+        "sitko",
+        "nôž",
+        "doska na krájanie",
+        "vareška"
+      ],
+      "slots": [
+        {
+          "key": "eggplant",
+          "role": "vegetable",
+          "candidates": [
+            "eggplant"
+          ],
+          "amount_per_adult": "160",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na dvojcentimetrové kocky"
+        },
+        {
+          "key": "zucchini",
+          "role": "vegetable",
+          "candidates": [
+            "zucchini"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na dvojcentimetrové kocky"
+        },
+        {
+          "key": "pepper",
+          "role": "vegetable",
+          "candidates": [
+            "bell_pepper"
+          ],
+          "amount_per_adult": "120",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na štvorčeky"
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "220",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "nahrubo"
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "15",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "na kocky"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "thyme",
+          "role": "seasoning",
+          "candidates": [
+            "thyme"
+          ],
+          "amount_per_adult": "1",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "parsley",
+          "role": "seasoning",
+          "candidates": [
+            "parsley"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "18",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "rice",
+          "role": "starch",
+          "candidates": [
+            "rice"
+          ],
+          "amount_per_adult": "85",
+          "unit": "g",
+          "child_factor": "0.55",
+          "required": true,
+          "use": "main",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Nakrájaj {eggplant.amount} {eggplant.name} {eggplant.cut}, {zucchini.amount} {zucchini.name} {zucchini.cut}, {pepper.amount} {pepper.name} {pepper.cut}, {tomato.amount} {tomato.name} {tomato.cut}, {onion.amount} {onion.name} {onion.cut} a {garlic.amount} {garlic.name} {garlic.cut}. Nakrájaj aj {parsley.amount} {parsley.name} {parsley.cut}.",
+          "requires": [
+            "eggplant:raw",
+            "zucchini:raw",
+            "pepper:raw",
+            "tomato:raw",
+            "onion:raw",
+            "garlic:raw",
+            "parsley:raw"
+          ],
+          "produces": [
+            "eggplant:cut",
+            "zucchini:cut",
+            "pepper:cut",
+            "tomato:cut",
+            "onion:cut",
+            "garlic:cut",
+            "parsley:cut"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj baklažán vo veľkom hrnci na strednom ohni 6 minút za občasného miešania, kým bude na hranách zlatistý a začne mäknúť.",
+          "requires": [
+            "oil:raw",
+            "eggplant:cut"
+          ],
+          "produces": [
+            "oil:used",
+            "eggplant:browned"
+          ]
+        },
+        {
+          "text": "Pridaj cibuľu a papriku do hrnca. Opekaj cibuľu s paprikou a baklažánom vo veľkom hrnci na strednom ohni 5 minút, kým cibuľa zmäkne.",
+          "requires": [
+            "onion:cut",
+            "pepper:cut",
+            "eggplant:browned"
+          ],
+          "produces": [
+            "onion:cooked",
+            "pepper:cooked"
+          ]
+        },
+        {
+          "text": "Pridaj cuketu a cesnak do hrnca. Opekaj cuketu vo veľkom hrnci na strednom ohni 3 minúty, kým cesnak zavonia a cuketa na povrchu zmäkne.",
+          "requires": [
+            "zucchini:cut",
+            "garlic:cut",
+            "onion:cooked"
+          ],
+          "produces": [
+            "zucchini:cooked",
+            "garlic:cooked"
+          ]
+        },
+        {
+          "text": "Vmiešaj {paste.amount} {paste.name} a {thyme.amount} {thyme.name}. Pridaj paradajky do hrnca. Osoľ, prikry hrniec a dus paradajky so zeleninou vo veľkom hrnci na miernom ohni 20 minút, kým zelenina zmäkne a pustí šťavu. Odokry hrniec a var ratatouille ďalších 5 minút, kým šťava mierne zhustne.",
+          "requires": [
+            "paste:raw",
+            "thyme:raw",
+            "tomato:cut",
+            "zucchini:cooked",
+            "garlic:cooked",
+            "pepper:cooked",
+            "eggplant:browned"
+          ],
+          "produces": [
+            "paste:stew",
+            "thyme:stew",
+            "tomato:stew",
+            "zucchini:stew",
+            "garlic:stew",
+            "pepper:stew",
+            "eggplant:stew",
+            "onion:stew",
+            "oil:stew"
+          ]
+        },
+        {
+          "text": "Prepláchni {rice.amount} {rice.name} v sitku pod studenou vodou. Nalej {rice.water} vody do malého hrnca. Osoľ ju.",
+          "requires": [
+            "rice:raw"
+          ],
+          "produces": [
+            "rice:rinsed"
+          ]
+        },
+        {
+          "text": "Priveď vodu v malom hrnci na strednom ohni do varu, asi za 3 minúty, kým začne bublať. Vsyp ryžu do malého hrnca. Prikry ho a var ryžu na miernom ohni 15 minút, kým vsiakne všetka voda a ryža zmäkne. Odstav ju a nechaj 5 minút dôjsť pod pokrievkou.",
+          "requires": [
+            "rice:rinsed"
+          ],
+          "produces": [
+            "rice:cooked"
+          ]
+        },
+        {
+          "text": "Dochuť ratatouille soľou a čiernym korením. Podávaj ho s ryžou a petržlenovou vňaťou navrchu a rozdeľ jedlo na {portions} porcií.",
+          "requires": [
+            "eggplant:stew",
+            "zucchini:stew",
+            "pepper:stew",
+            "tomato:stew",
+            "paste:stew",
+            "onion:stew",
+            "garlic:stew",
+            "thyme:stew",
+            "oil:stew",
+            "parsley:cut",
+            "rice:cooked"
+          ],
+          "produces": [
+            "eggplant:served",
+            "zucchini:served",
+            "pepper:served",
+            "tomato:served",
+            "paste:served",
+            "onion:served",
+            "garlic:served",
+            "thyme:served",
+            "oil:served",
+            "parsley:served",
+            "rice:served"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 2,
+        "instruction": "Ratatouille a ryžu rozdeľ do plytkých nádob a do 1 hodiny ich odlož do chladničky. Zjedz ich do 2 dní a ryžu prehrej iba raz, kým bude celá horúca."
+      }
+    },
+    {
+      "id": "veg_chickpea_tagine_couscous",
+      "version": 2,
+      "active": true,
+      "name_template": "Cícerový tajine s kuskusom",
+      "family": "veg_chickpea_tagine_couscous",
+      "method": "pot",
+      "minutes": 45,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "equipment": [
+        "veľký hrniec s pokrievkou",
+        "miska s tanierom na prikrytie",
+        "sitko",
+        "vidlička",
+        "nôž",
+        "doska na krájanie",
+        "vareška"
+      ],
+      "slots": [
+        {
+          "key": "chickpeas",
+          "role": "protein",
+          "candidates": [
+            "chickpeas_canned"
+          ],
+          "amount_per_adult": "200",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "couscous",
+          "role": "starch",
+          "candidates": [
+            "couscous"
+          ],
+          "amount_per_adult": "75",
+          "unit": "g",
+          "child_factor": "0.55",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "90"
+        },
+        {
+          "key": "sweet_potato",
+          "role": "vegetable",
+          "candidates": [
+            "sweet_potato"
+          ],
+          "amount_per_adult": "130",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na dvojcentimetrové kocky",
+          "water_ml_per_adult": "150"
+        },
+        {
+          "key": "carrot",
+          "role": "vegetable",
+          "candidates": [
+            "carrot"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na kolieska"
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "nahrubo"
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "cumin",
+          "role": "seasoning",
+          "candidates": [
+            "cumin"
+          ],
+          "amount_per_adult": "2",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "2",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "lemon",
+          "role": "seasoning",
+          "candidates": [
+            "lemon"
+          ],
+          "amount_per_adult": "0.25",
+          "unit": "piece",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "parsley",
+          "role": "seasoning",
+          "candidates": [
+            "parsley"
+          ],
+          "amount_per_adult": "5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil_couscous",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "4",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Sceď {chickpeas.amount} {chickpeas.name} cez sitko a prepláchni ho studenou vodou.",
+          "requires": [
+            "chickpeas:raw"
+          ],
+          "produces": [
+            "chickpeas:drained"
+          ]
+        },
+        {
+          "text": "Ošúp {sweet_potato.amount} {sweet_potato.name} a nakrájaj ho {sweet_potato.cut}. Nakrájaj {carrot.amount} {carrot.name} {carrot.cut}, {tomato.amount} {tomato.name} {tomato.cut}, {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {parsley.amount} {parsley.name} {parsley.cut}.",
+          "requires": [
+            "sweet_potato:raw",
+            "carrot:raw",
+            "tomato:raw",
+            "onion:raw",
+            "garlic:raw",
+            "parsley:raw"
+          ],
+          "produces": [
+            "sweet_potato:cut",
+            "carrot:cut",
+            "tomato:cut",
+            "onion:cut",
+            "garlic:cut",
+            "parsley:cut"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu s mrkvou vo veľkom hrnci na strednom ohni 5 minút, kým cibuľa zmäkne.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "carrot:cut"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "carrot:cooked"
+          ]
+        },
+        {
+          "text": "Pridaj cesnak a {cumin.amount} {cumin.name} do hrnca. Opekaj cesnak s korením vo veľkom hrnci na miernom ohni 30 sekúnd, kým zavonia a cibuľa sa zlatisto zafarbí. Odstav hrniec z ohňa a vmiešaj {paprika.amount} {paprika.name}.",
+          "requires": [
+            "garlic:cut",
+            "cumin:raw",
+            "paprika:raw",
+            "onion:cooked"
+          ],
+          "produces": [
+            "garlic:cooked",
+            "cumin:cooked",
+            "paprika:cooked"
+          ]
+        },
+        {
+          "text": "Pridaj batat, paradajky a cícer do hrnca a prilej {sweet_potato.water} vody. Osoľ, prikry a dus batat s cícerom vo veľkom hrnci na miernom ohni 20 minút, kým batat zmäkne a šťava zhustne na omáčku.",
+          "requires": [
+            "sweet_potato:cut",
+            "tomato:cut",
+            "chickpeas:drained",
+            "paprika:cooked",
+            "carrot:cooked"
+          ],
+          "produces": [
+            "sweet_potato:stew",
+            "tomato:stew",
+            "chickpeas:stew"
+          ]
+        },
+        {
+          "text": "Vsyp {couscous.amount} {couscous.name} do misky. Osoľ ho. Prilej {oil_couscous.amount} {oil_couscous.name} a {couscous.water} vody. Použi práve zovretú vodu z kanvice. Prikry misku tanierom a nechaj kuskus 5 minút napučať, potom ho prehrab vidličkou.",
+          "requires": [
+            "couscous:raw",
+            "oil_couscous:raw"
+          ],
+          "produces": [
+            "couscous:cooked",
+            "oil_couscous:used"
+          ]
+        },
+        {
+          "text": "Priprav {lemon.amount} {lemon.name}: vytlač z neho šťavu a primiešaj ju do tajine. Dochuť tajine soľou a čiernym korením.",
+          "requires": [
+            "lemon:raw",
+            "sweet_potato:stew"
+          ],
+          "produces": [
+            "lemon:used",
+            "sweet_potato:seasoned"
+          ]
+        },
+        {
+          "text": "Podávaj cícerový tajine na kuskuse s petržlenovou vňaťou navrchu a rozdeľ jedlo na {portions} porcií.",
+          "requires": [
+            "sweet_potato:seasoned",
+            "chickpeas:stew",
+            "tomato:stew",
+            "carrot:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "cumin:cooked",
+            "paprika:cooked",
+            "lemon:used",
+            "couscous:cooked",
+            "oil:used",
+            "oil_couscous:used",
+            "parsley:cut"
+          ],
+          "produces": [
+            "sweet_potato:served",
+            "chickpeas:served",
+            "tomato:served",
+            "carrot:served",
+            "onion:served",
+            "garlic:served",
+            "cumin:served",
+            "paprika:served",
+            "lemon:served",
+            "couscous:served",
+            "oil:served",
+            "oil_couscous:served",
+            "parsley:served"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Tajine a kuskus rozdeľ do plytkých nádob a do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; tajine prehrej s lyžicou vody, kým bude celý horúci."
+      }
+    },
+    {
+      "id": "veg_mushroom_goulash",
+      "version": 2,
+      "active": true,
+      "name_template": "Hubový guláš s chlebom",
+      "family": "veg_mushroom_goulash",
+      "method": "pot",
+      "minutes": 50,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "equipment": [
+        "veľký hrniec s pokrievkou",
+        "nôž",
+        "doska na krájanie",
+        "vareška"
+      ],
+      "slots": [
+        {
+          "key": "mushrooms",
+          "role": "vegetable",
+          "candidates": [
+            "mushrooms"
+          ],
+          "amount_per_adult": "300",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na štvrtiny"
+        },
+        {
+          "key": "potato",
+          "role": "starch",
+          "candidates": [
+            "potato"
+          ],
+          "amount_per_adult": "200",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na dvojcentimetrové kocky",
+          "water_ml_per_adult": "350"
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "pepper",
+          "role": "vegetable",
+          "candidates": [
+            "bell_pepper"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na kocky"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "15",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "caraway",
+          "role": "seasoning",
+          "candidates": [
+            "caraway"
+          ],
+          "amount_per_adult": "1",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "marjoram",
+          "role": "seasoning",
+          "candidates": [
+            "marjoram"
+          ],
+          "amount_per_adult": "1",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "flour",
+          "role": "starch",
+          "candidates": [
+            "wheat_flour"
+          ],
+          "amount_per_adult": "8",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "15",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "bread",
+          "role": "starch",
+          "candidates": [
+            "bread"
+          ],
+          "amount_per_adult": "100",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Nakrájaj {mushrooms.amount} {mushrooms.name} {mushrooms.cut}, {potato.amount} {potato.name} {potato.cut}, {onion.amount} {onion.name} {onion.cut}, {pepper.amount} {pepper.name} {pepper.cut} a {garlic.amount} {garlic.name} {garlic.cut}.",
+          "requires": [
+            "mushrooms:raw",
+            "potato:raw",
+            "onion:raw",
+            "pepper:raw",
+            "garlic:raw"
+          ],
+          "produces": [
+            "mushrooms:cut",
+            "potato:cut",
+            "onion:cut",
+            "pepper:cut",
+            "garlic:cut"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu vo veľkom hrnci na strednom ohni 8 minút, kým bude zlatistá.",
+          "requires": [
+            "oil:raw",
+            "onion:cut"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked"
+          ]
+        },
+        {
+          "text": "Pridaj šampiňóny a papriku do hrnca. Opekaj šampiňóny s cibuľou vo veľkom hrnci na strednom ohni 8 minút, kým pustia šťavu, tá sa takmer celá odparí a huby budú zlatisté. Mrazené šampiňóny nerozmrazuj, daj ich do hrnca rovno z mrazničky a opekaj ich o 4 minúty dlhšie, kým sa voda odparí.",
+          "requires": [
+            "mushrooms:cut",
+            "pepper:cut",
+            "onion:cooked"
+          ],
+          "produces": [
+            "mushrooms:cooked",
+            "pepper:cooked"
+          ]
+        },
+        {
+          "text": "Pridaj cesnak a {caraway.amount} {caraway.name} do hrnca. Opekaj cesnak s hubami v hrnci na strednom ohni ešte 30 sekúnd, kým zavonia a huby budú zlatisté.",
+          "requires": [
+            "garlic:cut",
+            "caraway:raw",
+            "mushrooms:cooked"
+          ],
+          "produces": [
+            "garlic:cooked",
+            "caraway:cooked"
+          ]
+        },
+        {
+          "text": "Odstav hrniec z ohňa. Vmiešaj {paprika.amount} {paprika.name}, {flour.amount} {flour.name} a {paste.amount} {paste.name}, aby paprika nezhorkla a múka obalila huby.",
+          "requires": [
+            "paprika:raw",
+            "flour:raw",
+            "paste:raw",
+            "garlic:cooked"
+          ],
+          "produces": [
+            "paprika:cooked",
+            "flour:cooked",
+            "paste:cooked"
+          ]
+        },
+        {
+          "text": "Pridaj zemiaky do hrnca a prilej {potato.water} vody. Za stáleho miešania priveď guláš na strednom ohni do varu, asi 3 minúty, kým začne bublať a zhustne. Osoľ, prikry a var zemiaky s hubami vo veľkom hrnci na miernom ohni 20 minút, kým zemiaky zmäknú.",
+          "requires": [
+            "potato:cut",
+            "paprika:cooked",
+            "flour:cooked",
+            "paste:cooked"
+          ],
+          "produces": [
+            "potato:cooked"
+          ]
+        },
+        {
+          "text": "Vmiešaj {marjoram.amount} {marjoram.name}. Var zemiaky s hubami vo veľkom hrnci na miernom ohni ešte 2 minúty, kým guláš jemne bublá. Dochuť ho soľou a čiernym korením.",
+          "requires": [
+            "marjoram:raw",
+            "potato:cooked"
+          ],
+          "produces": [
+            "marjoram:cooked",
+            "potato:finished"
+          ]
+        },
+        {
+          "text": "Nakrájaj {bread.amount} {bread.name} na krajce.",
+          "requires": [
+            "bread:raw"
+          ],
+          "produces": [
+            "bread:cut"
+          ]
+        },
+        {
+          "text": "Podávaj hubový guláš horúci s chlebom a rozdeľ ho na {portions} porcií.",
+          "requires": [
+            "potato:finished",
+            "mushrooms:cooked",
+            "pepper:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "caraway:cooked",
+            "paprika:cooked",
+            "flour:cooked",
+            "paste:cooked",
+            "marjoram:cooked",
+            "oil:used",
+            "bread:cut"
+          ],
+          "produces": [
+            "potato:served",
+            "mushrooms:served",
+            "pepper:served",
+            "onion:served",
+            "garlic:served",
+            "caraway:served",
+            "paprika:served",
+            "flour:served",
+            "paste:served",
+            "marjoram:served",
+            "oil:served",
+            "bread:served"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Vychladnutý guláš rozdeľ do plytkých nádob a do 2 hodín ho odlož do chladničky. Zjedz ho do 3 dní, prehrej ho s trochou vody, kým bude celý horúci, a chlieb krájaj čerstvý."
+      }
+    },
+    {
+      "id": "veg_lentil_shepherd_pie",
+      "version": 2,
+      "active": true,
+      "name_template": "Šošovicový pastiersky nákyp",
+      "family": "veg_lentil_shepherd_pie",
+      "method": "oven",
+      "minutes": 85,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "equipment": [
+        "rúra",
+        "pekáč",
+        "hrniec",
+        "veľký hrniec s pokrievkou",
+        "sitko",
+        "pučidlo na zemiaky",
+        "vidlička",
+        "nôž",
+        "doska na krájanie"
+      ],
+      "slots": [
+        {
+          "key": "lentils",
+          "role": "protein",
+          "candidates": [
+            "lentils"
+          ],
+          "amount_per_adult": "70",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "280"
+        },
+        {
+          "key": "potato",
+          "role": "starch",
+          "candidates": [
+            "potato"
+          ],
+          "amount_per_adult": "300",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na rovnaké kúsky",
+          "water_ml_per_adult": "60"
+        },
+        {
+          "key": "carrot",
+          "role": "vegetable",
+          "candidates": [
+            "carrot"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "peas",
+          "role": "vegetable",
+          "candidates": [
+            "peas"
+          ],
+          "amount_per_adult": "50",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "20",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "thyme",
+          "role": "seasoning",
+          "candidates": [
+            "thyme"
+          ],
+          "amount_per_adult": "1",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil_mash",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "12",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Predhrej rúru na 200 °C.",
+          "requires": [
+            "rura:free"
+          ],
+          "produces": [
+            "rura:hot"
+          ]
+        },
+        {
+          "text": "Prepláchni {lentils.amount} {lentils.name} v sitku pod studenou vodou.",
+          "requires": [
+            "lentils:raw"
+          ],
+          "produces": [
+            "lentils:rinsed"
+          ]
+        },
+        {
+          "text": "Nakrájaj {carrot.amount} {carrot.name} {carrot.cut}, {onion.amount} {onion.name} {onion.cut} a {garlic.amount} {garlic.name} {garlic.cut}.",
+          "requires": [
+            "carrot:raw",
+            "onion:raw",
+            "garlic:raw"
+          ],
+          "produces": [
+            "carrot:cut",
+            "onion:cut",
+            "garlic:cut"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu s mrkvou vo veľkom hrnci na strednom ohni 6 minút, kým cibuľa zmäkne. Pridaj cesnak do hrnca.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "carrot:cut",
+            "garlic:cut"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "carrot:cooked",
+            "garlic:cooked"
+          ]
+        },
+        {
+          "text": "Vmiešaj {paste.amount} {paste.name} a {thyme.amount} {thyme.name}, pridaj šošovicu a prilej {lentils.water} vody. Prikry hrniec a var šošovicu so zeleninou vo veľkom hrnci na miernom ohni 30 minút, kým šošovica zmäkne a zostane v hustej omáčke. Ak by omáčka príliš zhustla skôr, prilievaj po troškách vodu.",
+          "requires": [
+            "paste:raw",
+            "thyme:raw",
+            "lentils:rinsed",
+            "onion:cooked",
+            "carrot:cooked",
+            "garlic:cooked",
+            "oil:used"
+          ],
+          "produces": [
+            "paste:filling",
+            "thyme:filling",
+            "lentils:cooked",
+            "onion:filling",
+            "carrot:filling",
+            "garlic:filling",
+            "oil:filling"
+          ]
+        },
+        {
+          "text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich {potato.cut}. Vlož zemiaky do hrnca. Dolej studenú vodu tak, aby boli ponorené, a osoľ ju.",
+          "requires": [
+            "potato:raw"
+          ],
+          "produces": [
+            "potato:cut"
+          ]
+        },
+        {
+          "text": "Var zemiaky v hrnci na miernom ohni 18 minút, kým zmäknú. Odober z hrnca {potato.water} vody a potom zemiaky sceď.",
+          "requires": [
+            "potato:cut"
+          ],
+          "produces": [
+            "potato:cooked"
+          ]
+        },
+        {
+          "text": "Vráť zemiaky do hrnca. Prilej {oil_mash.amount} {oil_mash.name} do hrnca. Roztlač zemiaky pučidlom na hladkú kašu, pritom prilievaj odloženú vodu, kým bude kaša vláčna, a dochuť ju soľou.",
+          "requires": [
+            "oil_mash:raw",
+            "potato:cooked"
+          ],
+          "produces": [
+            "oil_mash:mash",
+            "potato:mash"
+          ]
+        },
+        {
+          "text": "Vmiešaj {peas.amount} {peas.name} do šošovice. Dochuť ju soľou a čiernym korením. Mrazený hrášok nerozmrazuj, zohreje sa v rúre.",
+          "requires": [
+            "peas:raw",
+            "lentils:cooked"
+          ],
+          "produces": [
+            "peas:filling",
+            "lentils:filling"
+          ]
+        },
+        {
+          "text": "Rozlož šošovicu so zeleninou do pekáča. Zemiakovú kašu rozotri navrch a vidličkou na nej urob ryhy. Pri väčšej dávke rozdeľ nákyp do dvoch pekáčov, aby sa prepiekol rovnomerne.",
+          "requires": [
+            "lentils:filling",
+            "peas:filling",
+            "potato:mash",
+            "oil_mash:mash"
+          ],
+          "produces": [
+            "lentils:layered",
+            "peas:layered",
+            "potato:layered",
+            "oil_mash:layered"
+          ]
+        },
+        {
+          "text": "Peč šošovicu so zemiakovou kašou v pekáči pri 200 °C 25 minút, kým bude omáčka na okrajoch bublať a ryhy na kaši zozlatnú do zlatista.",
+          "requires": [
+            "lentils:layered",
+            "potato:layered",
+            "rura:hot"
+          ],
+          "produces": [
+            "lentils:baked",
+            "potato:baked"
+          ]
+        },
+        {
+          "text": "Nechaj nákyp 10 minút odpočívať a rozdeľ ho na {portions} porcií.",
+          "requires": [
+            "lentils:baked",
+            "potato:baked",
+            "peas:layered",
+            "oil_mash:layered",
+            "paste:filling",
+            "thyme:filling",
+            "onion:filling",
+            "carrot:filling",
+            "garlic:filling",
+            "oil:filling"
+          ],
+          "produces": [
+            "lentils:served",
+            "potato:served",
+            "peas:served",
+            "oil_mash:served",
+            "paste:served",
+            "thyme:served",
+            "onion:served",
+            "carrot:served",
+            "garlic:served",
+            "oil:served"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Vychladnutý nákyp rozdeľ do plytkých nádob a najneskôr do 2 hodín ho odlož do chladničky. Zjedz ho do 3 dní a porciu prehrej prikrytú, kým bude celá horúca."
+      }
+    },
+    {
+      "id": "veg_potato_cauliflower_curry",
+      "version": 2,
+      "active": true,
+      "name_template": "Zemiakové kari s karfiolom",
+      "family": "veg_potato_cauliflower_curry",
+      "method": "pot",
+      "minutes": 40,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "equipment": [
+        "veľký hrniec s pokrievkou",
+        "sitko",
+        "nôž",
+        "doska na krájanie",
+        "vareška"
+      ],
+      "slots": [
+        {
+          "key": "potato",
+          "role": "starch",
+          "candidates": [
+            "potato"
+          ],
+          "amount_per_adult": "230",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na dvojcentimetrové kocky",
+          "water_ml_per_adult": "150"
+        },
+        {
+          "key": "cauliflower",
+          "role": "vegetable",
+          "candidates": [
+            "cauliflower"
+          ],
+          "amount_per_adult": "300",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na malé ružičky"
+        },
+        {
+          "key": "chickpeas",
+          "role": "protein",
+          "candidates": [
+            "chickpeas_canned"
+          ],
+          "amount_per_adult": "160",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "spinach",
+          "role": "vegetable",
+          "candidates": [
+            "spinach"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "curry",
+          "role": "seasoning",
+          "candidates": [
+            "curry_powder"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.4",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "cumin",
+          "role": "seasoning",
+          "candidates": [
+            "cumin"
+          ],
+          "amount_per_adult": "1",
+          "unit": "g",
+          "child_factor": "0.4",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "coconut",
+          "role": "dairy",
+          "candidates": [
+            "coconut_milk"
+          ],
+          "amount_per_adult": "80",
+          "unit": "ml",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Sceď {chickpeas.amount} {chickpeas.name} cez sitko a prepláchni ho studenou vodou.",
+          "requires": [
+            "chickpeas:raw"
+          ],
+          "produces": [
+            "chickpeas:drained"
+          ]
+        },
+        {
+          "text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich {potato.cut}. Rozober {cauliflower.amount} {cauliflower.name} {cauliflower.cut}. Nakrájaj {tomato.amount} {tomato.name} {tomato.cut}, {onion.amount} {onion.name} {onion.cut} a {garlic.amount} {garlic.name} {garlic.cut}.",
+          "requires": [
+            "potato:raw",
+            "cauliflower:raw",
+            "tomato:raw",
+            "onion:raw",
+            "garlic:raw"
+          ],
+          "produces": [
+            "potato:cut",
+            "cauliflower:cut",
+            "tomato:cut",
+            "onion:cut",
+            "garlic:cut"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu vo veľkom hrnci na strednom ohni 5 minút, kým zmäkne a bude dosklovita.",
+          "requires": [
+            "oil:raw",
+            "onion:cut"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked"
+          ]
+        },
+        {
+          "text": "Prisyp {curry.amount} {curry.name} a {cumin.amount} {cumin.name} do hrnca. Pridaj cesnak do hrnca. Opekaj cesnak s korením vo veľkom hrnci na miernom ohni 30 sekúnd za stáleho miešania, kým sa rozvonia a cibuľa sa zlatisto zafarbí.",
+          "requires": [
+            "curry:raw",
+            "cumin:raw",
+            "garlic:cut",
+            "onion:cooked"
+          ],
+          "produces": [
+            "curry:cooked",
+            "cumin:cooked",
+            "garlic:cooked"
+          ]
+        },
+        {
+          "text": "Pridaj zemiaky a paradajky do hrnca a prilej {potato.water} vody. Osoľ, prikry a var zemiaky vo veľkom hrnci na miernom ohni 10 minút, kým na povrchu zmäknú.",
+          "requires": [
+            "potato:cut",
+            "tomato:cut",
+            "curry:cooked"
+          ],
+          "produces": [
+            "potato:simmering",
+            "tomato:cooked"
+          ]
+        },
+        {
+          "text": "Pridaj karfiol a cícer do hrnca. Prikry ho a var karfiol so zemiakmi vo veľkom hrnci na miernom ohni 10 minút, kým zemiaky aj karfiol zmäknú.",
+          "requires": [
+            "cauliflower:cut",
+            "chickpeas:drained",
+            "potato:simmering"
+          ],
+          "produces": [
+            "cauliflower:cooked",
+            "chickpeas:cooked",
+            "potato:cooked"
+          ]
+        },
+        {
+          "text": "Vmiešaj {spinach.amount} {spinach.name} a {coconut.amount} {coconut.name}. Var kari vo veľkom hrnci na miernom ohni bez pokrievky 4 minúty, kým špenát zmäkne a omáčka začne jemne bublať. Mrazený špenát nerozmrazuj, daj ho do hrnca rovno z mrazničky a var o 3 minúty dlhšie. Dochuť soľou a čiernym korením.",
+          "requires": [
+            "spinach:raw",
+            "coconut:raw",
+            "potato:cooked"
+          ],
+          "produces": [
+            "spinach:cooked",
+            "coconut:cooked",
+            "potato:finished"
+          ]
+        },
+        {
+          "text": "Podávaj zemiakové kari horúce a rozdeľ ho na {portions} porcií.",
+          "requires": [
+            "potato:finished",
+            "cauliflower:cooked",
+            "chickpeas:cooked",
+            "spinach:cooked",
+            "coconut:cooked",
+            "tomato:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "curry:cooked",
+            "cumin:cooked",
+            "oil:used"
+          ],
+          "produces": [
+            "potato:served",
+            "cauliflower:served",
+            "chickpeas:served",
+            "spinach:served",
+            "coconut:served",
+            "tomato:served",
+            "onion:served",
+            "garlic:served",
+            "curry:served",
+            "cumin:served",
+            "oil:served"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Vychladnuté kari rozdeľ do plytkých nádob a do 2 hodín ho odlož do chladničky. Zjedz ho do 3 dní a prehrej ho s lyžicou vody, kým bude celé horúce."
+      }
+    },
+    {
+      "id": "veg_sweet_potato_bean_bake",
+      "version": 2,
+      "active": true,
+      "name_template": "Pečené bataty s bielou fazuľou",
+      "family": "veg_sweet_potato_bean_bake",
+      "method": "oven",
+      "minutes": 55,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "equipment": [
+        "rúra",
+        "pekáč",
+        "hrniec",
+        "sitko",
+        "nôž",
+        "doska na krájanie",
+        "vareška"
+      ],
+      "slots": [
+        {
+          "key": "sweet_potato",
+          "role": "starch",
+          "candidates": [
+            "sweet_potato"
+          ],
+          "amount_per_adult": "300",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na trojcentimetrové kocky"
+        },
+        {
+          "key": "beans",
+          "role": "protein",
+          "candidates": [
+            "white_beans_canned"
+          ],
+          "amount_per_adult": "220",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "60"
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "160",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "15",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "spinach",
+          "role": "vegetable",
+          "candidates": [
+            "spinach"
+          ],
+          "amount_per_adult": "50",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "na mesiačiky"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "oregano",
+          "role": "seasoning",
+          "candidates": [
+            "oregano"
+          ],
+          "amount_per_adult": "1",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "2",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "parsley",
+          "role": "seasoning",
+          "candidates": [
+            "parsley"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "oil_tray",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "5",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Predhrej rúru na 200 °C.",
+          "requires": [
+            "rura:free"
+          ],
+          "produces": [
+            "rura:hot"
+          ]
+        },
+        {
+          "text": "Ošúp {sweet_potato.amount} {sweet_potato.name} a nakrájaj ho {sweet_potato.cut}. Nakrájaj {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut}, {tomato.amount} {tomato.name} {tomato.cut} a {parsley.amount} {parsley.name} {parsley.cut}.",
+          "requires": [
+            "sweet_potato:raw",
+            "onion:raw",
+            "garlic:raw",
+            "tomato:raw",
+            "parsley:raw"
+          ],
+          "produces": [
+            "sweet_potato:cut",
+            "onion:cut",
+            "garlic:cut",
+            "tomato:cut",
+            "parsley:cut"
+          ]
+        },
+        {
+          "text": "Rozlož batat a cibuľu do pekáča v jednej vrstve. Prilej {oil_tray.amount} {oil_tray.name} do pekáča, posyp {oregano.amount} {oregano.name}, osoľ a premiešaj.",
+          "requires": [
+            "sweet_potato:cut",
+            "onion:cut",
+            "oil_tray:raw",
+            "oregano:raw"
+          ],
+          "produces": [
+            "sweet_potato:tray",
+            "onion:tray",
+            "oil_tray:tray",
+            "oregano:tray"
+          ]
+        },
+        {
+          "text": "Peč batat s cibuľou v pekáči pri 200 °C 25 minút, kým batat na hranách zozlatne a takmer zmäkne. V polovici pečenia ho raz premiešaj.",
+          "requires": [
+            "sweet_potato:tray",
+            "onion:tray",
+            "rura:hot"
+          ],
+          "produces": [
+            "sweet_potato:roasted",
+            "onion:roasted"
+          ]
+        },
+        {
+          "text": "Sceď {beans.amount} {beans.name} cez sitko a prepláchni ju studenou vodou.",
+          "requires": [
+            "beans:raw"
+          ],
+          "produces": [
+            "beans:drained"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} v hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cesnak v hrnci na miernom ohni 30 sekúnd, kým zavonia. Odstav hrniec z ohňa a vmiešaj {paprika.amount} {paprika.name} a {paste.amount} {paste.name}.",
+          "requires": [
+            "oil:raw",
+            "garlic:cut",
+            "paprika:raw",
+            "paste:raw"
+          ],
+          "produces": [
+            "oil:used",
+            "garlic:cooked",
+            "paprika:cooked",
+            "paste:cooked"
+          ]
+        },
+        {
+          "text": "Pridaj paradajky a bielu fazuľu do hrnca a prilej {beans.water} vody. Var paradajky s fazuľou v hrnci na miernom ohni 8 minút, kým sa paradajky rozpadnú na hustú omáčku. Vmiešaj {spinach.amount} {spinach.name}. Var špenát s fazuľou v hrnci na miernom ohni ešte 2 minúty, kým zmäkne. Mrazený špenát daj do hrnca rovno z mrazničky a var ho o 3 minúty dlhšie. Dochuť soľou a čiernym korením.",
+          "requires": [
+            "tomato:cut",
+            "beans:drained",
+            "spinach:raw",
+            "paprika:cooked"
+          ],
+          "produces": [
+            "tomato:sauce",
+            "beans:sauce",
+            "spinach:sauce"
+          ]
+        },
+        {
+          "text": "Rozlož bielu fazuľu s omáčkou medzi kúsky batatu v pekáči. Peč batat s fazuľou v pekáči pri 200 °C 10 minút, kým omáčka začne na okrajoch bublať a batat bude celkom mäkký.",
+          "requires": [
+            "beans:sauce",
+            "tomato:sauce",
+            "spinach:sauce",
+            "sweet_potato:roasted",
+            "onion:roasted"
+          ],
+          "produces": [
+            "beans:baked",
+            "tomato:baked",
+            "spinach:baked",
+            "sweet_potato:baked",
+            "onion:baked"
+          ]
+        },
+        {
+          "text": "Podávaj pečené bataty s fazuľou s petržlenovou vňaťou navrchu a rozdeľ ich na {portions} porcií.",
+          "requires": [
+            "beans:baked",
+            "tomato:baked",
+            "spinach:baked",
+            "sweet_potato:baked",
+            "onion:baked",
+            "parsley:cut",
+            "paste:cooked",
+            "garlic:cooked",
+            "paprika:cooked",
+            "oregano:tray",
+            "oil:used",
+            "oil_tray:tray"
+          ],
+          "produces": [
+            "beans:served",
+            "tomato:served",
+            "spinach:served",
+            "sweet_potato:served",
+            "onion:served",
+            "parsley:served",
+            "paste:served",
+            "garlic:served",
+            "paprika:served",
+            "oregano:served",
+            "oil:served",
+            "oil_tray:served"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Vychladnuté bataty s fazuľou rozdeľ do plytkých nádob a do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní a prehrej ich prikryté, kým budú celé horúce."
+      }
+    },
+    {
+      "id": "veg_spicy_rice_beans",
+      "version": 2,
+      "active": true,
+      "name_template": "Pikantná ryža s červenou fazuľou",
+      "family": "veg_spicy_rice_beans",
+      "method": "one_pot",
+      "minutes": 40,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "equipment": [
+        "veľký hrniec s pokrievkou",
+        "sitko",
+        "nôž",
+        "doska na krájanie",
+        "vareška"
+      ],
+      "slots": [
+        {
+          "key": "rice",
+          "role": "starch",
+          "candidates": [
+            "rice"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.55",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "170"
+        },
+        {
+          "key": "beans",
+          "role": "protein",
+          "candidates": [
+            "beans_canned"
+          ],
+          "amount_per_adult": "200",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "corn",
+          "role": "vegetable",
+          "candidates": [
+            "sweet_corn"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "pepper",
+          "role": "vegetable",
+          "candidates": [
+            "bell_pepper"
+          ],
+          "amount_per_adult": "100",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na kocky"
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "20",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "cumin",
+          "role": "seasoning",
+          "candidates": [
+            "cumin"
+          ],
+          "amount_per_adult": "1",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "chili",
+          "role": "seasoning",
+          "candidates": [
+            "chili_powder"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.3",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "parsley",
+          "role": "seasoning",
+          "candidates": [
+            "parsley"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "12",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Sceď {beans.amount} {beans.name} a {corn.amount} {corn.name} cez sitko, prepláchni ich studenou vodou a nechaj odkvapkať.",
+          "requires": [
+            "beans:raw",
+            "corn:raw"
+          ],
+          "produces": [
+            "beans:drained",
+            "corn:drained"
+          ]
+        },
+        {
+          "text": "Prepláchni {rice.amount} {rice.name} v sitku pod studenou vodou, kým voda nebude číra.",
+          "requires": [
+            "rice:raw"
+          ],
+          "produces": [
+            "rice:rinsed"
+          ]
+        },
+        {
+          "text": "Nakrájaj {pepper.amount} {pepper.name} {pepper.cut}, {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {parsley.amount} {parsley.name} {parsley.cut}.",
+          "requires": [
+            "pepper:raw",
+            "onion:raw",
+            "garlic:raw",
+            "parsley:raw"
+          ],
+          "produces": [
+            "pepper:cut",
+            "onion:cut",
+            "garlic:cut",
+            "parsley:cut"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu s paprikou vo veľkom hrnci na strednom ohni 5 minút, kým zmäknú. Pridaj cesnak do hrnca.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "pepper:cut",
+            "garlic:cut"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "pepper:cooked",
+            "garlic:cooked"
+          ]
+        },
+        {
+          "text": "Odstav hrniec z ohňa. Vmiešaj {paprika.amount} {paprika.name}, {cumin.amount} {cumin.name}, {chili.amount} {chili.name} a {paste.amount} {paste.name}, aby korenie nezhorklo.",
+          "requires": [
+            "paprika:raw",
+            "cumin:raw",
+            "chili:raw",
+            "paste:raw",
+            "onion:cooked"
+          ],
+          "produces": [
+            "paprika:cooked",
+            "cumin:cooked",
+            "chili:cooked",
+            "paste:cooked"
+          ]
+        },
+        {
+          "text": "Vsyp ryžu do hrnca a prilej {rice.water} vody. Osoľ a za stáleho miešania priveď ryžu na strednom ohni do varu, asi 3 minúty, kým začne bublať. Prikry hrniec a var ryžu vo veľkom hrnci na miernom ohni 12 minút, kým vsiakne väčšina vody.",
+          "requires": [
+            "rice:rinsed",
+            "paste:cooked"
+          ],
+          "produces": [
+            "rice:simmering"
+          ]
+        },
+        {
+          "text": "Rozlož červenú fazuľu a kukuricu po povrchu ryže. Prikry hrniec a var ryžu s fazuľou vo veľkom hrnci na miernom ohni ešte 6 minút, kým ryža zmäkne a vsiakne všetku vodu.",
+          "requires": [
+            "beans:drained",
+            "corn:drained",
+            "rice:simmering"
+          ],
+          "produces": [
+            "beans:cooked",
+            "corn:cooked",
+            "rice:cooked"
+          ]
+        },
+        {
+          "text": "Odstav hrniec a nechaj ryžu 5 minút odpočívať pod pokrievkou. Premiešaj ju vidličkou, aby sa fazuľa nerozpučila, a dochuť soľou.",
+          "requires": [
+            "rice:cooked",
+            "beans:cooked",
+            "corn:cooked"
+          ],
+          "produces": [
+            "rice:rested",
+            "beans:mixed",
+            "corn:mixed"
+          ]
+        },
+        {
+          "text": "Podávaj pikantnú ryžu posypanú petržlenovou vňaťou a rozdeľ ju na {portions} porcií.",
+          "requires": [
+            "rice:rested",
+            "beans:mixed",
+            "corn:mixed",
+            "pepper:cooked",
+            "onion:cooked",
+            "garlic:cooked",
+            "paprika:cooked",
+            "cumin:cooked",
+            "chili:cooked",
+            "paste:cooked",
+            "oil:used",
+            "parsley:cut"
+          ],
+          "produces": [
+            "rice:served",
+            "beans:served",
+            "corn:served",
+            "pepper:served",
+            "onion:served",
+            "garlic:served",
+            "paprika:served",
+            "cumin:served",
+            "chili:served",
+            "paste:served",
+            "oil:served",
+            "parsley:served"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 2,
+        "instruction": "Vychladnutú ryžu s fazuľou rozdeľ do plytkých nádob a do 1 hodiny ju odlož do chladničky. Zjedz ju do 2 dní a prehrej ju iba raz s lyžicou vody, kým bude celá horúca."
+      }
+    },
+    {
+      "id": "veg_tofu_paprikash",
+      "version": 2,
+      "active": true,
+      "name_template": "Tofu paprikáš s cestovinami",
+      "family": "veg_tofu_paprikash",
+      "method": "pot",
+      "minutes": 45,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "equipment": [
+        "veľká panvica",
+        "hrniec",
+        "veľký hrniec",
+        "sitko",
+        "papierová utierka",
+        "miska",
+        "nôž",
+        "doska na krájanie",
+        "vareška"
+      ],
+      "slots": [
+        {
+          "key": "tofu",
+          "role": "protein",
+          "candidates": [
+            "tofu"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na dvojcentimetrové kocky"
+        },
+        {
+          "key": "pasta",
+          "role": "starch",
+          "candidates": [
+            "pasta"
+          ],
+          "amount_per_adult": "85",
+          "unit": "g",
+          "child_factor": "0.55",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "50"
+        },
+        {
+          "key": "soy",
+          "role": "seasoning",
+          "candidates": [
+            "soy_sauce"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "pepper",
+          "role": "vegetable",
+          "candidates": [
+            "bell_pepper"
+          ],
+          "amount_per_adult": "100",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na prúžky"
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "120",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "6",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "flour",
+          "role": "starch",
+          "candidates": [
+            "wheat_flour"
+          ],
+          "amount_per_adult": "8",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null,
+          "water_ml_per_adult": "180"
+        },
+        {
+          "key": "marjoram",
+          "role": "seasoning",
+          "candidates": [
+            "marjoram"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil_tofu",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "8",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "8",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Osuš {tofu.amount} {tofu.name} papierovou utierkou a nakrájaj ho {tofu.cut}. Vlej {soy.amount} {soy.name} do misky. Vlož tofu do misky, opatrne ho premiešaj a nechaj 10 minút odstáť.",
+          "requires": [
+            "tofu:raw",
+            "soy:raw"
+          ],
+          "produces": [
+            "tofu:marinated",
+            "soy:used"
+          ]
+        },
+        {
+          "text": "Nakrájaj {onion.amount} {onion.name} {onion.cut}, {pepper.amount} {pepper.name} {pepper.cut} a {tomato.amount} {tomato.name} {tomato.cut}.",
+          "requires": [
+            "onion:raw",
+            "pepper:raw",
+            "tomato:raw"
+          ],
+          "produces": [
+            "onion:cut",
+            "pepper:cut",
+            "tomato:cut"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil_tofu.amount} {oil_tofu.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj tofu vo veľkej panvici na strednom ohni 8 minút za občasného obracania, kým bude zo všetkých strán zlatisté. Pri väčšej dávke opekaj tofu po častiach a vyber ho na tanier.",
+          "requires": [
+            "oil_tofu:raw",
+            "tofu:marinated"
+          ],
+          "produces": [
+            "oil_tofu:used",
+            "tofu:browned"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu vo veľkom hrnci na strednom ohni 6 minút, kým bude dosklovita a začne zlatnúť. Pridaj papriku do hrnca. Opekaj papriku s cibuľou 3 minúty, kým začne mäknúť.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "pepper:cut"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "pepper:cooked"
+          ]
+        },
+        {
+          "text": "Odstav hrniec z ohňa. Vmiešaj {paprika.amount} {paprika.name} a {flour.amount} {flour.name}, aby paprika nezhorkla a múka obalila zeleninu.",
+          "requires": [
+            "paprika:raw",
+            "flour:raw",
+            "pepper:cooked"
+          ],
+          "produces": [
+            "paprika:cooked",
+            "flour:cooked"
+          ]
+        },
+        {
+          "text": "Pridaj paradajky do hrnca a prilej {flour.water} vody. Za stáleho miešania var omáčku vo veľkom hrnci na miernom ohni 10 minút, kým paradajky zmäknú a omáčka zhustne a začne jemne bublať.",
+          "requires": [
+            "tomato:cut",
+            "flour:cooked",
+            "paprika:cooked"
+          ],
+          "produces": [
+            "tomato:sauce",
+            "flour:sauce"
+          ]
+        },
+        {
+          "text": "Vmiešaj tofu a {marjoram.amount} {marjoram.name} do hrnca. Var tofu v omáčke vo veľkom hrnci na miernom ohni 5 minút, kým bude prehriate a omáčka jemne bublá. Dochuť soľou a čiernym korením.",
+          "requires": [
+            "tofu:browned",
+            "marjoram:raw",
+            "tomato:sauce"
+          ],
+          "produces": [
+            "tofu:cooked",
+            "marjoram:cooked",
+            "tomato:finished"
+          ]
+        },
+        {
+          "text": "Uvar {pasta.amount} {pasta.name} v hrnci s osolenou vodou na strednom ohni asi 9 minút, kým budú mäkké, ale stále pevné. Odober z hrnca {pasta.water} vody a potom cestoviny sceď cez sitko.",
+          "requires": [
+            "pasta:raw"
+          ],
+          "produces": [
+            "pasta:cooked"
+          ]
+        },
+        {
+          "text": "Rozdeľ cestoviny na {portions} porcií. Ak je omáčka hustá, prilievaj do nej po troškách odloženú vodu z cestovín, kým bude krémová. Polej cestoviny tofu paprikášom a podávaj.",
+          "requires": [
+            "pasta:cooked",
+            "tofu:cooked",
+            "marjoram:cooked",
+            "tomato:finished",
+            "flour:sauce",
+            "paprika:cooked",
+            "pepper:cooked",
+            "onion:cooked",
+            "oil:used",
+            "oil_tofu:used",
+            "soy:used"
+          ],
+          "produces": [
+            "pasta:served",
+            "tofu:served",
+            "marjoram:served",
+            "tomato:served",
+            "flour:served",
+            "paprika:served",
+            "pepper:served",
+            "onion:served",
+            "oil:served",
+            "oil_tofu:served",
+            "soy:served"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Paprikáš a cestoviny ulož oddelene do plytkých nádob a do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; paprikáš prehrej s lyžicou vody, kým bude celý horúci."
+      }
+    },
+    {
+      "id": "veg_falafel_pita",
+      "version": 2,
+      "active": true,
+      "name_template": "Domáci falafel v pite",
+      "family": "veg_falafel_pita",
+      "method": "pan",
+      "minutes": 60,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan"
+      ],
+      "equipment": [
+        "veľká panvica",
+        "obracačka",
+        "mixér",
+        "sitko",
+        "kuchynská utierka",
+        "papierová utierka",
+        "misa",
+        "miska",
+        "vidlička",
+        "nôž",
+        "doska na krájanie"
+      ],
+      "slots": [
+        {
+          "key": "chickpeas",
+          "role": "protein",
+          "candidates": [
+            "chickpeas_canned"
+          ],
+          "amount_per_adult": "240",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "40",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nahrubo"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nahrubo"
+        },
+        {
+          "key": "parsley",
+          "role": "seasoning",
+          "candidates": [
+            "parsley"
+          ],
+          "amount_per_adult": "8",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nahrubo"
+        },
+        {
+          "key": "cumin",
+          "role": "seasoning",
+          "candidates": [
+            "cumin"
+          ],
+          "amount_per_adult": "2",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "flour",
+          "role": "starch",
+          "candidates": [
+            "wheat_flour"
+          ],
+          "amount_per_adult": "25",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "20",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "pita",
+          "role": "starch",
+          "candidates": [
+            "pita"
+          ],
+          "amount_per_adult": "1",
+          "unit": "piece",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na kocky"
+        },
+        {
+          "key": "cucumber",
+          "role": "vegetable",
+          "candidates": [
+            "cucumber"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na kocky"
+        },
+        {
+          "key": "lettuce",
+          "role": "vegetable",
+          "candidates": [
+            "lettuce"
+          ],
+          "amount_per_adult": "30",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na prúžky"
+        },
+        {
+          "key": "lemon",
+          "role": "seasoning",
+          "candidates": [
+            "lemon"
+          ],
+          "amount_per_adult": "0.25",
+          "unit": "piece",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "dressing",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Sceď {chickpeas.amount} {chickpeas.name} cez sitko, prepláchni ho studenou vodou a dôkladne ho osuš na kuchynskej utierke.",
+          "requires": [
+            "chickpeas:raw"
+          ],
+          "produces": [
+            "chickpeas:drained"
+          ]
+        },
+        {
+          "text": "Nakrájaj {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {parsley.amount} {parsley.name} {parsley.cut}. Odober do misky štvrtinu cíceru na nátierku.",
+          "requires": [
+            "onion:raw",
+            "garlic:raw",
+            "parsley:raw",
+            "chickpeas:drained"
+          ],
+          "produces": [
+            "onion:cut",
+            "garlic:cut",
+            "parsley:cut",
+            "chickpeas:divided"
+          ]
+        },
+        {
+          "text": "Rozmixuj v mixéri cibuľu, cesnak, petržlenovú vňať, {cumin.amount} {cumin.name} a zvyšný cícer so soľou a čiernym korením na hrubú zmes. Mixuj krátko, aby ostali drobné kúsky.",
+          "requires": [
+            "chickpeas:divided",
+            "onion:cut",
+            "garlic:cut",
+            "parsley:cut",
+            "cumin:raw"
+          ],
+          "produces": [
+            "chickpeas:blended",
+            "onion:blended",
+            "garlic:blended",
+            "parsley:blended",
+            "cumin:blended"
+          ]
+        },
+        {
+          "text": "Vmiešaj {flour.amount} {flour.name}. Nechaj zmes 30 minút stuhnúť v chladničke, aby sa pri opekaní nerozpadávala.",
+          "requires": [
+            "flour:raw",
+            "chickpeas:blended"
+          ],
+          "produces": [
+            "flour:mixed",
+            "chickpeas:chilled"
+          ]
+        },
+        {
+          "text": "Nakrájaj {tomato.amount} {tomato.name} {tomato.cut}, {cucumber.amount} {cucumber.name} {cucumber.cut} a {lettuce.amount} {lettuce.name} {lettuce.cut}.",
+          "requires": [
+            "tomato:raw",
+            "cucumber:raw",
+            "lettuce:raw"
+          ],
+          "produces": [
+            "tomato:cut",
+            "cucumber:cut",
+            "lettuce:cut"
+          ]
+        },
+        {
+          "text": "Priprav {lemon.amount} {lemon.name}: vytlač z neho šťavu. Rozdrv odložený cícer vidličkou v miske, primiešaj {dressing.amount} {dressing.name}, polovicu citrónovej šťavy a štipku soli a vymiešaj hustú nátierku. Ak je príliš hustá, prilievaj po lyžiciach studenú vodu, kým bude krémová. Zvyšnou citrónovou šťavou pokvapkaj zeleninu.",
+          "requires": [
+            "chickpeas:chilled",
+            "dressing:raw",
+            "lemon:raw",
+            "tomato:cut",
+            "cucumber:cut",
+            "lettuce:cut"
+          ],
+          "produces": [
+            "chickpeas:spread",
+            "dressing:spread",
+            "lemon:used",
+            "tomato:dressed",
+            "cucumber:dressed",
+            "lettuce:dressed"
+          ]
+        },
+        {
+          "text": "Rozdeľ cícerovú zmes vlhkými rukami na guľky veľkosti vlašského orecha, štyri až päť na každú porciu, a zľahka ich stlač na placky hrubé 1,5 centimetra.",
+          "requires": [
+            "chickpeas:spread",
+            "flour:mixed"
+          ],
+          "produces": [
+            "chickpeas:shaped",
+            "flour:shaped"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Olej má byť v panvici aspoň pol centimetra, podľa potreby ho dolievaj z fľaše. Opekaj placky z cíceru po dávkach 3 minúty z každej strany, kým budú chrumkavé a zlatisté, a vyber ich na papierovú utierku.",
+          "requires": [
+            "oil:raw",
+            "chickpeas:shaped"
+          ],
+          "produces": [
+            "oil:used",
+            "chickpeas:fried"
+          ]
+        },
+        {
+          "text": "Zohrej {pita.amount} {pita.name} v suchej panvici na strednom ohni 1 minútu z každej strany, kým budú mäkké a teplé.",
+          "requires": [
+            "pita:raw"
+          ],
+          "produces": [
+            "pita:warm"
+          ]
+        },
+        {
+          "text": "Rozdeľ jedlo na {portions} porcií. Podávaj falafel v pite: každú pitu rozkroj, vnútro natri cícerovou nátierkou a naplň ju zeleninou a opečenými plackami.",
+          "requires": [
+            "pita:warm",
+            "chickpeas:fried",
+            "dressing:spread",
+            "lemon:used",
+            "tomato:dressed",
+            "cucumber:dressed",
+            "lettuce:dressed",
+            "onion:blended",
+            "garlic:blended",
+            "parsley:blended",
+            "cumin:blended",
+            "flour:shaped",
+            "oil:used"
+          ],
+          "produces": [
+            "pita:served",
+            "chickpeas:served",
+            "dressing:served",
+            "lemon:served",
+            "tomato:served",
+            "cucumber:served",
+            "lettuce:served",
+            "onion:served",
+            "garlic:served",
+            "parsley:served",
+            "cumin:served",
+            "flour:served",
+            "oil:served"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 1,
+        "instruction": "Falafel je najlepší čerstvý. Zvyšné placky ulož do uzavretej nádoby v chladničke, zjedz ich do nasledujúceho dňa a prehrej ich v suchej panvici."
+      }
+    },
+    {
+      "id": "protein_tofu_bean_chili",
+      "version": 2,
+      "active": true,
+      "name_template": "Tofu chilli s fazuľou",
+      "family": "protein_tofu_bean_chili",
+      "method": "pot",
+      "minutes": 50,
+      "modes": [
+        "standard",
+        "vegetarian",
+        "vegan",
+        "high_protein"
+      ],
+      "equipment": [
+        "veľký hrniec",
+        "hrniec",
+        "sitko",
+        "vareška",
+        "tanier",
+        "nôž",
+        "doska na krájanie",
+        "papierová utierka"
+      ],
+      "slots": [
+        {
+          "key": "tofu",
+          "role": "protein",
+          "candidates": [
+            "tofu"
+          ],
+          "amount_per_adult": "200",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "beans",
+          "role": "protein",
+          "candidates": [
+            "beans_canned"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "100"
+        },
+        {
+          "key": "tomato",
+          "role": "vegetable",
+          "candidates": [
+            "tomato"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "paste",
+          "role": "vegetable",
+          "candidates": [
+            "tomato_paste"
+          ],
+          "amount_per_adult": "20",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "50",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "pepper",
+          "role": "vegetable",
+          "candidates": [
+            "bell_pepper"
+          ],
+          "amount_per_adult": "80",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "cumin",
+          "role": "seasoning",
+          "candidates": [
+            "cumin"
+          ],
+          "amount_per_adult": "1.5",
+          "unit": "g",
+          "child_factor": "0.4",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "chili",
+          "role": "seasoning",
+          "candidates": [
+            "chili_powder"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.25",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "paprika",
+          "role": "seasoning",
+          "candidates": [
+            "paprika_powder"
+          ],
+          "amount_per_adult": "2",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "10",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "rice",
+          "role": "starch",
+          "candidates": [
+            "rice"
+          ],
+          "amount_per_adult": "55",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Osuš {tofu.amount} {tofu.name} papierovou utierkou a vidličkou ho rozdrob na malé kúsky.",
+          "requires": [
+            "tofu:raw"
+          ],
+          "produces": [
+            "tofu:crumbled"
+          ]
+        },
+        {
+          "text": "Nakrájaj {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut}, {pepper.amount} {pepper.name} {pepper.cut} a {tomato.amount} {tomato.name} {tomato.cut}.",
+          "requires": [
+            "onion:raw",
+            "garlic:raw",
+            "pepper:raw",
+            "tomato:raw"
+          ],
+          "produces": [
+            "onion:cut",
+            "garlic:cut",
+            "pepper:cut",
+            "tomato:cut"
+          ]
+        },
+        {
+          "text": "Sceď {beans.amount} {beans.name} v sitku a prepláchni ju studenou vodou.",
+          "requires": [
+            "beans:raw",
+            "sitko:free"
+          ],
+          "produces": [
+            "beans:drained",
+            "sitko:free"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj tofu 8 minút a občas ho premiešaj, kým bude zlatisté, potom ho vyber na tanier. Pri väčšej dávke ho opekaj po častiach.",
+          "requires": [
+            "oil:raw",
+            "tofu:crumbled",
+            "velky_hrniec:free"
+          ],
+          "produces": [
+            "oil:used",
+            "tofu:browned",
+            "velky_hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Opekaj cibuľu a papriku v tom istom hrnci na strednom ohni 5 minút, kým zmäknú. Pridaj cesnak, {paste.amount} {paste.name}, {cumin.amount} {cumin.name} a {chili.amount} {chili.name} a opekaj ich 1 minútu, kým zavoňajú.",
+          "requires": [
+            "onion:cut",
+            "pepper:cut",
+            "garlic:cut",
+            "paste:raw",
+            "cumin:raw",
+            "chili:raw",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "onion:cooked",
+            "pepper:cooked",
+            "garlic:cooked",
+            "paste:cooked",
+            "cumin:cooked",
+            "chili:cooked"
+          ]
+        },
+        {
+          "text": "Odstav hrniec z ohňa a vmiešaj {paprika.amount} {paprika.name}. Hneď pridaj paradajky, červenú fazuľu a {beans.water} vody a všetko premiešaj.",
+          "requires": [
+            "paprika:raw",
+            "tomato:cut",
+            "beans:drained",
+            "onion:cooked"
+          ],
+          "produces": [
+            "paprika:cooked",
+            "tomato:pot",
+            "beans:pot"
+          ]
+        },
+        {
+          "text": "Vráť tofu do hrnca. Dus tofu s fazuľou vo veľkom hrnci na miernom ohni 15 minút, kým paradajky zmäknú a chilli zhustne. Občas premiešaj a ak treba, dolej trochu vody.",
+          "requires": [
+            "tofu:browned",
+            "tomato:pot",
+            "beans:pot",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "tofu:cooked",
+            "tomato:cooked",
+            "beans:cooked"
+          ]
+        },
+        {
+          "text": "Nalej {rice.water} vody do hrnca a pridaj štipku soli. Vsyp {rice.amount} {rice.name} do hrnca a prikry ho. Var ryžu na miernom ohni 15 minút, kým vsiakne vodu a zmäkne. Potom ju nechaj 5 minút prikrytú postáť.",
+          "requires": [
+            "rice:raw",
+            "hrniec:free"
+          ],
+          "produces": [
+            "rice:cooked",
+            "hrniec:free"
+          ]
+        },
+        {
+          "text": "Dochuť chilli soľou a čiernym korením. Rozdeľ ryžu a chilli na {portions} porcií a podávaj.",
+          "requires": [
+            "tofu:cooked",
+            "beans:cooked",
+            "tomato:cooked",
+            "paste:cooked",
+            "onion:cooked",
+            "pepper:cooked",
+            "garlic:cooked",
+            "cumin:cooked",
+            "chili:cooked",
+            "paprika:cooked",
+            "oil:used",
+            "rice:cooked"
+          ],
+          "produces": [
+            "tofu:served",
+            "beans:served",
+            "tomato:served",
+            "paste:served",
+            "onion:served",
+            "pepper:served",
+            "garlic:served",
+            "cumin:served",
+            "chili:served",
+            "paprika:served",
+            "oil:served",
+            "rice:served",
+            "velky_hrniec:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Chilli a ryžu ulož oddelene do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; chilli prehrej v hrnci na miernom ohni, kým začne bublať, a podľa potreby prilej trochu vody."
+      }
     }
   ]
 }

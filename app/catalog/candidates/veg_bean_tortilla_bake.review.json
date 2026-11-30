@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "f5c454fd813a2e52f7e36470a5ba1748fbcf34be2dcfb293c476fe875e57d1d5",
+  "promoted_to": "04-vegetarian.json",
+  "recipe_ids": [
+    "veg_bean_tortilla_bake"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

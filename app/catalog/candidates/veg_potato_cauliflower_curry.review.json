@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "a6a8ebcc0692c25870f0de935279f0a8dd196a5657f47c75cb902255e42982dd",
+  "promoted_to": "05-vegan.json",
+  "recipe_ids": [
+    "veg_potato_cauliflower_curry"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

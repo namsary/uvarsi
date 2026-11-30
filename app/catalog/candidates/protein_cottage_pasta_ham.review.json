@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "4bf6f37684a6570d987e4aff1bca7e9cff20353bcc7452b9a450286e5abc8137",
+  "promoted_to": "03-one-pot.json",
+  "recipe_ids": [
+    "protein_cottage_pasta_ham"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "539fd17bdee789512d21ba2ecde0f01a51e124d29754bc5f8022ee8d51023735",
+  "promoted_to": "04-vegetarian.json",
+  "recipe_ids": [
+    "veg_vegetable_lasagne"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

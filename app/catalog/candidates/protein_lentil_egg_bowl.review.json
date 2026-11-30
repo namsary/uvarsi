@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "bc284e7cd840923cf6a7f376c33b84f7b17856a9a7fc387a1642d41234c30409",
+  "promoted_to": "04-vegetarian.json",
+  "recipe_ids": [
+    "protein_lentil_egg_bowl"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

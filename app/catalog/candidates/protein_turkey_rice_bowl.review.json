@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "0dc1c0b5b06fab776b3bf017a0496803678703e9c3bf95fafd2ed6bb0b3e0f61",
+  "promoted_to": "01-pan.json",
+  "recipe_ids": [
+    "protein_turkey_rice_bowl"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

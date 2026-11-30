@@ -53,6 +53,7 @@ PRODUCT_FAMILIES = (
     frozenset(("chicken_thigh", "chicken_thigh_meat")),
     frozenset(("lentils", "red_lentils")),
     frozenset(("sauerkraut", "white_cabbage")),
+    frozenset(("mackerel", "smoked_mackerel")),
 )
 PRODUCT_FAMILY_SHARED_FORMS = MappingProxyType(
     {
@@ -73,6 +74,9 @@ PRODUCT_FAMILY_SHARED_FORMS = MappingProxyType(
             ("šošovica", "šošovice", "šošovicu", "šošovicou")
         ),
         PRODUCT_FAMILIES[4]: frozenset(("kapusta", "kapusty", "kapustu")),
+        PRODUCT_FAMILIES[5]: frozenset(
+            ("makrela", "makrely", "makrelu", "makrelou")
+        ),
     }
 )
 PRODUCT_FAMILY_AMBIGUOUS_OFFER_FORMS = MappingProxyType(
@@ -472,6 +476,81 @@ INGREDIENT_FORBIDDEN_OFFER_QUALIFIERS = MappingProxyType(
                 ("varena",),
             )
         ),
+        # Plain dry rice noodles; instant cups and seasoned soup packs are
+        # different products.
+        "rice_noodles": frozenset(
+            (
+                ("instantné",),
+                ("instantne",),
+                ("instantná",),
+                ("instantna",),
+                ("polievka",),
+                ("príchuťou",),
+                ("prichutou",),
+                ("s",),
+                ("so",),
+            )
+        ),
+        # Plain pitted olives in brine; stuffed, flavoured or oil-packed
+        # olives and olive pastes are different products.
+        "olives": frozenset(
+            (
+                ("plnené",),
+                ("plnene",),
+                ("s",),
+                ("so",),
+                ("oleji",),
+                ("pasta",),
+                ("tapenáda",),
+                ("tapenada",),
+            )
+        ),
+        # A whole hot-smoked mackerel; fillets have no bones to discount and
+        # canned, marinated or spread products are different foods.
+        "smoked_mackerel": frozenset(
+            (
+                ("filety",),
+                ("filet",),
+                ("filé",),
+                ("file",),
+                ("v",),
+                ("s",),
+                ("so",),
+                ("natierka",),
+                ("pomazánka",),
+                ("pomazanka",),
+                ("šalát",),
+                ("salat",),
+                ("marinovaná",),
+                ("marinovana",),
+            )
+        ),
+        # A raw bone-in turkey thigh for roasting; boneless, smoked, cooked
+        # or cut products have a different yield or are already prepared.
+        "turkey_thigh": frozenset(
+            (
+                ("bez", "kosti"),
+                ("vykostené",),
+                ("vykostene",),
+                ("údené",),
+                ("udene",),
+                ("pečené",),
+                ("pecene",),
+                ("grilované",),
+                ("grilovane",),
+                ("marinované",),
+                ("marinovane",),
+                ("mleté",),
+                ("mlete",),
+                ("plátky",),
+                ("platky",),
+                ("kocky",),
+                ("spodné",),
+                ("spodne",),
+                ("dolné",),
+                ("dolne",),
+            )
+        ),
         # Wave 2, batch 5: Slovak classics.
         # Raw chicken liver only, not a mixed offal tray or a pâté.
         "chicken_liver": frozenset(
@@ -560,6 +639,133 @@ INGREDIENT_FORBIDDEN_OFFER_QUALIFIERS = MappingProxyType(
                 ("vanilkovy",),
                 ("s",),
                 ("so",),
+            )
+        ),
+        # Wave 2, batch 8: a fresh raw eggplant; grilled, pickled or
+        # oil-packed eggplant and spreads are prepared foods.
+        "eggplant": frozenset(
+            (
+                ("grilovaný",),
+                ("grilovany",),
+                ("pečený",),
+                ("peceny",),
+                ("nakladaný",),
+                ("nakladany",),
+                ("v",),
+                ("oleji",),
+                ("nátierka",),
+                ("natierka",),
+                ("pasta",),
+                ("plátky",),
+                ("platky",),
+            )
+        ),
+        # Wave 2, batch 8: plain hulled buckwheat groats for cooking; flakes,
+        # flour, pasta, instant porridge and snacks are different products.
+        "buckwheat": frozenset(
+            (
+                ("vločky",),
+                ("vlocky",),
+                ("múka",),
+                ("muka",),
+                ("cestoviny",),
+                ("rezance",),
+                ("instantná",),
+                ("instantna",),
+                ("kaša",),
+                ("kasa",),
+                ("chlebíky",),
+                ("chlebiky",),
+                ("burizony",),
+                ("puffed",),
+                ("s",),
+                ("so",),
+            )
+        ),
+        # Wave 2, batch 9: a fresh ginger root only; ground, pickled or
+        # candied ginger and ginger drinks are different products.
+        "ginger": frozenset(
+            (
+                ("mletý",),
+                ("mlety",),
+                ("sušený",),
+                ("suseny",),
+                ("nakladaný",),
+                ("nakladany",),
+                ("sushi",),
+                ("kandizovaný",),
+                ("kandizovany",),
+                ("pasta",),
+                ("pyré",),
+                ("pyre",),
+                ("čaj",),
+                ("caj",),
+                ("sirup",),
+                ("nápoj",),
+                ("napoj",),
+            )
+        ),
+        # Plain smooth or crunchy peanut butter; flavoured, protein or
+        # sweetened spreads have a different composition.
+        "peanut_butter": frozenset(
+            (
+                ("s",),
+                ("so",),
+                ("čokoládou",),
+                ("cokoladou",),
+                ("čokoládový",),
+                ("cokoladovy",),
+                ("kakaom",),
+                ("medom",),
+                ("proteínové",),
+                ("proteinove",),
+                ("proteínový",),
+                ("proteinovy",),
+                ("sladené",),
+                ("sladene",),
+            )
+        ),
+        # Wave 2, batch 10: high-protein dishes.
+        # A raw pork tenderloin; other species, smoked, marinated, stuffed
+        # or ready-cooked products are different foods.
+        "pork_tenderloin": frozenset(
+            (
+                ("hovädzia",),
+                ("hovadzia",),
+                ("morčacia",),
+                ("morcacia",),
+                ("kuracia",),
+                ("údená",),
+                ("udena",),
+                ("marinovaná",),
+                ("marinovana",),
+                ("plnená",),
+                ("plnena",),
+                ("pečená",),
+                ("pecena",),
+                ("grilovaná",),
+                ("grilovana",),
+                ("v", "slanine"),
+                ("s",),
+                ("so",),
+            )
+        ),
+        # Liquid pasteurised egg whites; dried powder, meringue or protein
+        # drinks are not a raw egg-white substitute.
+        "egg_white": frozenset(
+            (
+                ("sušené",),
+                ("susene",),
+                ("sušený",),
+                ("suseny",),
+                ("prášok",),
+                ("prasok",),
+                ("prášku",),
+                ("prasku",),
+                ("nápoj",),
+                ("napoj",),
+                ("pena",),
+                ("pusinky",),
             )
         ),
     }

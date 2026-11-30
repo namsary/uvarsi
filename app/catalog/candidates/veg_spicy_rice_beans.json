@@ -1,0 +1,51 @@
+{
+  "recipes": [
+    {
+      "id": "veg_spicy_rice_beans",
+      "version": 2,
+      "active": true,
+      "name_template": "Pikantná ryža s červenou fazuľou",
+      "family": "veg_spicy_rice_beans",
+      "method": "one_pot",
+      "minutes": 40,
+      "modes": ["standard", "vegetarian", "vegan"],
+      "equipment": ["veľký hrniec s pokrievkou", "sitko", "nôž", "doska na krájanie", "vareška"],
+      "slots": [
+        {"key": "rice", "role": "starch", "candidates": ["rice"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.55", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "170"},
+        {"key": "beans", "role": "protein", "candidates": ["beans_canned"], "amount_per_adult": "200", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "corn", "role": "vegetable", "candidates": ["sweet_corn"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na kocky"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "paste", "role": "vegetable", "candidates": ["tomato_paste"], "amount_per_adult": "20", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "cumin", "role": "seasoning", "candidates": ["cumin"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "chili", "role": "seasoning", "candidates": ["chili_powder"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.3", "required": true, "use": "addition", "cut": null},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "12", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Sceď {beans.amount} {beans.name} a {corn.amount} {corn.name} cez sitko, prepláchni ich studenou vodou a nechaj odkvapkať.", "requires": ["beans:raw", "corn:raw"], "produces": ["beans:drained", "corn:drained"]},
+        {"text": "Prepláchni {rice.amount} {rice.name} v sitku pod studenou vodou, kým voda nebude číra.", "requires": ["rice:raw"], "produces": ["rice:rinsed"]},
+        {"text": "Nakrájaj {pepper.amount} {pepper.name} {pepper.cut}, {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {parsley.amount} {parsley.name} {parsley.cut}.", "requires": ["pepper:raw", "onion:raw", "garlic:raw", "parsley:raw"], "produces": ["pepper:cut", "onion:cut", "garlic:cut", "parsley:cut"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu s paprikou vo veľkom hrnci na strednom ohni 5 minút, kým zmäknú. Pridaj cesnak do hrnca.", "requires": ["oil:raw", "onion:cut", "pepper:cut", "garlic:cut"], "produces": ["oil:used", "onion:cooked", "pepper:cooked", "garlic:cooked"]},
+        {"text": "Odstav hrniec z ohňa. Vmiešaj {paprika.amount} {paprika.name}, {cumin.amount} {cumin.name}, {chili.amount} {chili.name} a {paste.amount} {paste.name}, aby korenie nezhorklo.", "requires": ["paprika:raw", "cumin:raw", "chili:raw", "paste:raw", "onion:cooked"], "produces": ["paprika:cooked", "cumin:cooked", "chili:cooked", "paste:cooked"]},
+        {"text": "Vsyp ryžu do hrnca a prilej {rice.water} vody. Osoľ a za stáleho miešania priveď ryžu na strednom ohni do varu, asi 3 minúty, kým začne bublať. Prikry hrniec a var ryžu vo veľkom hrnci na miernom ohni 12 minút, kým vsiakne väčšina vody.", "requires": ["rice:rinsed", "paste:cooked"], "produces": ["rice:simmering"]},
+        {"text": "Rozlož červenú fazuľu a kukuricu po povrchu ryže. Prikry hrniec a var ryžu s fazuľou vo veľkom hrnci na miernom ohni ešte 6 minút, kým ryža zmäkne a vsiakne všetku vodu.", "requires": ["beans:drained", "corn:drained", "rice:simmering"], "produces": ["beans:cooked", "corn:cooked", "rice:cooked"]},
+        {"text": "Odstav hrniec a nechaj ryžu 5 minút odpočívať pod pokrievkou. Premiešaj ju vidličkou, aby sa fazuľa nerozpučila, a dochuť soľou.", "requires": ["rice:cooked", "beans:cooked", "corn:cooked"], "produces": ["rice:rested", "beans:mixed", "corn:mixed"]},
+        {"text": "Podávaj pikantnú ryžu posypanú petržlenovou vňaťou a rozdeľ ju na {portions} porcií.", "requires": ["rice:rested", "beans:mixed", "corn:mixed", "pepper:cooked", "onion:cooked", "garlic:cooked", "paprika:cooked", "cumin:cooked", "chili:cooked", "paste:cooked", "oil:used", "parsley:cut"], "produces": ["rice:served", "beans:served", "corn:served", "pepper:served", "onion:served", "garlic:served", "paprika:served", "cumin:served", "chili:served", "paste:served", "oil:served", "parsley:served"]}
+      ],
+      "storage": {"refrigerated_days": 2, "instruction": "Vychladnutú ryžu s fazuľou rozdeľ do plytkých nádob a do 1 hodiny ju odlož do chladničky. Zjedz ju do 2 dní a prehrej ju iba raz s lyžicou vody, kým bude celá horúca."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "veg_spicy_rice_beans",
+    "editorial_lane": "plant_based",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/slovenska-ryza-s-fazulou-a-pecenou-paprikou-/42902-recept.html", "title": "Slovenská ryža s fazuľou a pečenou paprikou - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.toprecepty.cz/recept/63892-mexicka-ryze-s-fazolemi-a-zeleninou/", "title": "Mexická rýže s fazolemi a zeleninou - Toprecepty.cz", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

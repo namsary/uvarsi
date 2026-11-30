@@ -213,6 +213,10 @@ _QUANTITY_NAMES: Mapping[str, str] = {
     "pita": "pita placiek",
     "burger_bun": "hamburgerových žemlí",
     "sweet_corn": "sterilizovanej kukurice",
+    "rice_noodles": "ryžových rezancov",
+    "olives": "olív bez kôstky",
+    "smoked_mackerel": "údenej makrely",
+    "turkey_thigh": "morčacieho stehna",
     # Wave 2, batch 5: Slovak classics.
     "chicken_liver": "kuracej pečene",
     "smoked_pork": "údeného bravčového mäsa",
@@ -220,6 +224,15 @@ _QUANTITY_NAMES: Mapping[str, str] = {
     "chicken_drumstick": "kuracích paličiek",
     "duck_leg": "kačacích stehien",
     "quark": "tvarohu",
+    # Wave 2, batch 10: high-protein dishes.
+    "pork_tenderloin": "bravčovej panenky",
+    "egg_white": "vaječných bielkov",
+    # Wave 2, batch 9: modern family dishes.
+    "ginger": "zázvoru",
+    "peanut_butter": "arašidového krému",
+    # Wave 2, batch 8: vegetarian and plant-based dishes.
+    "eggplant": "baklažánu",
+    "buckwheat": "lúpanej pohánky",
 }
 
 # Natural direct-object forms used after the ingredient was measured once.
@@ -339,6 +352,10 @@ _REFERENCE_NAMES: Mapping[str, str] = {
     "pita": "pita placky",
     "burger_bun": "hamburgerové žemle",
     "sweet_corn": "sterilizovanú kukuricu",
+    "rice_noodles": "ryžové rezance",
+    "olives": "olivy",
+    "smoked_mackerel": "údenú makrelu",
+    "turkey_thigh": "morčacie stehno",
     # Wave 2, batch 5: Slovak classics.
     "chicken_liver": "kuraciu pečeň",
     "smoked_pork": "údené bravčové mäso",
@@ -346,6 +363,15 @@ _REFERENCE_NAMES: Mapping[str, str] = {
     "chicken_drumstick": "kuracie paličky",
     "duck_leg": "kačacie stehná",
     "quark": "tvaroh",
+    # Wave 2, batch 10: high-protein dishes.
+    "pork_tenderloin": "bravčovú panenku",
+    "egg_white": "vaječné bielky",
+    # Wave 2, batch 9: modern family dishes.
+    "ginger": "zázvor",
+    "peanut_butter": "arašidový krém",
+    # Wave 2, batch 8: vegetarian and plant-based dishes.
+    "eggplant": "baklažán",
+    "buckwheat": "lúpanú pohánku",
 }
 
 # Absorption/one-pot ratios in millilitres of water per gram of dry starch.
@@ -388,6 +414,10 @@ _EXTRA_INGREDIENT_FORMS: Mapping[str, tuple[str, ...]] = {
     "burger_bun": ("žemle", "žemlí", "žemľa", "žemľu"),
     "sweet_corn": ("kukurica", "kukurice", "kukuricu", "kukuricou"),
     "sour_cream": ("kyslá smotana", "kyslej smotany", "kyslou smotanou"),
+    "rice_noodles": ("ryžové rezance", "ryžových rezancov", "ryžovými rezancami"),
+    "olives": ("olivy", "olív", "olivami"),
+    "smoked_mackerel": ("údená makrela", "údenej makrely", "údenú makrelu", "údenou makrelou", "makrelu", "makrelou"),
+    "turkey_thigh": ("morčacie stehno", "morčacieho stehna", "morčacím stehnom", "morčacie stehná"),
     # Wave 2, batch 5: Slovak classics.
     "chicken_liver": ("pečeň", "pečeňou"),
     "smoked_pork": ("údené mäso", "údeného mäsa", "údeným mäsom"),
@@ -395,6 +425,15 @@ _EXTRA_INGREDIENT_FORMS: Mapping[str, tuple[str, ...]] = {
     "chicken_drumstick": ("paličky", "paličiek", "paličkami"),
     "duck_leg": ("kačacie stehno", "kačacími stehnami"),
     "quark": ("tvarohom",),
+    # Wave 2, batch 10: high-protein dishes.
+    "pork_tenderloin": ("panenka", "panenky", "panenku", "panenkou", "bravčovú panenku"),
+    "egg_white": ("vaječné bielky", "vaječných bielkov", "vaječnými bielkami"),
+    # Wave 2, batch 9: modern family dishes.
+    "ginger": ("zázvor", "zázvoru", "zázvorom"),
+    "peanut_butter": ("arašidový krém", "arašidového krému", "arašidovým krémom"),
+    # Wave 2, batch 8: vegetarian and plant-based dishes.
+    "eggplant": ("baklažán", "baklažánu", "baklažánom", "baklažány"),
+    "buckwheat": ("pohánka", "pohánky", "pohánku", "pohánkou"),
 }
 
 _EXTRA_PANTRY_FORMS: Mapping[str, tuple[str, ...]] = {

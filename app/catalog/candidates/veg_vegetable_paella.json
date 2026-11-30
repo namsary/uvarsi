@@ -1,0 +1,51 @@
+{
+  "recipes": [
+    {
+      "id": "veg_vegetable_paella",
+      "version": 2,
+      "active": true,
+      "name_template": "Zeleninová paella",
+      "family": "veg_vegetable_paella",
+      "method": "pot",
+      "minutes": 50,
+      "modes": ["standard", "vegetarian", "vegan"],
+      "equipment": ["široký hrniec s pokrievkou", "sitko", "nôž", "doska na krájanie", "vareška"],
+      "slots": [
+        {"key": "rice", "role": "starch", "candidates": ["rice"], "amount_per_adult": "85", "unit": "g", "child_factor": "0.55", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "210"},
+        {"key": "chickpeas", "role": "protein", "candidates": ["chickpeas_canned"], "amount_per_adult": "120", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "120", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na prúžky"},
+        {"key": "zucchini", "role": "vegetable", "candidates": ["zucchini"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na kocky"},
+        {"key": "peas", "role": "vegetable", "candidates": ["peas"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "120", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "50", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "lemon", "role": "seasoning", "candidates": ["lemon"], "amount_per_adult": "0.25", "unit": "piece", "child_factor": "0.5", "required": true, "use": "addition", "cut": "na mesiačiky"},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "12", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Sceď {chickpeas.amount} {chickpeas.name} cez sitko a prepláchni ho studenou vodou.", "requires": ["chickpeas:raw"], "produces": ["chickpeas:drained"]},
+        {"text": "Nakrájaj {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut}, {pepper.amount} {pepper.name} {pepper.cut}, {zucchini.amount} {zucchini.name} {zucchini.cut} a {tomato.amount} {tomato.name} {tomato.cut}. Nakrájaj {parsley.amount} {parsley.name} {parsley.cut} a {lemon.amount} {lemon.name} {lemon.cut}.", "requires": ["onion:raw", "garlic:raw", "pepper:raw", "zucchini:raw", "tomato:raw", "parsley:raw", "lemon:raw"], "produces": ["onion:cut", "garlic:cut", "pepper:cut", "zucchini:cut", "tomato:cut", "parsley:cut", "lemon:cut"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v širokom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu s paprikou v hrnci na strednom ohni 5 minút, kým zmäknú. Pridaj cuketu a cesnak do hrnca. Opekaj cuketu v hrnci na strednom ohni ešte 3 minúty, kým začne mäknúť.", "requires": ["oil:raw", "onion:cut", "pepper:cut", "zucchini:cut", "garlic:cut"], "produces": ["oil:used", "onion:cooked", "pepper:cooked", "zucchini:cooked", "garlic:cooked"]},
+        {"text": "Odstav hrniec z ohňa. Vmiešaj {paprika.amount} {paprika.name}, aby korenie nezhorklo.", "requires": ["paprika:raw", "onion:cooked"], "produces": ["paprika:cooked"]},
+        {"text": "Vsyp {rice.amount} {rice.name} do hrnca. Vráť hrniec na oheň. Opekaj ryžu so zeleninou v hrnci na strednom ohni 1 minútu za stáleho miešania, kým sa zrnká začnú lesknúť.", "requires": ["rice:raw", "paprika:cooked", "oil:used"], "produces": ["rice:toasted"]},
+        {"text": "Pridaj paradajky do hrnca a prilej {rice.water} vody. Osoľ a var ryžu v hrnci bez pokrievky na miernom ohni 10 minút, kým ryža vsiakne asi polovicu tekutiny. Od tejto chvíle ryžu už nemiešaj, len hrncom občas jemne zatras.", "requires": ["tomato:cut", "rice:toasted"], "produces": ["tomato:cooked", "rice:simmering"]},
+        {"text": "Rozlož {peas.amount} {peas.name} a cícer po povrchu ryže. Var ryžu s hráškom v hrnci bez pokrievky na miernom ohni ešte 8 minút, kým ryža vsiakne všetku tekutinu a zmäkne. Mrazený hrášok nerozmrazuj, daj ho do hrnca rovno z mrazničky.", "requires": ["peas:raw", "chickpeas:drained", "rice:simmering"], "produces": ["peas:cooked", "chickpeas:cooked", "rice:cooked"]},
+        {"text": "Odstav hrniec, prikry ho pokrievkou a nechaj paellu 5 minút odpočívať.", "requires": ["rice:cooked"], "produces": ["rice:rested"]},
+        {"text": "Rozdeľ paellu na {portions} porcií. Podávaj ju posypanú petržlenovou vňaťou a s mesiačikom citróna na pokvapkanie.", "requires": ["rice:rested", "peas:cooked", "chickpeas:cooked", "tomato:cooked", "pepper:cooked", "zucchini:cooked", "onion:cooked", "garlic:cooked", "paprika:cooked", "oil:used", "parsley:cut", "lemon:cut"], "produces": ["rice:served", "peas:served", "chickpeas:served", "tomato:served", "pepper:served", "zucchini:served", "onion:served", "garlic:served", "paprika:served", "oil:served", "parsley:served", "lemon:served"]}
+      ],
+      "storage": {"refrigerated_days": 2, "instruction": "Vychladnutú paellu rozdeľ do plytkých nádob a do 1 hodiny ju odlož do chladničky. Zjedz ju do 2 dní a prehrej ju iba raz s lyžicou vody, kým bude celá horúca."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "veg_vegetable_paella",
+    "editorial_lane": "plant_based",
+    "core": true,
+    "references": [
+      {"url": "https://www.recepty.cz/recept/paella-vegetariana-9407", "title": "Paella vegetariana  - Recepty.cz - On-line kuchařka", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/zelena-spanielska-paella/37064-recept.html", "title": "Zelená španielska paella - recept | Varecha.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

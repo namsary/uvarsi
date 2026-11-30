@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "ffc74e53274eaabf69340d70b33d628718e74f7d1b14ee47ecb44f3d02298bdf",
+  "promoted_to": "01-pan.json",
+  "recipe_ids": [
+    "modern_beef_burrito_bowl"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

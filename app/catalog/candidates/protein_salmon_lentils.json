@@ -1,0 +1,51 @@
+{
+  "recipes": [
+    {
+      "id": "protein_salmon_lentils",
+      "version": 2,
+      "active": true,
+      "name_template": "Losos so šošovicou",
+      "family": "protein_salmon_lentils",
+      "method": "oven",
+      "minutes": 45,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["rúra", "plech", "papier na pečenie", "hrniec", "sitko", "panvica", "miska", "štetec", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "salmon", "role": "protein", "candidates": ["salmon"], "amount_per_adult": "140", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "lentils", "role": "protein", "candidates": ["lentils"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "320"},
+        {"key": "carrot", "role": "vegetable", "candidates": ["carrot"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "40", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "thyme", "role": "seasoning", "candidates": ["thyme"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "mustard", "role": "seasoning", "candidates": ["mustard"], "amount_per_adult": "6", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "lemon", "role": "seasoning", "candidates": ["lemon"], "amount_per_adult": "15", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "6", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "8", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "salmon_oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "4", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Prepláchni {lentils.amount} {lentils.name} v sitku pod studenou vodou. Vsyp šošovicu do hrnca a prilej {lentils.water} vody.", "requires": ["lentils:raw", "sitko:free", "hrniec:free"], "produces": ["lentils:pot", "sitko:free", "hrniec:occupied"]},
+        {"text": "Var šošovicu v hrnci na miernom ohni 25 minút, kým zmäkne, ale nerozpadne sa. Na konci ju osoľ a zvyšnú vodu sceď cez sitko.", "requires": ["lentils:pot", "hrniec:occupied"], "produces": ["lentils:cooked", "hrniec:free"]},
+        {"text": "Predhrej rúru na 200 °C.", "requires": ["rura:free"], "produces": ["rura:hot"]},
+        {"text": "Nakrájaj {carrot.amount} {carrot.name} {carrot.cut}, {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {parsley.amount} {parsley.name} {parsley.cut}. Priprav {lemon.amount} {lemon.name} a vytlač z neho šťavu.", "requires": ["carrot:raw", "onion:raw", "garlic:raw", "parsley:raw", "lemon:raw"], "produces": ["carrot:cut", "onion:cut", "garlic:cut", "parsley:cut", "lemon:juiced"]},
+        {"text": "Osuš {salmon.amount} {salmon.name} papierovou utierkou, osoľ ho a okoreň čiernym korením. Polož ho kožou nadol na plech vystlaný papierom na pečenie. Nalej {salmon_oil.amount} {salmon_oil.name} do misky. Štetcom ním natri vrch ryby.", "requires": ["salmon:raw", "salmon_oil:raw", "plech:free"], "produces": ["salmon:tray", "salmon_oil:tray", "plech:occupied"]},
+        {"text": "Peč lososa na plechu v rúre pri 200 °C 13 minút, kým sa dá ľahko rozdeliť vidličkou a povrch bude jemne zlatistý.", "requires": ["salmon:tray", "salmon_oil:tray", "rura:hot"], "produces": ["salmon:baked", "salmon_oil:baked"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v panvici na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cibuľu a mrkvu 6 minút, kým mrkva zmäkne. Pridaj cesnak a {thyme.amount} {thyme.name} a opekaj ich 30 sekúnd, kým zavoňajú.", "requires": ["oil:raw", "onion:cut", "carrot:cut", "garlic:cut", "thyme:raw", "panvica:free"], "produces": ["oil:used", "onion:cooked", "carrot:cooked", "garlic:cooked", "thyme:cooked", "panvica:occupied"]},
+        {"text": "Pridaj šošovicu do panvice. Zohrievaj šošovicu so zeleninou na miernom ohni 3 minúty, kým z nej začne pariť. Odstav panvicu z ohňa a vmiešaj {mustard.amount} {mustard.name}, citrónovú šťavu a petržlenovú vňať.", "requires": ["lentils:cooked", "onion:cooked", "carrot:cooked", "mustard:raw", "lemon:juiced", "parsley:cut", "panvica:occupied"], "produces": ["lentils:finished", "mustard:mixed", "lemon:mixed", "parsley:mixed", "panvica:free"]},
+        {"text": "Rozdeľ šošovicu na {portions} porcií, navrch polož lososa a podávaj.", "requires": ["lentils:finished", "onion:cooked", "carrot:cooked", "garlic:cooked", "thyme:cooked", "oil:used", "mustard:mixed", "lemon:mixed", "parsley:mixed", "salmon:baked", "salmon_oil:baked"], "produces": ["lentils:served", "onion:served", "carrot:served", "garlic:served", "thyme:served", "oil:served", "mustard:served", "lemon:served", "parsley:served", "salmon:served", "salmon_oil:served", "plech:free", "rura:free"]}
+      ],
+      "storage": {"refrigerated_days": 2, "instruction": "Lososa a šošovicu ulož do uzatvárateľnej nádoby a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 2 dní; šošovicu prehrej na panvici s lyžicou vody a lososa podávaj studeného alebo ho len krátko zohrej."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "protein_salmon_lentils",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/losos-s-teplym-sosovicovym-salatom-fotorecept/60873-recept.html", "title": "Losos s teplým šošovicovým šalátom (fotorecept) - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.toprecepty.cz/recept/63115-losos-na-tymianu-se-zelenou-cockou-a-posirovanym-vejcem/", "title": "Losos na tymiánu se zelenou čočkou a pošírovaným vejcem - Toprecepty.cz", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/losos-s-francuzskou-sosovicou/45241-recept.html", "title": "Losos s francúzskou šošovicou - recept | Varecha.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

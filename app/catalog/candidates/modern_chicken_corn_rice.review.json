@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "a48486a7493f3b0d7f38104ed20e9138e30ef92ffaad46ab23d03e2b9d1aae43",
+  "promoted_to": "03-one-pot.json",
+  "recipe_ids": [
+    "modern_chicken_corn_rice"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

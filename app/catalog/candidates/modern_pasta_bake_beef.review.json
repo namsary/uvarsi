@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "6dd4bb6ce4a703c2fca526b33618a782a6133ffdcfc5d298ba1289c11836529d",
+  "promoted_to": "02-oven.json",
+  "recipe_ids": [
+    "modern_pasta_bake_beef"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

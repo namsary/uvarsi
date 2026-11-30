@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "568feec3e1cf88657984e0187fef9211135018369ec3548d488444365992f8b1",
+  "promoted_to": "04-vegetarian.json",
+  "recipe_ids": [
+    "veg_pea_mint_pasta"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

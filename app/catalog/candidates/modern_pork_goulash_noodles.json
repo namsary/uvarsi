@@ -1,0 +1,48 @@
+{
+  "recipes": [
+    {
+      "id": "modern_pork_goulash_noodles",
+      "version": 2,
+      "active": true,
+      "name_template": "Bravčový guláš s rezancami",
+      "family": "modern_pork_goulash_noodles",
+      "method": "pot",
+      "minutes": 110,
+      "modes": ["standard"],
+      "equipment": ["veľký hrniec", "hrniec", "sitko", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "pork", "role": "protein", "candidates": ["pork_shoulder"], "amount_per_adult": "140", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na kocky veľké asi 2,5 cm", "water_ml_per_adult": "300"},
+        {"key": "noodles", "role": "starch", "candidates": ["egg_noodles"], "amount_per_adult": "75", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kúsky"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "caraway", "role": "seasoning", "candidates": ["caraway"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "marjoram", "role": "seasoning", "candidates": ["marjoram"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "paste", "role": "vegetable", "candidates": ["tomato_paste"], "amount_per_adult": "15", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nakrájaj {pork.amount} {pork.name} na kocky veľké asi 2,5 cm, {onion.amount} {onion.name} nadrobno, {pepper.amount} {pepper.name} na malé kúsky a {garlic.amount} {garlic.name} najemno.", "requires": ["pork:raw", "onion:raw", "pepper:raw", "garlic:raw"], "produces": ["pork:cut", "onion:cut", "pepper:cut", "garlic:cut"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu vo veľkom hrnci na strednom ohni 10 minút, kým bude mäkká a zlatistá.", "requires": ["oil:raw", "onion:cut", "velky_hrniec:free"], "produces": ["oil:used", "onion:cooked", "velky_hrniec:occupied"]},
+        {"text": "Pridaj bravčové pliecko do hrnca. Opekaj bravčové pliecko s cibuľou vo veľkom hrnci na strednom ohni 8 minút, kým bude mäso na povrchu zlatisté a uvoľnená šťava sa odparí. Pri väčšej dávke mäso opekaj po častiach.", "requires": ["pork:cut", "onion:cooked", "velky_hrniec:occupied"], "produces": ["pork:browned"]},
+        {"text": "Odstav hrniec z ohňa. Prisyp {paprika.amount} {paprika.name}, {caraway.amount} {caraway.name} a cesnak a premiešaj. Vmiešaj {paste.amount} {paste.name} a prilej {pork.water} vody.", "requires": ["paprika:raw", "caraway:raw", "garlic:cut", "paste:raw", "pork:browned", "velky_hrniec:occupied"], "produces": ["paprika:cooked", "caraway:cooked", "garlic:cooked", "paste:cooked", "pork:liquid"]},
+        {"text": "Priveď bravčové pliecko s omáčkou vo veľkom hrnci na silnom ohni do varu za 5 minút, kým začne bublať. Stíš oheň, prikry hrniec a dus bravčové pliecko na miernom ohni 60 minút, kým mäso zmäkne. Občas premiešaj a podľa potreby podlej trochou vody, aby mäso ostalo ponorené.", "requires": ["pork:liquid", "velky_hrniec:occupied"], "produces": ["pork:tender"]},
+        {"text": "Pridaj papriku a {marjoram.amount} {marjoram.name} do hrnca. Dus papriku s mäsom vo veľkom hrnci na miernom ohni bez pokrievky 15 minút, kým paprika zmäkne a omáčka zhustne a jemne bublá. Dochuť guláš soľou a čiernym korením.", "requires": ["pepper:cut", "marjoram:raw", "pork:tender", "velky_hrniec:occupied"], "produces": ["pepper:cooked", "marjoram:cooked", "pork:cooked"]},
+        {"text": "Uvar {noodles.amount} {noodles.name} v hrnci s osolenou vodou na strednom ohni 6 minút, kým zmäknú, ale zostanú pevné. Sceď vaječné rezance cez sitko.", "requires": ["noodles:raw", "hrniec:free", "sitko:free"], "produces": ["noodles:cooked", "hrniec:free", "sitko:free"]},
+        {"text": "Rozdeľ vaječné rezance na {portions} porcií, polej ich gulášom a podávaj.", "requires": ["noodles:cooked", "pork:cooked", "onion:cooked", "pepper:cooked", "garlic:cooked", "paprika:cooked", "caraway:cooked", "marjoram:cooked", "paste:cooked", "oil:used", "velky_hrniec:occupied"], "produces": ["noodles:served", "pork:served", "onion:served", "pepper:served", "garlic:served", "paprika:served", "caraway:served", "marjoram:served", "paste:served", "oil:served", "velky_hrniec:free"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Guláš a rezance rozdeľ oddelene do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní. Guláš prehrej s lyžicou vody, kým začne bublať, rezance krátko prelej vriacou vodou."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "modern_pork_goulash_noodles",
+    "editorial_lane": "slovak_classic",
+    "core": true,
+    "references": [
+      {"url": "https://dobruchut.aktuality.sk/recept/13237/bravcovy-gulas-s-cestovinami/", "title": "Bravčový guláš s cestovinami | Dobruchut.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/bravcovy-gulas/1253-recept.html", "title": "Bravčový guláš - recept | Varecha.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

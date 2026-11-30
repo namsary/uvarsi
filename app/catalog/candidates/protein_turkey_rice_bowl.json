@@ -1,0 +1,48 @@
+{
+  "recipes": [
+    {
+      "id": "protein_turkey_rice_bowl",
+      "version": 2,
+      "active": true,
+      "name_template": "Morčacia ryžová miska so zeleninou",
+      "family": "protein_turkey_rice_bowl",
+      "method": "pan",
+      "minutes": 40,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["panvica", "hrniec", "miska", "tanier", "strúhadlo", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "turkey", "role": "protein", "candidates": ["turkey_breast"], "amount_per_adult": "150", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na tenké prúžky"},
+        {"key": "rice", "role": "starch", "candidates": ["rice"], "amount_per_adult": "75", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na prúžky"},
+        {"key": "zucchini", "role": "vegetable", "candidates": ["zucchini"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na polkolieska"},
+        {"key": "carrot", "role": "vegetable", "candidates": ["carrot"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "cucumber", "role": "vegetable", "candidates": ["cucumber"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na tenké plátky"},
+        {"key": "soy", "role": "seasoning", "candidates": ["soy_sauce"], "amount_per_adult": "15", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "lemon", "role": "seasoning", "candidates": ["lemon"], "amount_per_adult": "15", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "chives", "role": "seasoning", "candidates": ["chives"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nalej {rice.water} vody do hrnca a pridaj štipku soli. Vsyp {rice.amount} {rice.name} do hrnca a prikry ho. Var ryžu na miernom ohni 15 minút, kým vsiakne vodu a zmäkne. Potom ju nechaj 5 minút prikrytú postáť.", "requires": ["rice:raw", "hrniec:free"], "produces": ["rice:cooked", "hrniec:free"]},
+        {"text": "Nakrájaj {turkey.amount} {turkey.name} {turkey.cut}, {pepper.amount} {pepper.name} {pepper.cut}, {zucchini.amount} {zucchini.name} {zucchini.cut}, {cucumber.amount} {cucumber.name} {cucumber.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {chives.amount} {chives.name} {chives.cut}. Ošúp {carrot.amount} {carrot.name} a nastrúhaj ju nahrubo.", "requires": ["turkey:raw", "pepper:raw", "zucchini:raw", "cucumber:raw", "garlic:raw", "chives:raw", "carrot:raw"], "produces": ["turkey:cut", "pepper:cut", "zucchini:cut", "cucumber:cut", "garlic:cut", "chives:cut", "carrot:grated"]},
+        {"text": "Priprav {lemon.amount} {lemon.name} a vytlač z neho šťavu. Premiešaj v miske {soy.amount} {soy.name}, citrónovú šťavu a cesnak.", "requires": ["lemon:raw", "soy:raw", "garlic:cut"], "produces": ["lemon:sauce", "soy:sauce", "garlic:sauce"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v panvici na silnom ohni 2 minúty, kým sa začne lesknúť. Opekaj morčacie prsia v panvici na silnom ohni 4 minúty, kým budú zlatisté a v strede biele, a vyber ich na tanier. Pri väčšej dávke ich opekaj po častiach.", "requires": ["oil:raw", "turkey:cut", "panvica:free"], "produces": ["oil:used", "turkey:cooked", "panvica:occupied"]},
+        {"text": "Opekaj papriku a cuketu v tej istej panvici na silnom ohni 4 minúty, kým zmäknú, ale ostanú chrumkavé.", "requires": ["pepper:cut", "zucchini:cut", "panvica:occupied"], "produces": ["pepper:cooked", "zucchini:cooked"]},
+        {"text": "Vráť morčacie prsia do panvice a vylej na ne sójovú zmes. Zohrievaj morčacie prsia so zeleninou na strednom ohni 1 minútu, kým sa omáčka zredukuje a mäso sa bude lesknúť.", "requires": ["turkey:cooked", "pepper:cooked", "zucchini:cooked", "lemon:sauce", "soy:sauce", "garlic:sauce", "panvica:occupied"], "produces": ["turkey:glazed", "pepper:glazed", "zucchini:glazed", "lemon:glazed", "soy:glazed", "garlic:glazed", "panvica:free"]},
+        {"text": "Rozdeľ ryžu na {portions} porcií. Navrch polož morčacie prsia so zeleninou, mrkvu a uhorku a podávaj posypané pažítkou.", "requires": ["rice:cooked", "turkey:glazed", "pepper:glazed", "zucchini:glazed", "lemon:glazed", "soy:glazed", "garlic:glazed", "carrot:grated", "cucumber:cut", "chives:cut", "oil:used"], "produces": ["rice:served", "turkey:served", "pepper:served", "zucchini:served", "lemon:served", "soy:served", "garlic:served", "carrot:served", "cucumber:served", "chives:served", "oil:served"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Ryžu s mäsom a zeleninou ulož do plytkých nádob, surovú mrkvu a uhorku zvlášť, a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; ryžu s mäsom prehrej, kým bude horúca, a zeleninu pridaj studenú."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "protein_turkey_rice_bowl",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/morcacie-so-zeleninou/16343-recept.html", "title": "Morčacie so zeleninou - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.toprecepty.cz/recept/75077-kruti-nudlicky-na-zelenine-s-ryzi/", "title": "Krůtí nudličky na zelenině s rýží - Toprecepty.cz", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "recipes": [
+    {
+      "id": "modern_stuffed_potatoes_ham",
+      "version": 2,
+      "active": true,
+      "name_template": "Plnené zemiaky so šunkou a syrom",
+      "family": "modern_stuffed_potatoes_ham",
+      "method": "oven",
+      "minutes": 85,
+      "modes": ["standard"],
+      "equipment": ["plech", "panvica", "miska", "šalátová misa", "nôž", "doska na krájanie", "strúhadlo"],
+      "slots": [
+        {"key": "potato", "role": "starch", "candidates": ["potato"], "amount_per_adult": "320", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "celé"},
+        {"key": "ham", "role": "protein", "candidates": ["ham"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na malé kocky"},
+        {"key": "cheese", "role": "dairy", "candidates": ["hard_cheese"], "amount_per_adult": "30", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "nahrubo nastrúhaný"},
+        {"key": "sour", "role": "dairy", "candidates": ["sour_cream"], "amount_per_adult": "40", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "30", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "chives", "role": "seasoning", "candidates": ["chives"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "5", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "cucumber", "role": "vegetable", "candidates": ["cucumber"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na plátky"},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na mesiačiky"},
+        {"key": "dressing", "role": "fat", "candidates": ["oil"], "amount_per_adult": "5", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "vinegar", "role": "seasoning", "candidates": ["apple_cider_vinegar"], "amount_per_adult": "5", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Predhrej rúru na 200 °C.", "requires": ["plech:free"], "produces": ["plech:ready"]},
+        {"text": "Prepláchni {potato.amount} {potato.name} pod tečúcou vodou a kefkou ich vydrhni. Osuš zemiaky, popichaj ich vidličkou a polož ich na plech. Peč zemiaky na plechu v rúre pri 200 °C 50 minút, kým budú vo vnútri mäkké.", "requires": ["potato:raw", "plech:ready"], "produces": ["potato:baked", "plech:occupied"]},
+        {"text": "Nakrájaj {ham.amount} {ham.name} na malé kocky, {onion.amount} {onion.name} nadrobno a {chives.amount} {chives.name} nadrobno. Nakrájaj {cheese.amount} {cheese.name} na kúsky a nastrúhaj ho nahrubo.", "requires": ["ham:raw", "onion:raw", "chives:raw", "cheese:raw"], "produces": ["ham:cut", "onion:cut", "chives:cut", "cheese:grated"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v panvici na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj cibuľu a varenú šunku v panvici na strednom ohni 4 minúty, kým cibuľa zmäkne a zozlatne.", "requires": ["oil:raw", "onion:cut", "ham:cut", "panvica:free"], "produces": ["oil:used", "onion:cooked", "ham:cooked", "panvica:occupied"]},
+        {"text": "Nechaj zemiaky 5 minút vychladnúť, prekroj ich pozdĺžne na polovice a lyžicou z nich vyber dužinu tak, aby ostal okraj hrubý asi 5 mm. Premiešaj v miske vybratú dužinu, {sour.amount} {sour.name}, cibuľu so šunkou, polovicu syra a pažítku. Plnku dochuť soľou až po ochutnaní, šunka aj syr sú slané, a okoreň ju.", "requires": ["potato:baked", "sour:raw", "onion:cooked", "ham:cooked", "cheese:grated", "chives:cut", "miska:free", "panvica:occupied"], "produces": ["potato:hollowed", "sour:filling", "onion:filling", "ham:filling", "cheese:half", "chives:filling", "miska:occupied", "panvica:free"]},
+        {"text": "Vráť plnku do vydlabaných zemiakov a navrch rozsyp zvyšný tvrdý syr. Peč plnené zemiaky na plechu v rúre pri 200 °C 12 minút, kým sa syr roztopí a bude zlatistý.", "requires": ["potato:hollowed", "sour:filling", "onion:filling", "ham:filling", "chives:filling", "cheese:half", "plech:occupied", "miska:occupied"], "produces": ["potato:stuffed", "sour:baked", "onion:baked", "ham:baked", "chives:baked", "cheese:baked", "miska:free"]},
+        {"text": "Nakrájaj {cucumber.amount} {cucumber.name} na plátky a {tomato.amount} {tomato.name} na mesiačiky. Premiešaj v šalátovej mise uhorku, paradajky, {dressing.amount} {dressing.name}, {vinegar.amount} {vinegar.name} a trochu soli.", "requires": ["cucumber:raw", "tomato:raw", "dressing:raw", "vinegar:raw", "salatova_misa:free"], "produces": ["cucumber:salad", "tomato:salad", "dressing:salad", "vinegar:salad", "salatova_misa:occupied"]},
+        {"text": "Rozdeľ plnené zemiaky na {portions} porcií a podávaj ich so zeleninovým šalátom.", "requires": ["potato:stuffed", "sour:baked", "onion:baked", "ham:baked", "chives:baked", "cheese:baked", "oil:used", "cucumber:salad", "tomato:salad", "dressing:salad", "vinegar:salad", "plech:occupied", "salatova_misa:occupied"], "produces": ["potato:served", "sour:served", "onion:served", "ham:served", "chives:served", "cheese:served", "oil:served", "cucumber:served", "tomato:served", "dressing:served", "vinegar:served", "plech:free", "salatova_misa:free"]}
+      ],
+      "storage": {"refrigerated_days": 2, "instruction": "Plnené zemiaky nechaj vychladnúť najviac 2 hodiny, ulož ich do uzavretej nádoby a odlož do chladničky. Zjedz ich do 2 dní. Prehrej ich v rúre pri 180 °C asi 15 minút, kým budú horúce, šalát priprav čerstvý."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "modern_stuffed_potatoes_ham",
+    "editorial_lane": "modern_family",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/pecene-plnene-zemiaky/19657-recept.html", "title": "Pečené plnené zemiaky - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/16064/plnene-pecene-zemiaky/", "title": "Plnené pečené zemiaky | Dobruchut.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}
