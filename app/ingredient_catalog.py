@@ -682,6 +682,92 @@ INGREDIENT_FORBIDDEN_OFFER_QUALIFIERS = MappingProxyType(
                 ("so",),
             )
         ),
+        # Wave 2, batch 9: a fresh ginger root only; ground, pickled or
+        # candied ginger and ginger drinks are different products.
+        "ginger": frozenset(
+            (
+                ("mletý",),
+                ("mlety",),
+                ("sušený",),
+                ("suseny",),
+                ("nakladaný",),
+                ("nakladany",),
+                ("sushi",),
+                ("kandizovaný",),
+                ("kandizovany",),
+                ("pasta",),
+                ("pyré",),
+                ("pyre",),
+                ("čaj",),
+                ("caj",),
+                ("sirup",),
+                ("nápoj",),
+                ("napoj",),
+            )
+        ),
+        # Plain smooth or crunchy peanut butter; flavoured, protein or
+        # sweetened spreads have a different composition.
+        "peanut_butter": frozenset(
+            (
+                ("s",),
+                ("so",),
+                ("čokoládou",),
+                ("cokoladou",),
+                ("čokoládový",),
+                ("cokoladovy",),
+                ("kakaom",),
+                ("medom",),
+                ("proteínové",),
+                ("proteinove",),
+                ("proteínový",),
+                ("proteinovy",),
+                ("sladené",),
+                ("sladene",),
+            )
+        ),
+        # Wave 2, batch 10: high-protein dishes.
+        # A raw pork tenderloin; other species, smoked, marinated, stuffed
+        # or ready-cooked products are different foods.
+        "pork_tenderloin": frozenset(
+            (
+                ("hovädzia",),
+                ("hovadzia",),
+                ("morčacia",),
+                ("morcacia",),
+                ("kuracia",),
+                ("údená",),
+                ("udena",),
+                ("marinovaná",),
+                ("marinovana",),
+                ("plnená",),
+                ("plnena",),
+                ("pečená",),
+                ("pecena",),
+                ("grilovaná",),
+                ("grilovana",),
+                ("v", "slanine"),
+                ("s",),
+                ("so",),
+            )
+        ),
+        # Liquid pasteurised egg whites; dried powder, meringue or protein
+        # drinks are not a raw egg-white substitute.
+        "egg_white": frozenset(
+            (
+                ("sušené",),
+                ("susene",),
+                ("sušený",),
+                ("suseny",),
+                ("prášok",),
+                ("prasok",),
+                ("prášku",),
+                ("prasku",),
+                ("nápoj",),
+                ("napoj",),
+                ("pena",),
+                ("pusinky",),
+            )
+        ),
     }
 )
 
