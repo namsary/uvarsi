@@ -1,0 +1,48 @@
+{
+  "recipes": [
+    {
+      "id": "veg_buckwheat_mushrooms",
+      "version": 2,
+      "active": true,
+      "name_template": "Pohánka so šampiňónmi a vajcom",
+      "family": "veg_buckwheat_mushrooms",
+      "method": "pot",
+      "minutes": 40,
+      "modes": ["standard", "vegetarian"],
+      "equipment": ["hrniec s pokrievkou", "veľká panvica", "obracačka", "sitko", "nôž", "doska na krájanie", "vareška"],
+      "slots": [
+        {"key": "buckwheat", "role": "starch", "candidates": ["buckwheat"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.55", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "170"},
+        {"key": "mushrooms", "role": "vegetable", "candidates": ["mushrooms"], "amount_per_adult": "200", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na plátky"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "egg", "role": "protein", "candidates": ["egg"], "amount_per_adult": "2", "unit": "piece", "child_factor": "0.5", "required": true, "use": "main", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "butter", "role": "fat", "candidates": ["butter"], "amount_per_adult": "10", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "marjoram", "role": "seasoning", "candidates": ["marjoram"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "pickles", "role": "vegetable", "candidates": ["pickled_cucumber"], "amount_per_adult": "1", "unit": "piece", "child_factor": "0.5", "required": true, "use": "addition", "cut": "na plátky"}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Prepláchni {buckwheat.amount} {buckwheat.name} v sitku pod teplou vodou, kým voda nebude číra.", "requires": ["buckwheat:raw"], "produces": ["buckwheat:rinsed"]},
+        {"text": "Nalej {buckwheat.water} vody do hrnca. Osoľ ju. Priveď vodu v hrnci na strednom ohni do varu, asi za 3 minúty, kým začne bublať. Vsyp pohánku do hrnca. Prikry ho a var pohánku na miernom ohni 12 minút, kým vsiakne všetka voda a zrnká zmäknú. Odstav ju a nechaj 10 minút dôjsť pod pokrievkou.", "requires": ["buckwheat:rinsed"], "produces": ["buckwheat:cooked"]},
+        {"text": "Nakrájaj {mushrooms.amount} {mushrooms.name} {mushrooms.cut}, {onion.amount} {onion.name} {onion.cut}, {parsley.amount} {parsley.name} {parsley.cut} a {pickles.amount} {pickles.name} {pickles.cut}.", "requires": ["mushrooms:raw", "onion:raw", "parsley:raw", "pickles:raw"], "produces": ["mushrooms:cut", "onion:cut", "parsley:cut", "pickles:cut"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu vo veľkej panvici na strednom ohni 4 minúty, kým zmäkne a bude dosklovita.", "requires": ["oil:raw", "onion:cut"], "produces": ["oil:used", "onion:cooked"]},
+        {"text": "Pridaj šampiňóny do panvice. Opekaj šampiňóny s cibuľou vo veľkej panvici na strednom ohni 8 minút, kým pustia šťavu, tá sa odparí a huby budú zlatisté. Mrazené šampiňóny nerozmrazuj, daj ich do panvice rovno z mrazničky a opekaj ich o 4 minúty dlhšie, kým sa voda odparí.", "requires": ["mushrooms:cut", "onion:cooked"], "produces": ["mushrooms:cooked"]},
+        {"text": "Pridaj šampiňóny a {marjoram.amount} {marjoram.name} do hrnca. Premiešaj ich s pohánkou aj s cibuľou z panvice a dochuť soľou a čiernym korením.", "requires": ["mushrooms:cooked", "marjoram:raw", "buckwheat:cooked", "onion:cooked", "oil:used"], "produces": ["mushrooms:mixed", "marjoram:mixed", "buckwheat:mixed", "onion:mixed", "oil:mixed"]},
+        {"text": "Rozohrej {butter.amount} {butter.name} v tej istej panvici na miernom ohni 1 minútu, kým sa roztopí a začne bublať.", "requires": ["butter:raw"], "produces": ["butter:used"]},
+        {"text": "Opekaj {egg.amount} {egg.name} ako volské oká v panvici na miernom ohni 4 minúty, kým bielok stuhne a žĺtok zostane mäkký. Vajcia rozbíjaj priamo do rozpáleného masla, jemne ich osoľ a pri väčšom počte ich opekaj po dávkach.", "requires": ["egg:raw", "butter:used"], "produces": ["egg:fried"]},
+        {"text": "Podávaj pohánku so šampiňónmi s volskými okami navrchu, petržlenovou vňaťou a sterilizovanými uhorkami a rozdeľ jedlo na {portions} porcií.", "requires": ["buckwheat:mixed", "mushrooms:mixed", "marjoram:mixed", "onion:mixed", "oil:mixed", "egg:fried", "butter:used", "parsley:cut", "pickles:cut"], "produces": ["buckwheat:served", "mushrooms:served", "marjoram:served", "onion:served", "oil:served", "egg:served", "butter:served", "parsley:served", "pickles:served"]}
+      ],
+      "storage": {"refrigerated_days": 2, "instruction": "Pohánku so šampiňónmi ulož do plytkej nádoby a najneskôr do 2 hodín ju odlož do chladničky. Zjedz ju do 2 dní, prehrej s lyžicou vody a volské oká opeč vždy čerstvé tesne pred podávaním."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "veg_buckwheat_mushrooms",
+    "editorial_lane": "slovak_classic",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/pohanka-so-sampinonmi-a-mini-mozzarellou/52824-recept.html", "title": "Pohánka so šampiňónmi a mini mozzarellou - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.toprecepty.cz/recept/45380-pikantni-pohanka-s-houbami/", "title": "Pikantní pohanka s houbami - Toprecepty.cz", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

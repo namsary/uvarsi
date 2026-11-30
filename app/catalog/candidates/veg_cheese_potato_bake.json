@@ -1,0 +1,48 @@
+{
+  "recipes": [
+    {
+      "id": "veg_cheese_potato_bake",
+      "version": 2,
+      "active": true,
+      "name_template": "Zapekané zemiaky so syrom a brokolicou",
+      "family": "veg_cheese_potato_bake",
+      "method": "oven",
+      "minutes": 65,
+      "modes": ["standard", "vegetarian"],
+      "equipment": ["rúra", "pekáč", "hrniec", "sitko", "miska", "metlička", "nôž", "doska na krájanie", "strúhadlo"],
+      "slots": [
+        {"key": "potato", "role": "starch", "candidates": ["potato"], "amount_per_adult": "300", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na plátky hrubé pol centimetra"},
+        {"key": "broccoli", "role": "vegetable", "candidates": ["broccoli"], "amount_per_adult": "150", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na malé ružičky"},
+        {"key": "cheese", "role": "dairy", "candidates": ["hard_cheese"], "amount_per_adult": "45", "unit": "g", "child_factor": "0.5", "required": true, "use": "main", "cut": "nahrubo nastrúhaný"},
+        {"key": "egg", "role": "protein", "candidates": ["egg"], "amount_per_adult": "1", "unit": "piece", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "cream", "role": "dairy", "candidates": ["cream"], "amount_per_adult": "70", "unit": "ml", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "milk", "role": "dairy", "candidates": ["milk"], "amount_per_adult": "50", "unit": "ml", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "marjoram", "role": "seasoning", "candidates": ["marjoram"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "butter", "role": "fat", "candidates": ["butter"], "amount_per_adult": "6", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Predhrej rúru na 190 °C.", "requires": ["rura:free"], "produces": ["rura:hot"]},
+        {"text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich {potato.cut}. Rozober {broccoli.amount} {broccoli.name} {broccoli.cut}. Nakrájaj {garlic.amount} {garlic.name} {garlic.cut} a nastrúhaj {cheese.amount} {cheese.name} nahrubo.", "requires": ["potato:raw", "broccoli:raw", "garlic:raw", "cheese:raw"], "produces": ["potato:cut", "broccoli:cut", "garlic:cut", "cheese:grated"]},
+        {"text": "Vlož zemiaky do hrnca. Dolej studenú vodu tak, aby boli ponorené, a vodu osoľ.", "requires": ["potato:cut"], "produces": ["potato:pot"]},
+        {"text": "Var zemiaky v hrnci na strednom ohni 6 minút od začiatku varu, kým začnú mäknúť, ale ešte držia tvar. Pridaj brokolicu do hrnca. Var brokolicu so zemiakmi ešte 3 minúty, kým brokolica zjasne a trochu zmäkne. Mrazenú brokolicu nerozmrazuj a var ju o 2 minúty dlhšie. Potom zeleninu sceď cez sitko.", "requires": ["potato:pot", "broccoli:cut"], "produces": ["potato:parcooked", "broccoli:parcooked"]},
+        {"text": "Rozlož {butter.amount} {butter.name} v malých kúskoch po dne pekáča a rozotri ho, aby sa zemiaky neprilepili.", "requires": ["butter:raw"], "produces": ["butter:greased"]},
+        {"text": "Rozšľahaj v miske {egg.amount} {egg.name}, {cream.amount} {cream.name}, {milk.amount} {milk.name}, cesnak a {marjoram.amount} {marjoram.name}. Zmes okoreň a mierne osoľ, syr je slaný.", "requires": ["egg:raw", "cream:raw", "milk:raw", "garlic:cut", "marjoram:raw"], "produces": ["egg:mixed", "cream:mixed", "milk:mixed", "garlic:mixed", "marjoram:mixed"]},
+        {"text": "Rozlož zemiaky s brokolicou do pekáča a polej ich vajcovou zmesou so smotanou. Rozlož tvrdý syr po povrchu.", "requires": ["potato:parcooked", "broccoli:parcooked", "butter:greased", "egg:mixed", "cream:mixed", "milk:mixed", "garlic:mixed", "marjoram:mixed", "cheese:grated"], "produces": ["potato:layered", "broccoli:layered", "butter:layered", "egg:layered", "cream:layered", "milk:layered", "garlic:layered", "marjoram:layered", "cheese:layered"]},
+        {"text": "Peč zemiaky s brokolicou v pekáči pri 190 °C 30 minút, kým vajcová zmes stuhne, zemiaky zmäknú a syr bude zlatistý.", "requires": ["potato:layered", "cheese:layered", "rura:hot"], "produces": ["potato:baked", "cheese:baked"]},
+        {"text": "Nechaj zapekané zemiaky 5 minút odpočívať a rozdeľ ich na {portions} porcií.", "requires": ["potato:baked", "cheese:baked", "broccoli:layered", "butter:layered", "egg:layered", "cream:layered", "milk:layered", "garlic:layered", "marjoram:layered"], "produces": ["potato:served", "cheese:served", "broccoli:served", "butter:served", "egg:served", "cream:served", "milk:served", "garlic:served", "marjoram:served"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Vychladnuté zapekané zemiaky rozdeľ do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní a porciu prehrej prikrytú, kým bude celá horúca."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "veg_cheese_potato_bake",
+    "editorial_lane": "modern_family",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/zapekana-brokolica-so-zemiakmi-a-syrom-fotorecept/14888-recept.html", "title": "Zapekaná brokolica so zemiakmi a syrom (fotorecept) - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.toprecepty.cz/recept/36370-zapecene-brambory-s-brokolici-a-syrem/", "title": "Zapečené brambory s brokolicí a sýrem - Toprecepty.cz", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

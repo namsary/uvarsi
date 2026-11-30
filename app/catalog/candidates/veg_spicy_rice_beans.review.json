@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "531bdbb35afce6698ed680fbf116da07d3aa49cee14bc7b03f4631f2ed840bb8",
+  "promoted_to": "05-vegan.json",
+  "recipe_ids": [
+    "veg_spicy_rice_beans"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

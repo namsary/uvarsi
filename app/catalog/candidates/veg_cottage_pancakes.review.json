@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "3f64d0d8369b9c0594cebc213aa5a59a479fb3fd95840edac58571dfb46b576f",
+  "promoted_to": "04-vegetarian.json",
+  "recipe_ids": [
+    "veg_cottage_pancakes"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "4d58f5e493e812c7ab2ce19b80f03290daa1122f628727ad1ba47b055e9eb23a",
+  "promoted_to": "04-vegetarian.json",
+  "recipe_ids": [
+    "veg_bean_burger"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

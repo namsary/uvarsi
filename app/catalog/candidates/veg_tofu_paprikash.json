@@ -1,0 +1,50 @@
+{
+  "recipes": [
+    {
+      "id": "veg_tofu_paprikash",
+      "version": 2,
+      "active": true,
+      "name_template": "Tofu paprikáš s cestovinami",
+      "family": "veg_tofu_paprikash",
+      "method": "pot",
+      "minutes": 45,
+      "modes": ["standard", "vegetarian", "vegan"],
+      "equipment": ["veľká panvica", "hrniec", "veľký hrniec", "sitko", "papierová utierka", "miska", "nôž", "doska na krájanie", "vareška"],
+      "slots": [
+        {"key": "tofu", "role": "protein", "candidates": ["tofu"], "amount_per_adult": "150", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na dvojcentimetrové kocky"},
+        {"key": "pasta", "role": "starch", "candidates": ["pasta"], "amount_per_adult": "85", "unit": "g", "child_factor": "0.55", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "50"},
+        {"key": "soy", "role": "seasoning", "candidates": ["soy_sauce"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na prúžky"},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "120", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "6", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "flour", "role": "starch", "candidates": ["wheat_flour"], "amount_per_adult": "8", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null, "water_ml_per_adult": "180"},
+        {"key": "marjoram", "role": "seasoning", "candidates": ["marjoram"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil_tofu", "role": "fat", "candidates": ["oil"], "amount_per_adult": "8", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "8", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Osuš {tofu.amount} {tofu.name} papierovou utierkou a nakrájaj ho {tofu.cut}. Vlej {soy.amount} {soy.name} do misky. Vlož tofu do misky, opatrne ho premiešaj a nechaj 10 minút odstáť.", "requires": ["tofu:raw", "soy:raw"], "produces": ["tofu:marinated", "soy:used"]},
+        {"text": "Nakrájaj {onion.amount} {onion.name} {onion.cut}, {pepper.amount} {pepper.name} {pepper.cut} a {tomato.amount} {tomato.name} {tomato.cut}.", "requires": ["onion:raw", "pepper:raw", "tomato:raw"], "produces": ["onion:cut", "pepper:cut", "tomato:cut"]},
+        {"text": "Rozohrej {oil_tofu.amount} {oil_tofu.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj tofu vo veľkej panvici na strednom ohni 8 minút za občasného obracania, kým bude zo všetkých strán zlatisté. Pri väčšej dávke opekaj tofu po častiach a vyber ho na tanier.", "requires": ["oil_tofu:raw", "tofu:marinated"], "produces": ["oil_tofu:used", "tofu:browned"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu vo veľkom hrnci na strednom ohni 6 minút, kým bude dosklovita a začne zlatnúť. Pridaj papriku do hrnca. Opekaj papriku s cibuľou 3 minúty, kým začne mäknúť.", "requires": ["oil:raw", "onion:cut", "pepper:cut"], "produces": ["oil:used", "onion:cooked", "pepper:cooked"]},
+        {"text": "Odstav hrniec z ohňa. Vmiešaj {paprika.amount} {paprika.name} a {flour.amount} {flour.name}, aby paprika nezhorkla a múka obalila zeleninu.", "requires": ["paprika:raw", "flour:raw", "pepper:cooked"], "produces": ["paprika:cooked", "flour:cooked"]},
+        {"text": "Pridaj paradajky do hrnca a prilej {flour.water} vody. Za stáleho miešania var omáčku vo veľkom hrnci na miernom ohni 10 minút, kým paradajky zmäknú a omáčka zhustne a začne jemne bublať.", "requires": ["tomato:cut", "flour:cooked", "paprika:cooked"], "produces": ["tomato:sauce", "flour:sauce"]},
+        {"text": "Vmiešaj tofu a {marjoram.amount} {marjoram.name} do hrnca. Var tofu v omáčke vo veľkom hrnci na miernom ohni 5 minút, kým bude prehriate a omáčka jemne bublá. Dochuť soľou a čiernym korením.", "requires": ["tofu:browned", "marjoram:raw", "tomato:sauce"], "produces": ["tofu:cooked", "marjoram:cooked", "tomato:finished"]},
+        {"text": "Uvar {pasta.amount} {pasta.name} v hrnci s osolenou vodou na strednom ohni asi 9 minút, kým budú mäkké, ale stále pevné. Odober z hrnca {pasta.water} vody a potom cestoviny sceď cez sitko.", "requires": ["pasta:raw"], "produces": ["pasta:cooked"]},
+        {"text": "Rozdeľ cestoviny na {portions} porcií. Ak je omáčka hustá, prilievaj do nej po troškách odloženú vodu z cestovín, kým bude krémová. Polej cestoviny tofu paprikášom a podávaj.", "requires": ["pasta:cooked", "tofu:cooked", "marjoram:cooked", "tomato:finished", "flour:sauce", "paprika:cooked", "pepper:cooked", "onion:cooked", "oil:used", "oil_tofu:used", "soy:used"], "produces": ["pasta:served", "tofu:served", "marjoram:served", "tomato:served", "flour:served", "paprika:served", "pepper:served", "onion:served", "oil:served", "oil_tofu:served", "soy:served"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Paprikáš a cestoviny ulož oddelene do plytkých nádob a do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní; paprikáš prehrej s lyžicou vody, kým bude celý horúci."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "veg_tofu_paprikash",
+    "editorial_lane": "plant_based",
+    "core": true,
+    "references": [
+      {"url": "https://www.toprecepty.cz/recept/10080-tofu-paprikas/", "title": "Tofu paprikáš - Toprecepty.cz", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/tofu-paprikas-s-ryzou/18038-recept.html", "title": "Tofu paprikáš s ryžou - recept | Varecha.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

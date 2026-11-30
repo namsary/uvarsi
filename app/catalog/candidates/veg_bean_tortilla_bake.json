@@ -1,0 +1,55 @@
+{
+  "recipes": [
+    {
+      "id": "veg_bean_tortilla_bake",
+      "version": 2,
+      "active": true,
+      "name_template": "Zapekané fazuľové tortilly",
+      "family": "veg_bean_tortilla_bake",
+      "method": "oven",
+      "minutes": 50,
+      "modes": ["standard", "vegetarian"],
+      "equipment": ["rúra", "pekáč", "hrniec", "sitko", "misa", "nôž", "doska na krájanie", "strúhadlo", "vareška"],
+      "slots": [
+        {"key": "tortilla", "role": "starch", "candidates": ["tortilla"], "amount_per_adult": "2", "unit": "piece", "child_factor": "0.5", "required": true, "use": "main", "cut": null},
+        {"key": "beans", "role": "protein", "candidates": ["beans_canned"], "amount_per_adult": "160", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "corn", "role": "vegetable", "candidates": ["sweet_corn"], "amount_per_adult": "50", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "50", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "150", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "nadrobno", "water_ml_per_adult": "60"},
+        {"key": "paste", "role": "vegetable", "candidates": ["tomato_paste"], "amount_per_adult": "15", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "2", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "cumin", "role": "seasoning", "candidates": ["cumin"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "chili", "role": "seasoning", "candidates": ["chili_powder"], "amount_per_adult": "0.3", "unit": "g", "child_factor": "0.3", "required": true, "use": "addition", "cut": null},
+        {"key": "cheese", "role": "dairy", "candidates": ["hard_cheese"], "amount_per_adult": "35", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nahrubo nastrúhaný"},
+        {"key": "sour", "role": "dairy", "candidates": ["sour_cream"], "amount_per_adult": "30", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "8", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Predhrej rúru na 200 °C.", "requires": ["rura:free"], "produces": ["rura:hot"]},
+        {"text": "Sceď {beans.amount} {beans.name} a {corn.amount} {corn.name} cez sitko, prepláchni ich studenou vodou a nechaj odkvapkať.", "requires": ["beans:raw", "corn:raw"], "produces": ["beans:drained", "corn:drained"]},
+        {"text": "Nakrájaj {onion.amount} {onion.name} {onion.cut}, {pepper.amount} {pepper.name} {pepper.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {tomato.amount} {tomato.name} {tomato.cut}. Nastrúhaj {cheese.amount} {cheese.name} nahrubo.", "requires": ["onion:raw", "pepper:raw", "garlic:raw", "tomato:raw", "cheese:raw"], "produces": ["onion:cut", "pepper:cut", "garlic:cut", "tomato:cut", "cheese:grated"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} v hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu s paprikou v hrnci na strednom ohni 5 minút, kým zmäknú. Pridaj cesnak do hrnca.", "requires": ["oil:raw", "onion:cut", "pepper:cut", "garlic:cut"], "produces": ["oil:used", "onion:cooked", "pepper:cooked", "garlic:cooked"]},
+        {"text": "Odstav hrniec z ohňa. Vmiešaj {paprika.amount} {paprika.name}, {cumin.amount} {cumin.name} a {chili.amount} {chili.name}, aby korenie nezhorklo.", "requires": ["paprika:raw", "cumin:raw", "chili:raw", "onion:cooked"], "produces": ["paprika:cooked", "cumin:cooked", "chili:cooked"]},
+        {"text": "Pridaj červenú fazuľu a kukuricu do hrnca. Rozdrv vareškou asi tretinu fazule, aby plnka držala pohromade, osoľ ju a preber do misy.", "requires": ["beans:drained", "corn:drained", "paprika:cooked", "pepper:cooked"], "produces": ["beans:filling", "corn:filling"]},
+        {"text": "Vmiešaj {paste.amount} {paste.name} do hrnca, pridaj paradajky a prilej {tomato.water} vody. Var paradajky v hrnci na miernom ohni 6 minút, kým zmäknú a omáčka začne jemne bublať. Osoľ ju.", "requires": ["paste:raw", "tomato:cut"], "produces": ["paste:sauce", "tomato:sauce"]},
+        {"text": "Rozdeľ plnku na toľko dielov, koľko máš tortíl. Rozlož na dosku prvú {tortilla.amount} {tortilla.name}, doprostred daj jeden diel plnky a pevne ju zroluj. Rovnako naplň ostatné tortilly a ulož ich do pekáča tesne vedľa seba spojom nadol.", "requires": ["tortilla:raw", "beans:filling", "corn:filling"], "produces": ["tortilla:filled", "beans:filled", "corn:filled"]},
+        {"text": "Rozlož paradajky s omáčkou po tortillách. Rozlož tvrdý syr po povrchu.", "requires": ["tomato:sauce", "paste:sauce", "cheese:grated", "tortilla:filled"], "produces": ["tomato:dish", "paste:dish", "cheese:dish", "tortilla:dish"]},
+        {"text": "Peč tortilly v pekáči pri 200 °C 20 minút, kým omáčka na okrajoch bublá a syr bude zlatistý.", "requires": ["tortilla:dish", "cheese:dish", "rura:hot"], "produces": ["tortilla:baked", "cheese:baked"]},
+        {"text": "Rozdeľ zapekané tortilly na {portions} porcií a na každú porciu daj {sour.amount} {sour.name}. Podávaj ich horúce.", "requires": ["tortilla:baked", "cheese:baked", "sour:raw", "tomato:dish", "paste:dish", "beans:filled", "corn:filled", "onion:cooked", "pepper:cooked", "garlic:cooked", "paprika:cooked", "cumin:cooked", "chili:cooked", "oil:used"], "produces": ["tortilla:served", "cheese:served", "sour:served", "tomato:served", "paste:served", "beans:served", "corn:served", "onion:served", "pepper:served", "garlic:served", "paprika:served", "cumin:served", "chili:served", "oil:served"]}
+      ],
+      "storage": {"refrigerated_days": 2, "instruction": "Vychladnuté tortilly ulož do plytkých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 2 dní, prehrej ich prikryté v rúre a kyslú smotanu pridaj až na tanier."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "veg_bean_tortilla_bake",
+    "editorial_lane": "plant_based",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/chilli-zapekana-tortilla-fotorecept/71436-recept.html", "title": "Chilli zapekaná tortilla (fotorecept) - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.apetitonline.cz/recept/zapecene-mexicke-tortilly", "title": "Zapečené mexické tortilly | Apetit Online", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

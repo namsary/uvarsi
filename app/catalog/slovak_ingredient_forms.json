@@ -119,6 +119,8 @@
     "olives": {"genitive": "olív", "instrumental": "olivami"},
     "smoked_mackerel": {"genitive": "údenej makrely", "instrumental": "údenou makrelou"},
     "turkey_thigh": {"genitive": "morčacieho stehna", "instrumental": "morčacím stehnom"},
-    "rice_noodles": {"genitive": "ryžových rezancov", "instrumental": "ryžovými rezancami"}
+    "rice_noodles": {"genitive": "ryžových rezancov", "instrumental": "ryžovými rezancami"},
+    "eggplant": {"genitive": "baklažánu", "instrumental": "baklažánom"},
+    "buckwheat": {"genitive": "pohánky", "instrumental": "pohánkou"}
   }
 }

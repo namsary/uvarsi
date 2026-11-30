@@ -641,6 +641,47 @@ INGREDIENT_FORBIDDEN_OFFER_QUALIFIERS = MappingProxyType(
                 ("so",),
             )
         ),
+        # Wave 2, batch 8: a fresh raw eggplant; grilled, pickled or
+        # oil-packed eggplant and spreads are prepared foods.
+        "eggplant": frozenset(
+            (
+                ("grilovaný",),
+                ("grilovany",),
+                ("pečený",),
+                ("peceny",),
+                ("nakladaný",),
+                ("nakladany",),
+                ("v",),
+                ("oleji",),
+                ("nátierka",),
+                ("natierka",),
+                ("pasta",),
+                ("plátky",),
+                ("platky",),
+            )
+        ),
+        # Wave 2, batch 8: plain hulled buckwheat groats for cooking; flakes,
+        # flour, pasta, instant porridge and snacks are different products.
+        "buckwheat": frozenset(
+            (
+                ("vločky",),
+                ("vlocky",),
+                ("múka",),
+                ("muka",),
+                ("cestoviny",),
+                ("rezance",),
+                ("instantná",),
+                ("instantna",),
+                ("kaša",),
+                ("kasa",),
+                ("chlebíky",),
+                ("chlebiky",),
+                ("burizony",),
+                ("puffed",),
+                ("s",),
+                ("so",),
+            )
+        ),
     }
 )
 

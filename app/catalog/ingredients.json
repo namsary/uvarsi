@@ -2058,6 +2058,40 @@
         "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 169742, Rice noodles, dry; https://fdc.nal.usda.gov/download-datasets/",
         "verified_on": "2026-11-26"
       }
+    },
+    {
+      "id": "eggplant",
+      "name": "baklažán",
+      "synonyms": ["baklažány", "fialový baklažán", "baklažán fialový"],
+      "category": "zelenina",
+      "roles": ["vegetable"],
+      "diet_tags": ["vegetarian", "vegan"],
+      "allergens": [],
+      "edible_ratio": "0.9",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "25", "protein_g": "0.98", "fat_g": "0.18", "carbs_g": "5.88",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 169228, Eggplant, raw; 90% edible yield after the stem and calyx are trimmed, peel kept; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
+    },
+    {
+      "id": "buckwheat",
+      "name": "lúpaná pohánka",
+      "synonyms": ["pohánka", "pohánka lúpaná", "celá pohánka", "pohánka celá", "pohánka celozrnná"],
+      "category": "obilniny",
+      "roles": ["starch"],
+      "diet_tags": ["vegetarian", "vegan"],
+      "allergens": [],
+      "edible_ratio": "1",
+      "grams_per_piece": null,
+      "density_g_per_ml": null,
+      "nutrition": {
+        "kcal": "343", "protein_g": "13.25", "fat_g": "3.4", "carbs_g": "71.5",
+        "source": "USDA FoodData Central SR Legacy (April 2018), FDC ID 170286, Buckwheat; dry whole hulled groats as sold for cooking; https://fdc.nal.usda.gov/download-datasets/",
+        "verified_on": "2026-11-26"
+      }
     }
   ]
 }

@@ -1,0 +1,51 @@
+{
+  "recipes": [
+    {
+      "id": "veg_mushroom_goulash",
+      "version": 2,
+      "active": true,
+      "name_template": "Hubový guláš s chlebom",
+      "family": "veg_mushroom_goulash",
+      "method": "pot",
+      "minutes": 50,
+      "modes": ["standard", "vegetarian", "vegan"],
+      "equipment": ["veľký hrniec s pokrievkou", "nôž", "doska na krájanie", "vareška"],
+      "slots": [
+        {"key": "mushrooms", "role": "vegetable", "candidates": ["mushrooms"], "amount_per_adult": "300", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na štvrtiny"},
+        {"key": "potato", "role": "starch", "candidates": ["potato"], "amount_per_adult": "200", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na dvojcentimetrové kocky", "water_ml_per_adult": "350"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "pepper", "role": "vegetable", "candidates": ["bell_pepper"], "amount_per_adult": "60", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na kocky"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "paste", "role": "vegetable", "candidates": ["tomato_paste"], "amount_per_adult": "15", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "caraway", "role": "seasoning", "candidates": ["caraway"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "marjoram", "role": "seasoning", "candidates": ["marjoram"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "flour", "role": "starch", "candidates": ["wheat_flour"], "amount_per_adult": "8", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "15", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "bread", "role": "starch", "candidates": ["bread"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nakrájaj {mushrooms.amount} {mushrooms.name} {mushrooms.cut}, {potato.amount} {potato.name} {potato.cut}, {onion.amount} {onion.name} {onion.cut}, {pepper.amount} {pepper.name} {pepper.cut} a {garlic.amount} {garlic.name} {garlic.cut}.", "requires": ["mushrooms:raw", "potato:raw", "onion:raw", "pepper:raw", "garlic:raw"], "produces": ["mushrooms:cut", "potato:cut", "onion:cut", "pepper:cut", "garlic:cut"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu vo veľkom hrnci na strednom ohni 8 minút, kým bude zlatistá.", "requires": ["oil:raw", "onion:cut"], "produces": ["oil:used", "onion:cooked"]},
+        {"text": "Pridaj šampiňóny a papriku do hrnca. Opekaj šampiňóny s cibuľou vo veľkom hrnci na strednom ohni 8 minút, kým pustia šťavu, tá sa takmer celá odparí a huby budú zlatisté. Mrazené šampiňóny nerozmrazuj, daj ich do hrnca rovno z mrazničky a opekaj ich o 4 minúty dlhšie, kým sa voda odparí.", "requires": ["mushrooms:cut", "pepper:cut", "onion:cooked"], "produces": ["mushrooms:cooked", "pepper:cooked"]},
+        {"text": "Pridaj cesnak a {caraway.amount} {caraway.name} do hrnca. Opekaj cesnak s hubami v hrnci na strednom ohni ešte 30 sekúnd, kým zavonia a huby budú zlatisté.", "requires": ["garlic:cut", "caraway:raw", "mushrooms:cooked"], "produces": ["garlic:cooked", "caraway:cooked"]},
+        {"text": "Odstav hrniec z ohňa. Vmiešaj {paprika.amount} {paprika.name}, {flour.amount} {flour.name} a {paste.amount} {paste.name}, aby paprika nezhorkla a múka obalila huby.", "requires": ["paprika:raw", "flour:raw", "paste:raw", "garlic:cooked"], "produces": ["paprika:cooked", "flour:cooked", "paste:cooked"]},
+        {"text": "Pridaj zemiaky do hrnca a prilej {potato.water} vody. Za stáleho miešania priveď guláš na strednom ohni do varu, asi 3 minúty, kým začne bublať a zhustne. Osoľ, prikry a var zemiaky s hubami vo veľkom hrnci na miernom ohni 20 minút, kým zemiaky zmäknú.", "requires": ["potato:cut", "paprika:cooked", "flour:cooked", "paste:cooked"], "produces": ["potato:cooked"]},
+        {"text": "Vmiešaj {marjoram.amount} {marjoram.name}. Var zemiaky s hubami vo veľkom hrnci na miernom ohni ešte 2 minúty, kým guláš jemne bublá. Dochuť ho soľou a čiernym korením.", "requires": ["marjoram:raw", "potato:cooked"], "produces": ["marjoram:cooked", "potato:finished"]},
+        {"text": "Nakrájaj {bread.amount} {bread.name} na krajce.", "requires": ["bread:raw"], "produces": ["bread:cut"]},
+        {"text": "Podávaj hubový guláš horúci s chlebom a rozdeľ ho na {portions} porcií.", "requires": ["potato:finished", "mushrooms:cooked", "pepper:cooked", "onion:cooked", "garlic:cooked", "caraway:cooked", "paprika:cooked", "flour:cooked", "paste:cooked", "marjoram:cooked", "oil:used", "bread:cut"], "produces": ["potato:served", "mushrooms:served", "pepper:served", "onion:served", "garlic:served", "caraway:served", "paprika:served", "flour:served", "paste:served", "marjoram:served", "oil:served", "bread:served"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Vychladnutý guláš rozdeľ do plytkých nádob a do 2 hodín ho odlož do chladničky. Zjedz ho do 3 dní, prehrej ho s trochou vody, kým bude celý horúci, a chlieb krájaj čerstvý."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "veg_mushroom_goulash",
+    "editorial_lane": "plant_based",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/hubovy-gulas/33354-recept.html", "title": "Hubový guláš - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.toprecepty.cz/recept/13970-jednoduchy-houbovy-gulas/", "title": "Jednoduchý houbový guláš - Toprecepty.cz", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

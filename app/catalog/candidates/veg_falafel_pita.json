@@ -1,0 +1,53 @@
+{
+  "recipes": [
+    {
+      "id": "veg_falafel_pita",
+      "version": 2,
+      "active": true,
+      "name_template": "Domáci falafel v pite",
+      "family": "veg_falafel_pita",
+      "method": "pan",
+      "minutes": 60,
+      "modes": ["standard", "vegetarian", "vegan"],
+      "equipment": ["veľká panvica", "obracačka", "mixér", "sitko", "kuchynská utierka", "papierová utierka", "misa", "miska", "vidlička", "nôž", "doska na krájanie"],
+      "slots": [
+        {"key": "chickpeas", "role": "protein", "candidates": ["chickpeas_canned"], "amount_per_adult": "240", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "40", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nahrubo"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nahrubo"},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "8", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nahrubo"},
+        {"key": "cumin", "role": "seasoning", "candidates": ["cumin"], "amount_per_adult": "2", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "flour", "role": "starch", "candidates": ["wheat_flour"], "amount_per_adult": "25", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "20", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "pita", "role": "starch", "candidates": ["pita"], "amount_per_adult": "1", "unit": "piece", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na kocky"},
+        {"key": "cucumber", "role": "vegetable", "candidates": ["cucumber"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na kocky"},
+        {"key": "lettuce", "role": "vegetable", "candidates": ["lettuce"], "amount_per_adult": "30", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na prúžky"},
+        {"key": "lemon", "role": "seasoning", "candidates": ["lemon"], "amount_per_adult": "0.25", "unit": "piece", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "dressing", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Sceď {chickpeas.amount} {chickpeas.name} cez sitko, prepláchni ho studenou vodou a dôkladne ho osuš na kuchynskej utierke.", "requires": ["chickpeas:raw"], "produces": ["chickpeas:drained"]},
+        {"text": "Nakrájaj {onion.amount} {onion.name} {onion.cut}, {garlic.amount} {garlic.name} {garlic.cut} a {parsley.amount} {parsley.name} {parsley.cut}. Odober do misky štvrtinu cíceru na nátierku.", "requires": ["onion:raw", "garlic:raw", "parsley:raw", "chickpeas:drained"], "produces": ["onion:cut", "garlic:cut", "parsley:cut", "chickpeas:divided"]},
+        {"text": "Rozmixuj v mixéri cibuľu, cesnak, petržlenovú vňať, {cumin.amount} {cumin.name} a zvyšný cícer so soľou a čiernym korením na hrubú zmes. Mixuj krátko, aby ostali drobné kúsky.", "requires": ["chickpeas:divided", "onion:cut", "garlic:cut", "parsley:cut", "cumin:raw"], "produces": ["chickpeas:blended", "onion:blended", "garlic:blended", "parsley:blended", "cumin:blended"]},
+        {"text": "Vmiešaj {flour.amount} {flour.name}. Nechaj zmes 30 minút stuhnúť v chladničke, aby sa pri opekaní nerozpadávala.", "requires": ["flour:raw", "chickpeas:blended"], "produces": ["flour:mixed", "chickpeas:chilled"]},
+        {"text": "Nakrájaj {tomato.amount} {tomato.name} {tomato.cut}, {cucumber.amount} {cucumber.name} {cucumber.cut} a {lettuce.amount} {lettuce.name} {lettuce.cut}.", "requires": ["tomato:raw", "cucumber:raw", "lettuce:raw"], "produces": ["tomato:cut", "cucumber:cut", "lettuce:cut"]},
+        {"text": "Priprav {lemon.amount} {lemon.name}: vytlač z neho šťavu. Rozdrv odložený cícer vidličkou v miske, primiešaj {dressing.amount} {dressing.name}, polovicu citrónovej šťavy a štipku soli a vymiešaj hustú nátierku. Ak je príliš hustá, prilievaj po lyžiciach studenú vodu, kým bude krémová. Zvyšnou citrónovou šťavou pokvapkaj zeleninu.", "requires": ["chickpeas:chilled", "dressing:raw", "lemon:raw", "tomato:cut", "cucumber:cut", "lettuce:cut"], "produces": ["chickpeas:spread", "dressing:spread", "lemon:used", "tomato:dressed", "cucumber:dressed", "lettuce:dressed"]},
+        {"text": "Rozdeľ cícerovú zmes vlhkými rukami na guľky veľkosti vlašského orecha, štyri až päť na každú porciu, a zľahka ich stlač na placky hrubé 1,5 centimetra.", "requires": ["chickpeas:spread", "flour:mixed"], "produces": ["chickpeas:shaped", "flour:shaped"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Olej má byť v panvici aspoň pol centimetra, podľa potreby ho dolievaj z fľaše. Opekaj placky z cíceru po dávkach 3 minúty z každej strany, kým budú chrumkavé a zlatisté, a vyber ich na papierovú utierku.", "requires": ["oil:raw", "chickpeas:shaped"], "produces": ["oil:used", "chickpeas:fried"]},
+        {"text": "Zohrej {pita.amount} {pita.name} v suchej panvici na strednom ohni 1 minútu z každej strany, kým budú mäkké a teplé.", "requires": ["pita:raw"], "produces": ["pita:warm"]},
+        {"text": "Rozdeľ jedlo na {portions} porcií. Podávaj falafel v pite: každú pitu rozkroj, vnútro natri cícerovou nátierkou a naplň ju zeleninou a opečenými plackami.", "requires": ["pita:warm", "chickpeas:fried", "dressing:spread", "lemon:used", "tomato:dressed", "cucumber:dressed", "lettuce:dressed", "onion:blended", "garlic:blended", "parsley:blended", "cumin:blended", "flour:shaped", "oil:used"], "produces": ["pita:served", "chickpeas:served", "dressing:served", "lemon:served", "tomato:served", "cucumber:served", "lettuce:served", "onion:served", "garlic:served", "parsley:served", "cumin:served", "flour:served", "oil:served"]}
+      ],
+      "storage": {"refrigerated_days": 1, "instruction": "Falafel je najlepší čerstvý. Zvyšné placky ulož do uzavretej nádoby v chladničke, zjedz ich do nasledujúceho dňa a prehrej ich v suchej panvici."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "veg_falafel_pita",
+    "editorial_lane": "plant_based",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/falafel-v-pite-so-zeleninovym-salatom/14823-recept.html", "title": "Falafel v pite so zeleninovým šalátom - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://www.toprecepty.cz/recept/66665-falafel-v-pita-chlebu/", "title": "Falafel v pita chlebu - Toprecepty.cz", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "602a84e878305bdbc32c7b85d2b748d2e0bf11b7a1f40ab4e764b8a737a8701a",
+  "promoted_to": "04-vegetarian.json",
+  "recipe_ids": [
+    "veg_egg_curry_rice"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "b6ea5a49ca989470f47b02a8bdd3c4bf0f33bed8ca064fcd8ccab763804cd98d",
+  "promoted_to": "05-vegan.json",
+  "recipe_ids": [
+    "veg_falafel_pita"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

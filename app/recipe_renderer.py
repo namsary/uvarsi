@@ -224,6 +224,9 @@ _QUANTITY_NAMES: Mapping[str, str] = {
     "chicken_drumstick": "kuracích paličiek",
     "duck_leg": "kačacích stehien",
     "quark": "tvarohu",
+    # Wave 2, batch 8: vegetarian and plant-based dishes.
+    "eggplant": "baklažánu",
+    "buckwheat": "lúpanej pohánky",
 }
 
 # Natural direct-object forms used after the ingredient was measured once.
@@ -354,6 +357,9 @@ _REFERENCE_NAMES: Mapping[str, str] = {
     "chicken_drumstick": "kuracie paličky",
     "duck_leg": "kačacie stehná",
     "quark": "tvaroh",
+    # Wave 2, batch 8: vegetarian and plant-based dishes.
+    "eggplant": "baklažán",
+    "buckwheat": "lúpanú pohánku",
 }
 
 # Absorption/one-pot ratios in millilitres of water per gram of dry starch.
@@ -407,6 +413,9 @@ _EXTRA_INGREDIENT_FORMS: Mapping[str, tuple[str, ...]] = {
     "chicken_drumstick": ("paličky", "paličiek", "paličkami"),
     "duck_leg": ("kačacie stehno", "kačacími stehnami"),
     "quark": ("tvarohom",),
+    # Wave 2, batch 8: vegetarian and plant-based dishes.
+    "eggplant": ("baklažán", "baklažánu", "baklažánom", "baklažány"),
+    "buckwheat": ("pohánka", "pohánky", "pohánku", "pohánkou"),
 }
 
 _EXTRA_PANTRY_FORMS: Mapping[str, tuple[str, ...]] = {

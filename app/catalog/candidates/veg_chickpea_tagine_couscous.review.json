@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "be83320df6acd2612e8c4579b4c65ea6e52db6d0257ff7c73a3054ec39853117",
+  "promoted_to": "05-vegan.json",
+  "recipe_ids": [
+    "veg_chickpea_tagine_couscous"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

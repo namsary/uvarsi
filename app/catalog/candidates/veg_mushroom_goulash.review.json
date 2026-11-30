@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "d896b4385d96fce5d2695ee92b438e0d4c1215ddbe5ae5c8268b33fc2086e14f",
+  "promoted_to": "05-vegan.json",
+  "recipe_ids": [
+    "veg_mushroom_goulash"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "05d04f6e1dc77542578023579d26bfb1999a0a3124d708536751e2470faf847d",
+  "promoted_to": "04-vegetarian.json",
+  "recipe_ids": [
+    "veg_cheese_potato_bake"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

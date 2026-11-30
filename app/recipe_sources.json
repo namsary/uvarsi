@@ -4358,6 +4358,351 @@
           "accessed_on": "2026-11-26"
         }
       ]
+    },
+    {
+      "recipe_id": "veg_stuffed_peppers_rice",
+      "editorial_lane": "plant_based",
+      "core": true,
+      "references": [
+        {
+          "url": "https://www.toprecepty.cz/recept/6826-papriky-plnene-ryzi/",
+          "title": "Papriky plněné rýží - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/pecene-papriky-plnene-syrom/88240-recept.html",
+          "title": "Pečené papriky plnené syrom - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_spinach_ricotta_bake",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/zapecene-cestoviny-so-spenatom-fotorecept/7333-recept.html",
+          "title": "Zapečené cestoviny so špenátom (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/11435-testovinove-musle-plnene-syrem-cottage-a-spenatem/",
+          "title": "Těstovinové mušle plněné sýrem cottage a špenátem - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_bean_burger",
+      "editorial_lane": "plant_based",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/fazulovy-burger/63416-recept.html",
+          "title": "Fazuľový burger - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.apetitonline.cz/recept/mexicke-fazolove-burgery",
+          "title": "Mexické fazolové burgery | Apetit Online",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_vegetable_paella",
+      "editorial_lane": "plant_based",
+      "core": true,
+      "references": [
+        {
+          "url": "https://www.recepty.cz/recept/paella-vegetariana-9407",
+          "title": "Paella vegetariana  - Recepty.cz - On-line kuchařka",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/zelena-spanielska-paella/37064-recept.html",
+          "title": "Zelená španielska paella - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_ratatouille_rice",
+      "editorial_lane": "plant_based",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/domaci-ratatouille-fotorecept/10180-recept.html",
+          "title": "Domáci ratatouille (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/2498-ratatouille/",
+          "title": "Ratatouille - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_chickpea_tagine_couscous",
+      "editorial_lane": "plant_based",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/cicerovy-kuskus/45495-recept.html",
+          "title": "Cícerový kuskus - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/85522-kuskus-s-dusenou-zeleninou/",
+          "title": "Kuskus s dušenou zeleninou - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_mushroom_goulash",
+      "editorial_lane": "plant_based",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/hubovy-gulas/33354-recept.html",
+          "title": "Hubový guláš - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/13970-jednoduchy-houbovy-gulas/",
+          "title": "Jednoduchý houbový guláš - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_lentil_shepherd_pie",
+      "editorial_lane": "plant_based",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/pastiersky-kolac-so-sosovicou/73891-recept.html",
+          "title": "Pastiersky koláč so šošovicou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/15532-pastyrsky-kolac-shepherd-s-pie-vegetarianska-verze/",
+          "title": "Pastýřský koláč (Shepherd’s pie) - vegetariánská verze - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_potato_cauliflower_curry",
+      "editorial_lane": "plant_based",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/kari-karfiol-so-zemiakmi-spenatom-a-s-cicerom/64745-recept.html",
+          "title": "Karí karfiol so zemiakmi, špenátom a s cícerom - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.apetitonline.cz/recept/kvetakove-kari-s-kokosovym-mlekem",
+          "title": "Květákové kari s kokosovým mlékem | Apetit Online",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_sweet_potato_bean_bake",
+      "editorial_lane": "plant_based",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/pecene-bataty-plnene-fazulou/91239-recept.html",
+          "title": "Pečené bataty plnené fazuľou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.recepty.cz/recept/plnene-bataty-162911",
+          "title": "Plněné batáty  - Recepty.cz - On-line kuchařka",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_spicy_rice_beans",
+      "editorial_lane": "plant_based",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/slovenska-ryza-s-fazulou-a-pecenou-paprikou-/42902-recept.html",
+          "title": "Slovenská ryža s fazuľou a pečenou paprikou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/63892-mexicka-ryze-s-fazolemi-a-zeleninou/",
+          "title": "Mexická rýže s fazolemi a zeleninou - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_tofu_paprikash",
+      "editorial_lane": "plant_based",
+      "core": true,
+      "references": [
+        {
+          "url": "https://www.toprecepty.cz/recept/10080-tofu-paprikas/",
+          "title": "Tofu paprikáš - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/tofu-paprikas-s-ryzou/18038-recept.html",
+          "title": "Tofu paprikáš s ryžou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_vegetable_lasagne",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/zeleninove-lasagne/46937-recept.html",
+          "title": "Zeleninové lasagne - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/60805-zeleninove-lasagne/",
+          "title": "Zeleninové lasagne - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_egg_curry_rice",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://www.toprecepty.cz/recept/11554-vajickovo-hraskove-kari/",
+          "title": "Vajíčkovo-hráškové kari - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.apetitonline.cz/recept/kvetakove-kari-s-vejci",
+          "title": "Květákové kari s vejci | Apetit Online",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://varecha.pravda.sk/recepty/aromaticka-kari-basmati-ryza-s-vajickom/85081-recept.html",
+          "title": "Aromatická karí basmati ryža s vajíčkom - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_cheese_potato_bake",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/zapekana-brokolica-so-zemiakmi-a-syrom-fotorecept/14888-recept.html",
+          "title": "Zapekaná brokolica so zemiakmi a syrom (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/36370-zapecene-brambory-s-brokolici-a-syrem/",
+          "title": "Zapečené brambory s brokolicí a sýrem - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_cottage_pancakes",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/tvarohove-placicky-s-cesnekem/74269-recept.html",
+          "title": "Tvarohové placičky s česnekem - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/45523-tvarohove-placicky/",
+          "title": "Tvarohové placičky - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_bean_tortilla_bake",
+      "editorial_lane": "plant_based",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/chilli-zapekana-tortilla-fotorecept/71436-recept.html",
+          "title": "Chilli zapekaná tortilla (fotorecept) - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.apetitonline.cz/recept/zapecene-mexicke-tortilly",
+          "title": "Zapečené mexické tortilly | Apetit Online",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_falafel_pita",
+      "editorial_lane": "plant_based",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/falafel-v-pite-so-zeleninovym-salatom/14823-recept.html",
+          "title": "Falafel v pite so zeleninovým šalátom - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/66665-falafel-v-pita-chlebu/",
+          "title": "Falafel v pita chlebu - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_pea_mint_pasta",
+      "editorial_lane": "modern_family",
+      "core": true,
+      "references": [
+        {
+          "url": "https://www.toprecepty.cz/recept/48633-smetanove-spagety-s-hraskem/",
+          "title": "Smetanové špagety s hráškem - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.recepty.cz/recept/testoviny-s-hraskem-a-smetanou-16837",
+          "title": "Těstoviny s hráškem a smetanou  - Recepty.cz - On-line kuchařka",
+          "accessed_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "recipe_id": "veg_buckwheat_mushrooms",
+      "editorial_lane": "slovak_classic",
+      "core": true,
+      "references": [
+        {
+          "url": "https://varecha.pravda.sk/recepty/pohanka-so-sampinonmi-a-mini-mozzarellou/52824-recept.html",
+          "title": "Pohánka so šampiňónmi a mini mozzarellou - recept | Varecha.sk",
+          "accessed_on": "2026-11-26"
+        },
+        {
+          "url": "https://www.toprecepty.cz/recept/45380-pikantni-pohanka-s-houbami/",
+          "title": "Pikantní pohanka s houbami - Toprecepty.cz",
+          "accessed_on": "2026-11-26"
+        }
+      ]
     }
   ]
 }
