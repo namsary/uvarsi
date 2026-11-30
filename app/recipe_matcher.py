@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
-from collections import Counter
-from dataclasses import dataclass
+from collections import Counter, OrderedDict
+from dataclasses import dataclass, replace
 from decimal import Context, Decimal, ROUND_HALF_EVEN
 from fractions import Fraction
 from functools import lru_cache
 from hashlib import sha256
+import threading
 from typing import Iterable, Literal, Mapping, Sequence
 
 from .ingredient_catalog import DietTag, Ingredient, IngredientCatalog
@@ -524,16 +525,132 @@ def rank_candidates(
     curated_ids: Iterable[str] = (),
 ) -> Sequence[RecipeCandidate]:
     """Return compatible candidates ordered by score, curation and stable key."""
+    return _penalized_ranking(
+        _unpenalized_candidates(
+            templates, offers, pantry, mode, seed, ingredient_catalog
+        ),
+        recent_families=recent_families,
+        recent_methods=recent_methods,
+        recent_template_ids=recent_template_ids,
+        curated_ids=curated_ids,
+    )
+
+
+_BASE_RANKING_CACHE: "OrderedDict[tuple, tuple]" = OrderedDict()
+_BASE_RANKING_CACHE_SIZE = 8
+_BASE_RANKING_LOCK = threading.Lock()
+
+
+def rank_candidates_reusing_base(
+    templates: tuple[RecipeTemplate, ...],
+    offers: tuple[MatchedOffer, ...],
+    mode: str,
+    seed: str,
+    *,
+    ingredient_catalog: IngredientCatalog | Mapping[str, Ingredient] | None = None,
+    recent_families: Iterable[str] = (),
+    recent_methods: Iterable[str] = (),
+    recent_template_ids: Iterable[str] = (),
+    curated_ids: Iterable[str] = (),
+) -> Sequence[RecipeCandidate]:
+    """Same result as rank_candidates without a pantry, but reuse the offer
+    matching for the same immutable templates, offers and catalog.
+
+    Only the recent-history penalties change from day to day while a week is
+    being planned; the expensive slot allocation and scoring do not.
+    """
+    if not isinstance(templates, tuple) or not isinstance(offers, tuple):
+        raise TypeError("templates and offers must be tuples to be reused")
+    # The seed only names candidates for stable tie-breaking; the matching
+    # itself does not depend on it, so it is left out of the cache key.
+    key = (id(templates), id(offers), id(ingredient_catalog), mode)
+    with _BASE_RANKING_LOCK:
+        entry = _BASE_RANKING_CACHE.get(key)
+        if entry is not None and (
+            entry[0] is templates
+            and entry[1] is offers
+            and entry[2] is ingredient_catalog
+        ):
+            _BASE_RANKING_CACHE.move_to_end(key)
+            base = entry[3]
+        else:
+            base = None
+    if base is None:
+        base = _unpenalized_candidates(
+            templates, offers, (), mode, "", ingredient_catalog
+        )
+        with _BASE_RANKING_LOCK:
+            _BASE_RANKING_CACHE[key] = (templates, offers, ingredient_catalog, base)
+            _BASE_RANKING_CACHE.move_to_end(key)
+            while len(_BASE_RANKING_CACHE) > _BASE_RANKING_CACHE_SIZE:
+                _BASE_RANKING_CACHE.popitem(last=False)
+    seeded = tuple(
+        replace(
+            candidate,
+            key=_candidate_key(seed, candidate.template, candidate.selections),
+        )
+        for candidate in base
+    )
+    return _penalized_ranking(
+        seeded,
+        recent_families=recent_families,
+        recent_methods=recent_methods,
+        recent_template_ids=recent_template_ids,
+        curated_ids=curated_ids,
+    )
+
+
+def _penalized_ranking(
+    base: Sequence[RecipeCandidate],
+    *,
+    recent_families: Iterable[str],
+    recent_methods: Iterable[str],
+    recent_template_ids: Iterable[str],
+    curated_ids: Iterable[str],
+) -> Sequence[RecipeCandidate]:
+    family_history = frozenset(recent_families)
+    method_history = frozenset(recent_methods)
+    template_history = frozenset(recent_template_ids)
+    curated = frozenset(curated_ids)
+    candidates = []
+    for candidate in base:
+        recipe = candidate.template
+        score = candidate.score
+        if recipe.family in family_history:
+            score -= PENALTY_RECENT_FAMILY
+        if recipe.method in method_history:
+            score -= PENALTY_RECENT_METHOD
+        if recipe.id in template_history:
+            score -= PENALTY_RECENT_TEMPLATE
+        candidates.append(
+            candidate if score == candidate.score else replace(candidate, score=score)
+        )
+    return tuple(
+        sorted(
+            candidates,
+            key=lambda item: (
+                -item.score,
+                item.template.id not in curated,
+                item.key,
+            ),
+        )
+    )
+
+
+def _unpenalized_candidates(
+    templates: Iterable[RecipeTemplate],
+    offers: Iterable[MatchedOffer],
+    pantry: Iterable[PantryEntry],
+    mode: str,
+    seed: str,
+    ingredient_catalog: IngredientCatalog | Mapping[str, Ingredient] | None,
+) -> tuple[RecipeCandidate, ...]:
     offer_rows = tuple(offers)
     offers_by_ingredient: dict[str, list[MatchedOffer]] = {}
     for offer in offer_rows:
         offers_by_ingredient.setdefault(offer.ingredient.id, []).append(offer)
     pantry_entries = tuple(pantry)
     ingredients = _ingredient_index(offer_rows, ingredient_catalog)
-    family_history = frozenset(recent_families)
-    method_history = frozenset(recent_methods)
-    template_history = frozenset(recent_template_ids)
-    curated = frozenset(curated_ids)
     candidates = []
 
     for recipe in templates:
@@ -593,12 +710,6 @@ def rank_candidates(
             ):
                 continue
         score = _candidate_score(selection_rows, len(recipe.slots))
-        if recipe.family in family_history:
-            score -= PENALTY_RECENT_FAMILY
-        if recipe.method in method_history:
-            score -= PENALTY_RECENT_METHOD
-        if recipe.id in template_history:
-            score -= PENALTY_RECENT_TEMPLATE
         candidates.append(
             RecipeCandidate(
                 template=recipe,
@@ -607,14 +718,4 @@ def rank_candidates(
                 key=_candidate_key(seed, recipe, selection_rows),
             )
         )
-
-    return tuple(
-        sorted(
-            candidates,
-            key=lambda item: (
-                -item.score,
-                item.template.id not in curated,
-                item.key,
-            ),
-        )
-    )
+    return tuple(candidates)

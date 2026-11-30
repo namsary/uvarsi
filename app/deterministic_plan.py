@@ -24,7 +24,11 @@ from .plan_data import (
 )
 from .quantity_math import PantryEntry, Quantity, parse_quantity
 from .recipe_catalog import RecipeCatalog, RecipeTemplate, load_recipe_catalog
-from .recipe_matcher import RecipeCandidate, rank_candidates
+from .recipe_matcher import (
+    RecipeCandidate,
+    rank_candidates,
+    rank_candidates_reusing_base,
+)
 from .recipe_renderer import RenderedMeal, build_shopping_list, render_meal
 
 
@@ -235,6 +239,21 @@ def _rank_for_day(
     recent_template_ids=frozenset(),
 ) -> tuple[RecipeCandidate, ...]:
     if not pantry_driven:
+        if isinstance(templates, tuple) and isinstance(offers, tuple):
+            # Without a pantry only the recent-history penalties differ from
+            # day to day, so the offer matching is computed once per week.
+            return tuple(
+                rank_candidates_reusing_base(
+                    templates,
+                    offers,
+                    mode,
+                    seed,
+                    ingredient_catalog=ingredient_catalog,
+                    recent_families=recent_families,
+                    recent_methods=recent_methods,
+                    recent_template_ids=recent_template_ids,
+                )
+            )
         return tuple(
             rank_candidates(
                 templates,
