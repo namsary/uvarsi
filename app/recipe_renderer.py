@@ -224,6 +224,9 @@ _QUANTITY_NAMES: Mapping[str, str] = {
     "chicken_drumstick": "kuracích paličiek",
     "duck_leg": "kačacích stehien",
     "quark": "tvarohu",
+    # Wave 2, batch 9: modern family dishes.
+    "ginger": "zázvoru",
+    "peanut_butter": "arašidového krému",
     # Wave 2, batch 8: vegetarian and plant-based dishes.
     "eggplant": "baklažánu",
     "buckwheat": "lúpanej pohánky",
@@ -357,6 +360,9 @@ _REFERENCE_NAMES: Mapping[str, str] = {
     "chicken_drumstick": "kuracie paličky",
     "duck_leg": "kačacie stehná",
     "quark": "tvaroh",
+    # Wave 2, batch 9: modern family dishes.
+    "ginger": "zázvor",
+    "peanut_butter": "arašidový krém",
     # Wave 2, batch 8: vegetarian and plant-based dishes.
     "eggplant": "baklažán",
     "buckwheat": "lúpanú pohánku",
@@ -413,6 +419,9 @@ _EXTRA_INGREDIENT_FORMS: Mapping[str, tuple[str, ...]] = {
     "chicken_drumstick": ("paličky", "paličiek", "paličkami"),
     "duck_leg": ("kačacie stehno", "kačacími stehnami"),
     "quark": ("tvarohom",),
+    # Wave 2, batch 9: modern family dishes.
+    "ginger": ("zázvor", "zázvoru", "zázvorom"),
+    "peanut_butter": ("arašidový krém", "arašidového krému", "arašidovým krémom"),
     # Wave 2, batch 8: vegetarian and plant-based dishes.
     "eggplant": ("baklažán", "baklažánu", "baklažánom", "baklažány"),
     "buckwheat": ("pohánka", "pohánky", "pohánku", "pohánkou"),

@@ -1,0 +1,52 @@
+{
+  "recipes": [
+    {
+      "id": "modern_chicken_satay_rice",
+      "version": 2,
+      "active": true,
+      "name_template": "Kurací satay s ryžou",
+      "family": "modern_chicken_satay_rice",
+      "method": "pan",
+      "minutes": 45,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["hrniec", "veľká panvica", "sitko", "miska", "šalátová misa", "tanier", "nôž", "doska na krájanie", "strúhadlo"],
+      "slots": [
+        {"key": "chicken", "role": "protein", "candidates": ["chicken_breast"], "amount_per_adult": "170", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na tenké rezance"},
+        {"key": "rice", "role": "starch", "candidates": ["rice"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "140"},
+        {"key": "curry", "role": "seasoning", "candidates": ["curry_powder"], "amount_per_adult": "2", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "pb", "role": "protein", "candidates": ["peanut_butter"], "amount_per_adult": "25", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "coconut", "role": "dairy", "candidates": ["coconut_milk"], "amount_per_adult": "60", "unit": "ml", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "soy", "role": "seasoning", "candidates": ["soy_sauce"], "amount_per_adult": "15", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null, "water_ml_per_adult": "40"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "ginger", "role": "aromatic", "candidates": ["ginger"], "amount_per_adult": "5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno nastrúhaný"},
+        {"key": "lemon", "role": "seasoning", "candidates": ["lemon"], "amount_per_adult": "0.25", "unit": "piece", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "cucumber", "role": "vegetable", "candidates": ["cucumber"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na tenké plátky"},
+        {"key": "vinegar", "role": "seasoning", "candidates": ["apple_cider_vinegar"], "amount_per_adult": "8", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "sugar", "role": "seasoning", "candidates": ["sugar"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Prepláchni {rice.amount} {rice.name} v sitku studenou vodou. Vsyp ryžu do hrnca. Prilej {rice.water} vody, ľahko ju osoľ, prikry hrniec a priveď ho na strednom ohni do varu. Potom stíš oheň a var ryžu pod pokrievkou na miernom ohni 15 minút, kým zmäkne a vsiakne vodu.", "requires": ["rice:raw", "hrniec:free", "sitko:free"], "produces": ["rice:cooked", "hrniec:occupied", "sitko:free"]},
+        {"text": "Nakrájaj {chicken.amount} {chicken.name} na tenké rezance. Premiešaj v miske kuracie prsia, {curry.amount} {curry.name} a trochu soli.", "requires": ["chicken:raw", "curry:raw", "miska:free"], "produces": ["chicken:seasoned", "curry:seasoned", "miska:occupied"]},
+        {"text": "Nakrájaj {garlic.amount} {garlic.name} najemno a {cucumber.amount} {cucumber.name} na tenké plátky. Ošúp {ginger.amount} {ginger.name} a nastrúhaj ho najemno.", "requires": ["garlic:raw", "cucumber:raw", "ginger:raw"], "produces": ["garlic:cut", "cucumber:cut", "ginger:cut"]},
+        {"text": "Premiešaj v šalátovej mise uhorku, {vinegar.amount} {vinegar.name}, {sugar.amount} {sugar.name} a trochu soli. Nechaj uhorkový šalát odležať, kým dovaríš.", "requires": ["cucumber:cut", "vinegar:raw", "sugar:raw", "salatova_misa:free"], "produces": ["cucumber:salad", "vinegar:salad", "sugar:salad", "salatova_misa:occupied"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj kuracie prsia vo veľkej panvici na strednom ohni 6 minút, kým budú zlatisté a v strede nebudú ružové. Pri väčšej dávke ich opekaj po častiach. Vyber mäso na tanier.", "requires": ["oil:raw", "chicken:seasoned", "curry:seasoned", "velka_panvica:free", "tanier:free", "miska:occupied"], "produces": ["oil:used", "chicken:cooked", "curry:cooked", "velka_panvica:occupied", "tanier:occupied", "miska:free"]},
+        {"text": "Stíš oheň. Pridaj cesnak a zázvor do panvice. Opekaj cesnak so zázvorom vo veľkej panvici na miernom ohni 1 minútu, kým zmäknú a zavoňajú.", "requires": ["garlic:cut", "ginger:cut", "oil:used", "velka_panvica:occupied"], "produces": ["garlic:cooked", "ginger:cooked"]},
+        {"text": "Vmiešaj {pb.amount} {pb.name} a prilej {coconut.amount} {coconut.name}, {soy.amount} {soy.name} a {soy.water} vody. Nakrájaj {lemon.amount} {lemon.name} na polovice a vytlač z neho šťavu do panvice. Zohrievaj arašidový krém s kokosovou smotanou vo veľkej panvici na miernom ohni 3 minúty, kým sa omáčka spojí a jemne bublá.", "requires": ["pb:raw", "coconut:raw", "soy:raw", "lemon:raw", "garlic:cooked", "velka_panvica:occupied"], "produces": ["pb:sauce", "coconut:sauce", "soy:sauce", "lemon:sauce"]},
+        {"text": "Vráť kuracie prsia do omáčky. Zohrievaj kuracie prsia v omáčke vo veľkej panvici na miernom ohni 2 minúty, kým omáčka znovu jemne bublá a obalí mäso. Ak je omáčka príliš hustá, zrieď ju lyžicou vody.", "requires": ["chicken:cooked", "pb:sauce", "velka_panvica:occupied", "tanier:occupied"], "produces": ["chicken:sauced", "tanier:free"]},
+        {"text": "Rozdeľ ryžu a kurací satay na {portions} porcií. Podávaj s uhorkovým šalátom.", "requires": ["rice:cooked", "chicken:sauced", "curry:cooked", "pb:sauce", "coconut:sauce", "soy:sauce", "lemon:sauce", "garlic:cooked", "ginger:cooked", "oil:used", "cucumber:salad", "vinegar:salad", "sugar:salad", "hrniec:occupied", "velka_panvica:occupied", "salatova_misa:occupied"], "produces": ["rice:served", "chicken:served", "curry:served", "pb:served", "coconut:served", "soy:served", "lemon:served", "garlic:served", "ginger:served", "oil:served", "cucumber:served", "vinegar:served", "sugar:served", "hrniec:free", "velka_panvica:free", "salatova_misa:free"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Kurací satay, ryžu a uhorkový šalát rozdeľ oddelene do uzavretých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 3 dní. Satay prehrej s lyžicou vody, kým omáčka začne bublať, šalát podávaj studený."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "modern_chicken_satay_rice",
+    "editorial_lane": "modern_family",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/kuracie-satay-s-arasidovou-omackou/91778-recept.html", "title": "Kuracie satay s arašidovou omáčkou - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/20244/fotorecept-kuracie-satay/", "title": "FOTORECEPT: Kuracie satay | Dobruchut.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

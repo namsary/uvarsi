@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "d48627ef88f7108af0cc81641c65dd76008e968d632fd71906d7e7504f10e025",
+  "promoted_to": "02-oven.json",
+  "recipe_ids": [
+    "modern_cheesy_chicken_bake"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

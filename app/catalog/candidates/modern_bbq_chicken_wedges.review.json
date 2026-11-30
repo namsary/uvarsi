@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "caf56931349b394e0bedc197574e56df35a5183a4f5b194c79a002834a7b43fd",
+  "promoted_to": "02-oven.json",
+  "recipe_ids": [
+    "modern_bbq_chicken_wedges"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

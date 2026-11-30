@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "db817c8049022687d6159c22d48cf2baffe935d4667d1b69399c303804b9102e",
+  "promoted_to": "01-pan.json",
+  "recipe_ids": [
+    "modern_kofta_couscous"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

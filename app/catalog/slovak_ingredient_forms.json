@@ -121,6 +121,8 @@
     "turkey_thigh": {"genitive": "morčacieho stehna", "instrumental": "morčacím stehnom"},
     "rice_noodles": {"genitive": "ryžových rezancov", "instrumental": "ryžovými rezancami"},
     "eggplant": {"genitive": "baklažánu", "instrumental": "baklažánom"},
-    "buckwheat": {"genitive": "pohánky", "instrumental": "pohánkou"}
+    "buckwheat": {"genitive": "pohánky", "instrumental": "pohánkou"},
+    "ginger": {"genitive": "zázvoru", "instrumental": "zázvorom"},
+    "peanut_butter": {"genitive": "arašidového krému", "instrumental": "arašidovým krémom"}
   }
 }

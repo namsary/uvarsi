@@ -9964,6 +9964,661 @@
         "refrigerated_days": 3,
         "instruction": "Šalát rozdeľ do uzatvárateľných nádob a najneskôr do 2 hodín ho odlož do chladničky. Zjedz ho do 3 dní; ak cestoviny dresing vpijú, vmiešaj pred podávaním lyžicu jogurtu."
       }
+    },
+    {
+      "id": "modern_meatball_soup",
+      "version": 2,
+      "active": true,
+      "name_template": "Polievka s mäsovými guľkami",
+      "family": "modern_meatball_soup",
+      "method": "soup",
+      "minutes": 60,
+      "modes": [
+        "standard"
+      ],
+      "equipment": [
+        "veľký hrniec",
+        "miska",
+        "nôž",
+        "doska na krájanie"
+      ],
+      "slots": [
+        {
+          "key": "pork",
+          "role": "protein",
+          "candidates": [
+            "pork_mince"
+          ],
+          "amount_per_adult": "100",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "egg",
+          "role": "protein",
+          "candidates": [
+            "egg"
+          ],
+          "amount_per_adult": "0.25",
+          "unit": "piece",
+          "child_factor": "0.75",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "crumbs",
+          "role": "starch",
+          "candidates": [
+            "breadcrumbs"
+          ],
+          "amount_per_adult": "12",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "najemno"
+        },
+        {
+          "key": "marjoram",
+          "role": "seasoning",
+          "candidates": [
+            "marjoram"
+          ],
+          "amount_per_adult": "0.5",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "potato",
+          "role": "starch",
+          "candidates": [
+            "potato"
+          ],
+          "amount_per_adult": "130",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": "na kocky veľké asi 1,5 cm",
+          "water_ml_per_adult": "400"
+        },
+        {
+          "key": "carrot",
+          "role": "vegetable",
+          "candidates": [
+            "carrot"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "celeriac",
+          "role": "vegetable",
+          "candidates": [
+            "celeriac"
+          ],
+          "amount_per_adult": "30",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na malé kocky"
+        },
+        {
+          "key": "onion",
+          "role": "aromatic",
+          "candidates": [
+            "onion"
+          ],
+          "amount_per_adult": "40",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "peas",
+          "role": "vegetable",
+          "candidates": [
+            "peas"
+          ],
+          "amount_per_adult": "30",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "parsley",
+          "role": "seasoning",
+          "candidates": [
+            "parsley"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "8",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "bread",
+          "role": "starch",
+          "candidates": [
+            "bread"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na krajce"
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Ošúp {carrot.amount} {carrot.name}, {celeriac.amount} {celeriac.name} a {potato.amount} {potato.name}. Mrkvu a zeler nakrájaj na malé kocky a zemiaky na kocky veľké asi 1,5 cm. Nakrájaj {onion.amount} {onion.name} nadrobno, {garlic.amount} {garlic.name} najemno a {parsley.amount} {parsley.name} nadrobno.",
+          "requires": [
+            "carrot:raw",
+            "celeriac:raw",
+            "potato:raw",
+            "onion:raw",
+            "garlic:raw",
+            "parsley:raw"
+          ],
+          "produces": [
+            "carrot:cut",
+            "celeriac:cut",
+            "potato:cut",
+            "onion:cut",
+            "garlic:cut",
+            "parsley:cut"
+          ]
+        },
+        {
+          "text": "Premiešaj v miske {pork.amount} {pork.name}, {egg.amount} {egg.name}, {crumbs.amount} {crumbs.name}, cesnak, {marjoram.amount} {marjoram.name}, trochu soli a čierneho korenia. Z mäsovej zmesi vytvaruj mokrými rukami guľky veľké ako vlašský orech.",
+          "requires": [
+            "pork:raw",
+            "egg:raw",
+            "crumbs:raw",
+            "garlic:cut",
+            "marjoram:raw",
+            "miska:free"
+          ],
+          "produces": [
+            "pork:balls",
+            "egg:balls",
+            "crumbs:balls",
+            "garlic:balls",
+            "marjoram:balls",
+            "miska:occupied"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu, mrkvu a zeler vo veľkom hrnci na strednom ohni 5 minút, kým cibuľa zmäkne.",
+          "requires": [
+            "oil:raw",
+            "onion:cut",
+            "carrot:cut",
+            "celeriac:cut",
+            "velky_hrniec:free"
+          ],
+          "produces": [
+            "oil:used",
+            "onion:cooked",
+            "carrot:cooked",
+            "celeriac:cooked",
+            "velky_hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Pridaj zemiaky do hrnca a prilej {potato.water} vody. Priveď zemiaky so zeleninou vo veľkom hrnci na silnom ohni do varu za 8 minút, kým voda začne bublať. Polievku ľahko osoľ.",
+          "requires": [
+            "potato:cut",
+            "onion:cooked",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "potato:simmering"
+          ]
+        },
+        {
+          "text": "Stíš oheň, aby polievka len jemne vrela, a spúšťaj do nej po jednej mäsové guľky. Var zemiaky s guľkami vo veľkom hrnci na miernom ohni 10 minút, kým guľky stuhnú a vyplávajú na povrch. Dovtedy polievku nemiešaj.",
+          "requires": [
+            "pork:balls",
+            "egg:balls",
+            "crumbs:balls",
+            "garlic:balls",
+            "marjoram:balls",
+            "potato:simmering",
+            "velky_hrniec:occupied",
+            "miska:occupied"
+          ],
+          "produces": [
+            "pork:cooked",
+            "egg:cooked",
+            "crumbs:cooked",
+            "garlic:cooked",
+            "marjoram:cooked",
+            "miska:free"
+          ]
+        },
+        {
+          "text": "Pridaj {peas.amount} {peas.name} do hrnca. Mrazený hrášok nerozmrazuj, stačí ho dať do polievky rovno z mrazničky. Var zelený hrášok s guľkami vo veľkom hrnci na miernom ohni 5 minút, kým hrášok aj zemiaky zmäknú.",
+          "requires": [
+            "peas:raw",
+            "potato:simmering",
+            "pork:cooked",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "peas:cooked",
+            "potato:cooked"
+          ]
+        },
+        {
+          "text": "Nakrájaj {bread.amount} {bread.name} na krajce.",
+          "requires": [
+            "bread:raw"
+          ],
+          "produces": [
+            "bread:cut"
+          ]
+        },
+        {
+          "text": "Dochuť polievku soľou a čiernym korením. Rozsyp do nej petržlenovú vňať. Rozdeľ polievku s guľkami na {portions} porcií a podávaj s chlebom.",
+          "requires": [
+            "pork:cooked",
+            "egg:cooked",
+            "crumbs:cooked",
+            "garlic:cooked",
+            "marjoram:cooked",
+            "potato:cooked",
+            "carrot:cooked",
+            "celeriac:cooked",
+            "onion:cooked",
+            "peas:cooked",
+            "parsley:cut",
+            "oil:used",
+            "bread:cut",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "pork:served",
+            "egg:served",
+            "crumbs:served",
+            "garlic:served",
+            "marjoram:served",
+            "potato:served",
+            "carrot:served",
+            "celeriac:served",
+            "onion:served",
+            "peas:served",
+            "parsley:served",
+            "oil:served",
+            "bread:served",
+            "velky_hrniec:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 3,
+        "instruction": "Polievku nechaj rýchlo vychladnúť, rozdeľ ju do uzavretých nádob a najneskôr do 2 hodín ju odlož do chladničky. Zjedz ju do 3 dní. Prehrej ju v hrnci, kým začne bublať, chlieb krájaj čerstvý."
+      }
+    },
+    {
+      "id": "modern_chicken_noodle_soup_asian",
+      "version": 2,
+      "active": true,
+      "name_template": "Kuracia polievka s rezancami a zázvorom",
+      "family": "modern_chicken_noodle_soup_asian",
+      "method": "soup",
+      "minutes": 45,
+      "modes": [
+        "standard",
+        "high_protein"
+      ],
+      "equipment": [
+        "veľký hrniec",
+        "malý hrniec",
+        "nôž",
+        "doska na krájanie"
+      ],
+      "slots": [
+        {
+          "key": "chicken",
+          "role": "protein",
+          "candidates": [
+            "chicken_breast"
+          ],
+          "amount_per_adult": "150",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null,
+          "water_ml_per_adult": "450"
+        },
+        {
+          "key": "noodles",
+          "role": "starch",
+          "candidates": [
+            "egg_noodles"
+          ],
+          "amount_per_adult": "55",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "main",
+          "cut": null
+        },
+        {
+          "key": "egg",
+          "role": "protein",
+          "candidates": [
+            "egg"
+          ],
+          "amount_per_adult": "1",
+          "unit": "piece",
+          "child_factor": "0.75",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "ginger",
+          "role": "aromatic",
+          "candidates": [
+            "ginger"
+          ],
+          "amount_per_adult": "8",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "na tenké plátky"
+        },
+        {
+          "key": "garlic",
+          "role": "aromatic",
+          "candidates": [
+            "garlic"
+          ],
+          "amount_per_adult": "4",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "na tenké plátky"
+        },
+        {
+          "key": "soy",
+          "role": "seasoning",
+          "candidates": [
+            "soy_sauce"
+          ],
+          "amount_per_adult": "20",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "carrot",
+          "role": "vegetable",
+          "candidates": [
+            "carrot"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na tenké pásiky"
+        },
+        {
+          "key": "mushrooms",
+          "role": "vegetable",
+          "candidates": [
+            "mushrooms"
+          ],
+          "amount_per_adult": "60",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": "na plátky"
+        },
+        {
+          "key": "spinach",
+          "role": "vegetable",
+          "candidates": [
+            "spinach"
+          ],
+          "amount_per_adult": "40",
+          "unit": "g",
+          "child_factor": "0.6",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        },
+        {
+          "key": "chives",
+          "role": "seasoning",
+          "candidates": [
+            "chives"
+          ],
+          "amount_per_adult": "3",
+          "unit": "g",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": "nadrobno"
+        },
+        {
+          "key": "oil",
+          "role": "fat",
+          "candidates": [
+            "oil"
+          ],
+          "amount_per_adult": "5",
+          "unit": "ml",
+          "child_factor": "0.5",
+          "required": true,
+          "use": "addition",
+          "cut": null
+        }
+      ],
+      "pantry_basics": [
+        "water",
+        "salt",
+        "black_pepper"
+      ],
+      "instructions": [
+        {
+          "text": "Ošúp {ginger.amount} {ginger.name} a nakrájaj ho na tenké plátky. Nakrájaj {garlic.amount} {garlic.name} na tenké plátky, {mushrooms.amount} {mushrooms.name} na plátky a {chives.amount} {chives.name} nadrobno. Ošúp {carrot.amount} {carrot.name} a nakrájaj ju na tenké pásiky.",
+          "requires": [
+            "ginger:raw",
+            "garlic:raw",
+            "mushrooms:raw",
+            "chives:raw",
+            "carrot:raw"
+          ],
+          "produces": [
+            "ginger:cut",
+            "garlic:cut",
+            "mushrooms:cut",
+            "chives:cut",
+            "carrot:cut"
+          ]
+        },
+        {
+          "text": "Rozohrej {oil.amount} {oil.name} vo veľkom hrnci na strednom ohni 1 minútu, kým sa začne lesknúť. Opekaj zázvor a cesnak vo veľkom hrnci na miernom ohni 1 minútu, kým zmäknú a zavoňajú.",
+          "requires": [
+            "oil:raw",
+            "ginger:cut",
+            "garlic:cut",
+            "velky_hrniec:free"
+          ],
+          "produces": [
+            "oil:used",
+            "ginger:cooked",
+            "garlic:cooked",
+            "velky_hrniec:occupied"
+          ]
+        },
+        {
+          "text": "Prilej {chicken.water} vody a {soy.amount} {soy.name}. Priveď vývar so zázvorom vo veľkom hrnci na silnom ohni do varu za 8 minút, kým začne bublať.",
+          "requires": [
+            "soy:raw",
+            "ginger:cooked",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "soy:broth",
+            "ginger:broth"
+          ]
+        },
+        {
+          "text": "Vlož {chicken.amount} {chicken.name} do hrnca. Stíš oheň, prikry hrniec a var kuracie prsia vo veľkom hrnci na miernom ohni 12 minút, kým mäso stuhne a v strede nebude ružové. Vyber kuracie prsia na dosku, nechaj ich 5 minút odpočívať a nakrájaj ich na tenké plátky.",
+          "requires": [
+            "chicken:raw",
+            "soy:broth",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "chicken:cooked"
+          ]
+        },
+        {
+          "text": "Uvar {egg.amount} {egg.name} na hniličku v malom hrnci na strednom ohni. Od začiatku varu počítaj 6 minút, kým bielok stuhne a žĺtok ostane mäkký. Potom {egg.reference_name} krátko schlaď v studenej vode a ošúp.",
+          "requires": [
+            "egg:raw",
+            "maly_hrniec:free"
+          ],
+          "produces": [
+            "egg:cooked",
+            "maly_hrniec:free"
+          ]
+        },
+        {
+          "text": "Pridaj mrkvu a šampiňóny do hrnca. Var mrkvu so šampiňónmi vo veľkom hrnci na strednom ohni 4 minúty, kým trochu zmäknú.",
+          "requires": [
+            "carrot:cut",
+            "mushrooms:cut",
+            "soy:broth",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "carrot:cooked",
+            "mushrooms:cooked"
+          ]
+        },
+        {
+          "text": "Pridaj {noodles.amount} {noodles.name} do hrnca. Var vaječné rezance v polievke vo veľkom hrnci na strednom ohni 4 minúty, kým zmäknú.",
+          "requires": [
+            "noodles:raw",
+            "carrot:cooked",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "noodles:cooked"
+          ]
+        },
+        {
+          "text": "Vmiešaj {spinach.amount} {spinach.name} do hrnca. Mrazený špenát nerozmrazuj, daj ho do polievky rovno z mrazničky a var ho o 2 minúty dlhšie. Vráť kuracie prsia do polievky. Zohrievaj špenát s kuracím mäsom vo veľkom hrnci na miernom ohni 1 minútu, kým špenát zmäkne a polievka znova jemne bublá.",
+          "requires": [
+            "spinach:raw",
+            "chicken:cooked",
+            "noodles:cooked",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "spinach:cooked",
+            "chicken:soup"
+          ]
+        },
+        {
+          "text": "Dochuť polievku soľou a čiernym korením. Rozdeľ ju na {portions} porcií. Každé vajce rozkroj na polovice, polož ho do taniera, rozsyp navrch pažítku a podávaj.",
+          "requires": [
+            "chicken:soup",
+            "noodles:cooked",
+            "egg:cooked",
+            "ginger:broth",
+            "garlic:cooked",
+            "soy:broth",
+            "carrot:cooked",
+            "mushrooms:cooked",
+            "spinach:cooked",
+            "chives:cut",
+            "oil:used",
+            "velky_hrniec:occupied"
+          ],
+          "produces": [
+            "chicken:served",
+            "noodles:served",
+            "egg:served",
+            "ginger:served",
+            "garlic:served",
+            "soy:served",
+            "carrot:served",
+            "mushrooms:served",
+            "spinach:served",
+            "chives:served",
+            "oil:served",
+            "velky_hrniec:free"
+          ]
+        }
+      ],
+      "storage": {
+        "refrigerated_days": 2,
+        "instruction": "Polievku nechaj rýchlo vychladnúť, rozdeľ ju do uzavretých nádob a najneskôr do 2 hodín ju odlož do chladničky. Zjedz ju do 2 dní. Prehrej ju v hrnci, kým začne bublať, a vajce na hniličku var vždy čerstvé tesne pred podávaním."
+      }
     }
   ]
 }

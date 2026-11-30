@@ -1,0 +1,52 @@
+{
+  "recipes": [
+    {
+      "id": "modern_shepherd_pie_turkey",
+      "version": 2,
+      "active": true,
+      "name_template": "Pastiersky nákyp s morčacím mäsom",
+      "family": "modern_shepherd_pie_turkey",
+      "method": "oven",
+      "minutes": 75,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["hrniec", "veľká panvica", "pekáč", "nôž", "doska na krájanie", "strúhadlo"],
+      "slots": [
+        {"key": "turkey", "role": "protein", "candidates": ["turkey_mince"], "amount_per_adult": "170", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "potato", "role": "starch", "candidates": ["potato"], "amount_per_adult": "250", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na rovnaké kúsky"},
+        {"key": "milk", "role": "dairy", "candidates": ["milk"], "amount_per_adult": "50", "unit": "ml", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "butter", "role": "fat", "candidates": ["butter"], "amount_per_adult": "10", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "carrot", "role": "vegetable", "candidates": ["carrot"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "peas", "role": "vegetable", "candidates": ["peas"], "amount_per_adult": "50", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "50", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "flour", "role": "starch", "candidates": ["wheat_flour"], "amount_per_adult": "5", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "thyme", "role": "seasoning", "candidates": ["thyme"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "paste", "role": "vegetable", "candidates": ["tomato_paste"], "amount_per_adult": "20", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null, "water_ml_per_adult": "100"},
+        {"key": "cheese", "role": "dairy", "candidates": ["hard_cheese"], "amount_per_adult": "15", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "nahrubo nastrúhaný"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Ošúp {potato.amount} {potato.name} a nakrájaj ich na rovnaké kúsky. Vlož zemiaky do hrnca. Dolej toľko studenej vody, aby boli ponorené, a osoľ ju. Var zemiaky v hrnci na strednom ohni 20 minút, kým zmäknú.", "requires": ["potato:raw", "hrniec:free"], "produces": ["potato:boiled", "hrniec:occupied"]},
+        {"text": "Nakrájaj {carrot.amount} {carrot.name} na malé kocky, {onion.amount} {onion.name} nadrobno a {garlic.amount} {garlic.name} najemno. Nakrájaj {cheese.amount} {cheese.name} na kúsky a nastrúhaj ho nahrubo.", "requires": ["carrot:raw", "onion:raw", "garlic:raw", "cheese:raw"], "produces": ["carrot:cut", "onion:cut", "garlic:cut", "cheese:grated"]},
+        {"text": "Predhrej rúru na 200 °C.", "requires": ["pekac:free"], "produces": ["pekac:ready"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu a mrkvu vo veľkej panvici na strednom ohni 5 minút, kým cibuľa zmäkne. Pridaj {turkey.amount} {turkey.name} a cesnak do panvice. Opekaj mleté morčacie mäso so zeleninou na strednom ohni 6 minút, kým sa rozdrobí a prestane byť ružové. Pri väčšej dávke mäso opekaj po častiach.", "requires": ["oil:raw", "onion:cut", "carrot:cut", "turkey:raw", "garlic:cut", "velka_panvica:free"], "produces": ["oil:used", "onion:cooked", "carrot:cooked", "turkey:browned", "garlic:cooked", "velka_panvica:occupied"]},
+        {"text": "Prisyp {flour.amount} {flour.name} a {thyme.amount} {thyme.name} a premiešaj. Vmiešaj {paste.amount} {paste.name} a prilej {paste.water} vody. Pridaj {peas.amount} {peas.name} do panvice. Mrazený hrášok nerozmrazuj, stačí ho dať do panvice rovno z mrazničky. Var mleté morčacie mäso so zeleninou vo veľkej panvici na miernom ohni 5 minút, kým omáčka zhustne a jemne bublá. Dochuť ho soľou a čiernym korením.", "requires": ["flour:raw", "thyme:raw", "paste:raw", "peas:raw", "turkey:browned", "velka_panvica:occupied"], "produces": ["flour:cooked", "thyme:cooked", "paste:cooked", "peas:cooked", "turkey:cooked"]},
+        {"text": "Sceď zemiaky a vráť ich do hrnca. Pridaj {milk.amount} {milk.name} a {butter.amount} {butter.name} do hrnca. Roztlač zemiaky na hladkú kašu a podľa potreby ju osoľ.", "requires": ["potato:boiled", "milk:raw", "butter:raw", "hrniec:occupied"], "produces": ["potato:mashed", "milk:mashed", "butter:mashed"]},
+        {"text": "Rozlož mleté morčacie mäso so zeleninou do pekáča. Navrch natri zemiakovú kašu, povrch prečesaj vidličkou a rozsyp naň tvrdý syr. Pri väčšej dávke použi dva pekáče.", "requires": ["turkey:cooked", "onion:cooked", "carrot:cooked", "garlic:cooked", "peas:cooked", "flour:cooked", "thyme:cooked", "paste:cooked", "oil:used", "potato:mashed", "milk:mashed", "butter:mashed", "cheese:grated", "pekac:ready", "velka_panvica:occupied", "hrniec:occupied"], "produces": ["turkey:layered", "onion:layered", "carrot:layered", "garlic:layered", "peas:layered", "flour:layered", "thyme:layered", "paste:layered", "oil:layered", "potato:layered", "milk:layered", "butter:layered", "cheese:layered", "pekac:occupied", "velka_panvica:free", "hrniec:free"]},
+        {"text": "Peč zemiaky s mäsom v pekáči v rúre pri 200 °C 20 minút, kým bude povrch zlatistý a omáčka na okrajoch bublá.", "requires": ["potato:layered", "pekac:occupied"], "produces": ["potato:baked"]},
+        {"text": "Nechaj nákyp 5 minút postáť. Rozdeľ ho na {portions} porcií a podávaj.", "requires": ["potato:baked", "turkey:layered", "onion:layered", "carrot:layered", "garlic:layered", "peas:layered", "flour:layered", "thyme:layered", "paste:layered", "oil:layered", "milk:layered", "butter:layered", "cheese:layered", "pekac:occupied"], "produces": ["potato:served", "turkey:served", "onion:served", "carrot:served", "garlic:served", "peas:served", "flour:served", "thyme:served", "paste:served", "oil:served", "milk:served", "butter:served", "cheese:served", "pekac:free"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Nákyp nechaj vychladnúť najviac 2 hodiny, nakrájaj ho na porcie, ulož do uzavretých nádob a odlož do chladničky. Zjedz ho do 3 dní. Prehrej ho prikrytý v rúre pri 180 °C asi 20 minút, kým bude horúci."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "modern_shepherd_pie_turkey",
+    "editorial_lane": "high_protein",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/pastiersky-kolac-shepherds-pie-fotorecept/15488-recept.html", "title": "Pastiersky koláč - Shepherd´s Pie (fotorecept) - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/81259/pastiersky-kolac-s-kapustou-fantasticky-obed-ci-vecera/", "title": "Pastiersky koláč s kapustou: Fantastický obed či večera  | Dobruchut.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "recipes": [
+    {
+      "id": "modern_kofta_couscous",
+      "version": 2,
+      "active": true,
+      "name_template": "Kofta z mletého mäsa s kuskusom",
+      "family": "modern_kofta_couscous",
+      "method": "pan",
+      "minutes": 50,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["veľká panvica", "hrniec", "miska", "malá miska", "šalátová misa", "nôž", "doska na krájanie", "strúhadlo"],
+      "slots": [
+        {"key": "beef", "role": "protein", "candidates": ["beef_mince"], "amount_per_adult": "150", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "crumbs", "role": "starch", "candidates": ["breadcrumbs"], "amount_per_adult": "10", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "30", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno nastrúhaná"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "cumin", "role": "seasoning", "candidates": ["cumin"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "couscous", "role": "starch", "candidates": ["couscous"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "100"},
+        {"key": "yogurt", "role": "dairy", "candidates": ["plain_yogurt"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "lemon", "role": "seasoning", "candidates": ["lemon"], "amount_per_adult": "0.25", "unit": "piece", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "cucumber", "role": "vegetable", "candidates": ["cucumber"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "dressing", "role": "fat", "candidates": ["oil"], "amount_per_adult": "5", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Ošúp {onion.amount} {onion.name} a nastrúhaj ju najemno. Nakrájaj {garlic.amount} {garlic.name} najemno a {parsley.amount} {parsley.name} nadrobno.", "requires": ["onion:raw", "garlic:raw", "parsley:raw"], "produces": ["onion:grated", "garlic:cut", "parsley:cut"]},
+        {"text": "Premiešaj v miske {beef.amount} {beef.name}, {crumbs.amount} {crumbs.name}, cibuľu, cesnak, polovicu petržlenovej vňate, {cumin.amount} {cumin.name}, {paprika.amount} {paprika.name}, trochu soli a čierneho korenia. Zmes rukami dobre premiešaj a mokrými rukami z nej vytvaruj podlhovasté kofty dlhé asi 8 cm.", "requires": ["beef:raw", "crumbs:raw", "onion:grated", "garlic:cut", "parsley:cut", "cumin:raw", "paprika:raw", "miska:free"], "produces": ["beef:shaped", "crumbs:shaped", "onion:shaped", "garlic:shaped", "parsley:split", "cumin:shaped", "paprika:shaped", "miska:occupied"]},
+        {"text": "Priveď {couscous.water} vody s trochou soli v hrnci na silnom ohni do varu, kým začne bublať. Odstav hrniec z ohňa, vsyp {couscous.amount} {couscous.name} a premiešaj. Prikry hrniec a nechaj kuskus 5 minút odstáť, kým vsiakne všetku vodu. Potom ho prehrab vidličkou, aby sa zrnká oddelili.", "requires": ["couscous:raw", "hrniec:free"], "produces": ["couscous:cooked", "hrniec:occupied"]},
+        {"text": "Nakrájaj {tomato.amount} {tomato.name} a {cucumber.amount} {cucumber.name} na malé kocky. Nakrájaj {lemon.amount} {lemon.name} na polovice a vytlač z neho šťavu.", "requires": ["tomato:raw", "cucumber:raw", "lemon:raw"], "produces": ["tomato:cut", "cucumber:cut", "lemon:juiced"]},
+        {"text": "Premiešaj v šalátovej mise paradajky, uhorku, zvyšnú petržlenovú vňať, polovicu citrónovej šťavy, {dressing.amount} {dressing.name} a trochu soli. Premiešaj v malej miske {yogurt.amount} {yogurt.name}, zvyšnú citrónovú šťavu a trochu soli.", "requires": ["tomato:cut", "cucumber:cut", "parsley:split", "lemon:juiced", "dressing:raw", "yogurt:raw", "salatova_misa:free", "mala_miska:free"], "produces": ["tomato:salad", "cucumber:salad", "parsley:used", "lemon:used", "dressing:salad", "yogurt:sauce", "salatova_misa:occupied", "mala_miska:occupied"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj kofty z mletého hovädzieho mäsa vo veľkej panvici na strednom ohni 10 minút, kým budú zo všetkých strán zlatisté a v strede nebudú ružové. Počas pečenia ich opatrne otáčaj. Pri väčšej dávke ich opekaj po častiach.", "requires": ["oil:raw", "beef:shaped", "velka_panvica:free", "miska:occupied"], "produces": ["oil:used", "beef:cooked", "velka_panvica:occupied", "miska:free"]},
+        {"text": "Rozdeľ kuskus a kofty na {portions} porcií. Vedľa polož paradajkový šalát, kofty polej jogurtovou omáčkou a podávaj.", "requires": ["beef:cooked", "crumbs:shaped", "onion:shaped", "garlic:shaped", "cumin:shaped", "paprika:shaped", "oil:used", "couscous:cooked", "tomato:salad", "cucumber:salad", "parsley:used", "lemon:used", "dressing:salad", "yogurt:sauce", "hrniec:occupied", "velka_panvica:occupied", "salatova_misa:occupied", "mala_miska:occupied"], "produces": ["beef:served", "crumbs:served", "onion:served", "garlic:served", "cumin:served", "paprika:served", "oil:served", "couscous:served", "tomato:served", "cucumber:served", "parsley:served", "lemon:served", "dressing:served", "yogurt:served", "hrniec:free", "velka_panvica:free", "salatova_misa:free", "mala_miska:free"]}
+      ],
+      "storage": {"refrigerated_days": 2, "instruction": "Kofty s kuskusom, šalát a jogurtovú omáčku ulož oddelene do uzavretých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 2 dní. Kofty s kuskusom prehrej do horúca, šalát a omáčku podávaj studené."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "modern_kofta_couscous",
+    "editorial_lane": "modern_family",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/kofte-so-zeleninou-fotorecept/75200-recept.html", "title": "Köfte so zeleninou (fotorecept) - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/76069/najchutnejsie-turecke-fasirky-kofte-videorecept/", "title": "Turecké fašírky Köfte, VIDEORECEPT | Dobruchut.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

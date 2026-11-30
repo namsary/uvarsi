@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "db6f1ab092f7ab43b652da1ad2d03b0a7f2143c61048f38391026a2ccfae8fad",
+  "promoted_to": "03-one-pot.json",
+  "recipe_ids": [
+    "modern_pork_goulash_noodles"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

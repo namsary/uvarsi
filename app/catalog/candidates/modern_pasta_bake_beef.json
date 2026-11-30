@@ -1,0 +1,48 @@
+{
+  "recipes": [
+    {
+      "id": "modern_pasta_bake_beef",
+      "version": 2,
+      "active": true,
+      "name_template": "Zapekané cestoviny s mletým mäsom",
+      "family": "modern_pasta_bake_beef",
+      "method": "oven",
+      "minutes": 60,
+      "modes": ["standard"],
+      "equipment": ["hrniec", "veľká panvica", "pekáč", "sitko", "nôž", "doska na krájanie", "strúhadlo"],
+      "slots": [
+        {"key": "pasta", "role": "starch", "candidates": ["pasta"], "amount_per_adult": "85", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "60"},
+        {"key": "beef", "role": "protein", "candidates": ["beef_mince"], "amount_per_adult": "110", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "50", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "200", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na malé kocky"},
+        {"key": "paste", "role": "vegetable", "candidates": ["tomato_paste"], "amount_per_adult": "25", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null, "water_ml_per_adult": "80"},
+        {"key": "oregano", "role": "seasoning", "candidates": ["oregano"], "amount_per_adult": "0.5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "cheese", "role": "dairy", "candidates": ["hard_cheese"], "amount_per_adult": "30", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "nahrubo nastrúhaný"},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nakrájaj {onion.amount} {onion.name} nadrobno, {garlic.amount} {garlic.name} najemno, {tomato.amount} {tomato.name} na malé kocky a {parsley.amount} {parsley.name} nadrobno. Nakrájaj {cheese.amount} {cheese.name} na kúsky a nastrúhaj ho nahrubo.", "requires": ["onion:raw", "garlic:raw", "tomato:raw", "parsley:raw", "cheese:raw"], "produces": ["onion:cut", "garlic:cut", "tomato:cut", "parsley:cut", "cheese:grated"]},
+        {"text": "Rozohrej {oil.amount} {oil.name} vo veľkej panvici na strednom ohni 2 minúty, kým sa začne lesknúť. Opekaj cibuľu vo veľkej panvici na strednom ohni 5 minút, kým zmäkne. Pridaj {beef.amount} {beef.name} a cesnak do panvice. Opekaj mleté hovädzie mäso s cibuľou na strednom ohni 7 minút, kým sa rozdrobí a bude zlatisté. Pri väčšej dávke mäso opekaj po častiach.", "requires": ["oil:raw", "onion:cut", "beef:raw", "garlic:cut", "velka_panvica:free"], "produces": ["oil:used", "onion:cooked", "beef:browned", "garlic:cooked", "velka_panvica:occupied"]},
+        {"text": "Vmiešaj {paste.amount} {paste.name} a {oregano.amount} {oregano.name}. Pridaj paradajky do panvice a prilej {paste.water} vody. Var paradajky s mletým mäsom vo veľkej panvici na miernom ohni 15 minút, kým sa paradajky rozpadnú a omáčka jemne bublá. Dochuť ju soľou a čiernym korením.", "requires": ["paste:raw", "oregano:raw", "tomato:cut", "beef:browned", "velka_panvica:occupied"], "produces": ["paste:cooked", "oregano:cooked", "tomato:sauce", "beef:sauce"]},
+        {"text": "Predhrej rúru na 200 °C.", "requires": ["pekac:free"], "produces": ["pekac:ready"]},
+        {"text": "Uvar {pasta.amount} {pasta.name} v hrnci s osolenou vodou na strednom ohni 7 minút, o 2 minúty kratšie, ako píše obal, kým budú takmer mäkké. Odober z hrnca {pasta.water} vody a potom cestoviny sceď cez sitko.", "requires": ["pasta:raw", "hrniec:free", "sitko:free"], "produces": ["pasta:cooked", "hrniec:free", "sitko:free"]},
+        {"text": "Vmiešaj cestoviny do panvice. Ak je omáčka hustá, prilievaj po troškách odloženú vodu z cestovín, kým bude šťavnatá a cestoviny budú voľne obalené. Rozlož cestoviny s omáčkou do pekáča a navrch rozsyp tvrdý syr. Pri väčšej dávke použi dva pekáče.", "requires": ["pasta:cooked", "beef:sauce", "tomato:sauce", "paste:cooked", "oregano:cooked", "onion:cooked", "garlic:cooked", "oil:used", "cheese:grated", "velka_panvica:occupied", "pekac:ready"], "produces": ["pasta:assembled", "beef:assembled", "tomato:assembled", "paste:assembled", "oregano:assembled", "onion:assembled", "garlic:assembled", "oil:assembled", "cheese:assembled", "velka_panvica:free", "pekac:occupied"]},
+        {"text": "Peč cestoviny v pekáči v rúre pri 200 °C 20 minút, kým sa syr roztopí, bude zlatistý a omáčka na okrajoch bublá.", "requires": ["pasta:assembled", "pekac:occupied"], "produces": ["pasta:baked"]},
+        {"text": "Nechaj cestoviny 5 minút postáť. Rozdeľ ich na {portions} porcií, navrch rozsyp petržlenovú vňať a podávaj.", "requires": ["pasta:baked", "beef:assembled", "tomato:assembled", "paste:assembled", "oregano:assembled", "onion:assembled", "garlic:assembled", "oil:assembled", "cheese:assembled", "parsley:cut", "pekac:occupied"], "produces": ["pasta:served", "beef:served", "tomato:served", "paste:served", "oregano:served", "onion:served", "garlic:served", "oil:served", "cheese:served", "parsley:served", "pekac:free"]}
+      ],
+      "storage": {"refrigerated_days": 3, "instruction": "Zapekané cestoviny nechaj vychladnúť najviac 2 hodiny, rozdeľ ich do plytkých nádob a odlož do chladničky. Zjedz ich do 3 dní. Pred prehriatím ich pokvapkaj lyžicou vody a prehrej prikryté v rúre pri 180 °C asi 15 minút, kým budú horúce."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "modern_pasta_bake_beef",
+    "editorial_lane": "modern_family",
+    "core": true,
+    "references": [
+      {"url": "https://dobruchut.aktuality.sk/recept/81552/jednoduche-zapekane-cestoviny-s-mletym-masom-skvely-obed-hotovy-behom-par-minut/", "title": "Jednoduché zapekané cestoviny s mletým mäsom: Skvelý obed hotový behom pár minút! | Dobruchut.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/pastitsio-zapekane-makarony-s-mletym-masom/92003-recept.html", "title": "Pastitsio - zapekané makaróny s mletým mäsom - recept | Varecha.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

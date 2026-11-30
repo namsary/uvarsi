@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "d9f33f5850d5fe60ad828066b271d08bf5b9abb85d7e96d4c1ce8bd2dc96c4db",
+  "promoted_to": "02-oven.json",
+  "recipe_ids": [
+    "modern_chicken_enchiladas"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

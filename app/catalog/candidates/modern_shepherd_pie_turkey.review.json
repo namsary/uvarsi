@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "eedd633e44e35fa49665faed3288770b5d7b75e70ed408697740f3812abe8021",
+  "promoted_to": "02-oven.json",
+  "recipe_ids": [
+    "modern_shepherd_pie_turkey"
+  ],
+  "reviewed_by": "Claude (Uvar.si QA) podľa preferencií Martina",
+  "reviewed_on": "2026-11-26"
+}

@@ -1,0 +1,53 @@
+{
+  "recipes": [
+    {
+      "id": "modern_bbq_chicken_wedges",
+      "version": 2,
+      "active": true,
+      "name_template": "Kura na BBQ spôsob so zemiakovými mesiačikmi",
+      "family": "modern_bbq_chicken_wedges",
+      "method": "oven",
+      "minutes": 70,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["plech", "pekáč", "miska", "šalátová misa", "papier na pečenie", "nôž", "doska na krájanie", "strúhadlo"],
+      "slots": [
+        {"key": "chicken", "role": "protein", "candidates": ["chicken_drumstick"], "amount_per_adult": "280", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null},
+        {"key": "potato", "role": "starch", "candidates": ["potato"], "amount_per_adult": "250", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na mesiačiky"},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "paste", "role": "vegetable", "candidates": ["tomato_paste"], "amount_per_adult": "25", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "sugar", "role": "seasoning", "candidates": ["sugar"], "amount_per_adult": "10", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "vinegar", "role": "seasoning", "candidates": ["apple_cider_vinegar"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "soy", "role": "seasoning", "candidates": ["soy_sauce"], "amount_per_adult": "10", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "mustard", "role": "seasoning", "candidates": ["mustard"], "amount_per_adult": "5", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "paprika", "role": "seasoning", "candidates": ["paprika_powder"], "amount_per_adult": "2", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "cabbage", "role": "vegetable", "candidates": ["white_cabbage"], "amount_per_adult": "90", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na tenké rezance"},
+        {"key": "carrot", "role": "vegetable", "candidates": ["carrot"], "amount_per_adult": "40", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "yogurt", "role": "dairy", "candidates": ["plain_yogurt"], "amount_per_adult": "40", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "mayo", "role": "fat", "candidates": ["mayonnaise"], "amount_per_adult": "10", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Predhrej rúru na 200 °C.", "requires": ["plech:free", "pekac:free"], "produces": ["plech:ready", "pekac:ready"]},
+        {"text": "Nakrájaj {garlic.amount} {garlic.name} najemno. Premiešaj v miske {paste.amount} {paste.name}, {sugar.amount} {sugar.name}, {vinegar.amount} {vinegar.name}, {soy.amount} {soy.name}, {mustard.amount} {mustard.name}, {paprika.amount} {paprika.name}, cesnak a lyžicu vody na hustú BBQ omáčku.", "requires": ["garlic:raw", "paste:raw", "sugar:raw", "vinegar:raw", "soy:raw", "mustard:raw", "paprika:raw", "miska:free"], "produces": ["garlic:sauce", "paste:sauce", "sugar:sauce", "vinegar:sauce", "soy:sauce", "mustard:sauce", "paprika:sauce", "miska:occupied"]},
+        {"text": "Osuš {chicken.amount} {chicken.name} papierovou utierkou a ľahko ich osoľ. Obaľ kuracie paličky v polovici BBQ omáčky. Rozlož kuracie paličky na plech vyložený papierom na pečenie.", "requires": ["chicken:raw", "garlic:sauce", "plech:ready", "papier_na_pecenie:free"], "produces": ["chicken:glazed", "plech:occupied", "papier_na_pecenie:used"]},
+        {"text": "Nakrájaj {potato.amount} {potato.name} so šupkou na mesiačiky. Nalej {oil.amount} {oil.name} do pekáča. Vlož zemiaky do pekáča, osoľ ich a premiešaj s olejom, aby boli obalené. Rozlož zemiaky v jednej vrstve, pri väčšej dávke použi dva pekáče.", "requires": ["potato:raw", "oil:raw", "pekac:ready"], "produces": ["potato:oiled", "oil:used", "pekac:occupied"]},
+        {"text": "Peč kuracie paličky a zemiaky v rúre pri 200 °C 30 minút, kým budú zemiaky na hranách zlatisté.", "requires": ["chicken:glazed", "potato:oiled", "plech:occupied", "pekac:occupied"], "produces": ["chicken:roasting", "potato:roasting"]},
+        {"text": "Vyber plech s mäsom z rúry. Natri zvyšnú BBQ omáčku na kuracie paličky. Peč kuracie paličky so zemiakmi v rúre pri 200 °C ešte 15 minút, kým bude omáčka lepkavá, mäso zlatisté a pri kosti už nebude ružové.", "requires": ["chicken:roasting", "potato:roasting", "paste:sauce", "sugar:sauce", "vinegar:sauce", "soy:sauce", "mustard:sauce", "paprika:sauce", "plech:occupied", "miska:occupied"], "produces": ["chicken:cooked", "potato:cooked", "paste:cooked", "sugar:cooked", "vinegar:cooked", "soy:cooked", "mustard:cooked", "paprika:cooked", "garlic:cooked", "miska:free"]},
+        {"text": "Nakrájaj {cabbage.amount} {cabbage.name} na tenké rezance. Ošúp {carrot.amount} {carrot.name} a nastrúhaj ju nahrubo. Kapustu v šalátovej mise ľahko osoľ a rukami ju 1 minútu premačkaj, aby zmäkla. Premiešaj v mise kapustu, mrkvu, {yogurt.amount} {yogurt.name}, {mayo.amount} {mayo.name} a čierne korenie.", "requires": ["cabbage:raw", "carrot:raw", "yogurt:raw", "mayo:raw", "salatova_misa:free"], "produces": ["cabbage:salad", "carrot:salad", "yogurt:salad", "mayo:salad", "salatova_misa:occupied"]},
+        {"text": "Rozdeľ kuracie paličky, zemiakové mesiačiky a kapustový šalát na {portions} porcií a podávaj.", "requires": ["chicken:cooked", "potato:cooked", "oil:used", "paste:cooked", "sugar:cooked", "vinegar:cooked", "soy:cooked", "mustard:cooked", "paprika:cooked", "garlic:cooked", "cabbage:salad", "carrot:salad", "yogurt:salad", "mayo:salad", "plech:occupied", "pekac:occupied", "salatova_misa:occupied"], "produces": ["chicken:served", "potato:served", "oil:served", "paste:served", "sugar:served", "vinegar:served", "soy:served", "mustard:served", "paprika:served", "garlic:served", "cabbage:served", "carrot:served", "yogurt:served", "mayo:served", "plech:free", "pekac:free", "salatova_misa:free"]}
+      ],
+      "storage": {"refrigerated_days": 2, "instruction": "Kuracie paličky so zemiakmi a kapustový šalát ulož oddelene do uzavretých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 2 dní. Mäso so zemiakmi prehrej v rúre pri 200 °C asi 15 minút, kým bude horúce, šalát podávaj studený."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "modern_bbq_chicken_wedges",
+    "editorial_lane": "modern_family",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/marinovane-kuracie-palicky-a-domaca-bbq-omacka/80695-recept.html", "title": "Marinované kuracie paličky a domáca BBQ omáčka - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/84266/stavnate-pecene-kuracie-stehna-v-maslovej-marinade-s-domacou-bbq-omackou-maso-odpadava-od-kosti-a-korka-chyti-lepkavy-lesk/", "title": "Šťavnaté pečené kuracie stehná v maslovej marináde s domácou BBQ omáčkou: Mäso odpadáva od kosti a kôrka chytí lepkavý lesk | Dobruchut.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://varecha.pravda.sk/recepty/v-trube-pecene-zemiakove-mesiaciky/46966-recept.html", "title": "V trúbe pečené zemiakové mesiačiky - recept | Varecha.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}

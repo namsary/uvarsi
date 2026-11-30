@@ -1,0 +1,50 @@
+{
+  "recipes": [
+    {
+      "id": "modern_chicken_souvlaki_couscous",
+      "version": 2,
+      "active": true,
+      "name_template": "Kurací souvlaki s kuskusom",
+      "family": "modern_chicken_souvlaki_couscous",
+      "method": "pan",
+      "minutes": 45,
+      "modes": ["standard", "high_protein"],
+      "equipment": ["veľká panvica", "hrniec", "miska", "malá miska", "šalátová misa", "nôž", "doska na krájanie", "strúhadlo"],
+      "slots": [
+        {"key": "chicken", "role": "protein", "candidates": ["chicken_breast"], "amount_per_adult": "170", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": "na kocky veľké asi 3 cm"},
+        {"key": "couscous", "role": "starch", "candidates": ["couscous"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "main", "cut": null, "water_ml_per_adult": "100"},
+        {"key": "lemon", "role": "seasoning", "candidates": ["lemon"], "amount_per_adult": "0.25", "unit": "piece", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oil", "role": "fat", "candidates": ["oil"], "amount_per_adult": "15", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "oregano", "role": "seasoning", "candidates": ["oregano"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "garlic", "role": "aromatic", "candidates": ["garlic"], "amount_per_adult": "4", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "najemno"},
+        {"key": "yogurt", "role": "dairy", "candidates": ["plain_yogurt"], "amount_per_adult": "80", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "cucumber", "role": "vegetable", "candidates": ["cucumber"], "amount_per_adult": "70", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": null},
+        {"key": "dill", "role": "seasoning", "candidates": ["dill"], "amount_per_adult": "1", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": null},
+        {"key": "tomato", "role": "vegetable", "candidates": ["tomato"], "amount_per_adult": "100", "unit": "g", "child_factor": "0.6", "required": true, "use": "addition", "cut": "na kocky"},
+        {"key": "onion", "role": "aromatic", "candidates": ["onion"], "amount_per_adult": "25", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "na tenké plátky"},
+        {"key": "parsley", "role": "seasoning", "candidates": ["parsley"], "amount_per_adult": "3", "unit": "g", "child_factor": "0.5", "required": true, "use": "addition", "cut": "nadrobno"},
+        {"key": "dressing", "role": "fat", "candidates": ["oil"], "amount_per_adult": "5", "unit": "ml", "child_factor": "0.5", "required": true, "use": "addition", "cut": null}
+      ],
+      "pantry_basics": ["water", "salt", "black_pepper"],
+      "instructions": [
+        {"text": "Nakrájaj {chicken.amount} {chicken.name} na kocky veľké asi 3 cm a {garlic.amount} {garlic.name} najemno.", "requires": ["chicken:raw", "garlic:raw"], "produces": ["chicken:cut", "garlic:cut"]},
+        {"text": "Nakrájaj {lemon.amount} {lemon.name} na polovice a vytlač z neho šťavu. Premiešaj v miske polovicu šťavy, {oil.amount} {oil.name}, {oregano.amount} {oregano.name}, polovicu cesnaku, soľ a čierne korenie. Obaľ v marináde kuracie prsia a nechaj ich 20 minút marinovať v chladničke.", "requires": ["lemon:raw", "oil:raw", "oregano:raw", "garlic:cut", "chicken:cut", "miska:free"], "produces": ["lemon:juiced", "oil:marinade", "oregano:marinade", "garlic:split", "chicken:marinated", "miska:occupied"]},
+        {"text": "Priveď {couscous.water} vody s trochou soli v hrnci na silnom ohni do varu, kým začne bublať. Odstav hrniec z ohňa, vsyp {couscous.amount} {couscous.name} a premiešaj. Prikry hrniec a nechaj kuskus 5 minút odstáť, kým vsiakne všetku vodu. Potom ho prehrab vidličkou, aby sa zrnká oddelili.", "requires": ["couscous:raw", "hrniec:free"], "produces": ["couscous:cooked", "hrniec:occupied"]},
+        {"text": "Ošúp {cucumber.amount} {cucumber.name}, nastrúhaj ju nahrubo a rukami z nej vytlač vodu. Premiešaj v malej miske {yogurt.amount} {yogurt.name}, {dill.amount} {dill.name}, uhorku a zvyšný cesnak. Tzatziki ľahko osoľ.", "requires": ["cucumber:raw", "yogurt:raw", "dill:raw", "garlic:split", "mala_miska:free"], "produces": ["cucumber:tzatziki", "yogurt:tzatziki", "dill:tzatziki", "garlic:used", "mala_miska:occupied"]},
+        {"text": "Nakrájaj {tomato.amount} {tomato.name} na kocky, {onion.amount} {onion.name} na tenké plátky a {parsley.amount} {parsley.name} nadrobno. Zeleninu daj do šalátovej misy, vylej na ňu zvyšnú citrónovú šťavu a {dressing.amount} {dressing.name}, ľahko ju osoľ a premiešaj.", "requires": ["tomato:raw", "onion:raw", "parsley:raw", "lemon:juiced", "dressing:raw", "salatova_misa:free"], "produces": ["tomato:salad", "onion:salad", "parsley:salad", "lemon:used", "dressing:salad", "salatova_misa:occupied"]},
+        {"text": "Rozohrej veľkú panvicu na strednom ohni 2 minúty. Opekaj marinované kuracie prsia aj s marinádou vo veľkej panvici na strednom ohni 8 minút, kým budú zo všetkých strán zlatisté a v strede nebudú ružové. Pri väčšej dávke mäso opekaj po častiach.", "requires": ["chicken:marinated", "oil:marinade", "oregano:marinade", "velka_panvica:free", "miska:occupied"], "produces": ["chicken:cooked", "oil:cooked", "oregano:cooked", "velka_panvica:occupied", "miska:free"]},
+        {"text": "Rozdeľ kuskus na {portions} porcií. Navrch polož kurací souvlaki, vedľa paradajkový šalát a tzatziki a podávaj.", "requires": ["couscous:cooked", "chicken:cooked", "oil:cooked", "oregano:cooked", "garlic:used", "lemon:used", "cucumber:tzatziki", "yogurt:tzatziki", "dill:tzatziki", "tomato:salad", "onion:salad", "parsley:salad", "dressing:salad", "hrniec:occupied", "velka_panvica:occupied", "mala_miska:occupied", "salatova_misa:occupied"], "produces": ["couscous:served", "chicken:served", "oil:served", "oregano:served", "garlic:served", "lemon:served", "cucumber:served", "yogurt:served", "dill:served", "tomato:served", "onion:served", "parsley:served", "dressing:served", "hrniec:free", "velka_panvica:free", "mala_miska:free", "salatova_misa:free"]}
+      ],
+      "storage": {"refrigerated_days": 2, "instruction": "Kuracie mäso s kuskusom, šalát a tzatziki ulož oddelene do uzavretých nádob a najneskôr do 2 hodín ich odlož do chladničky. Zjedz ich do 2 dní. Mäso s kuskusom prehrej do horúca, šalát a tzatziki podávaj studené."}
+    }
+  ],
+  "source_record": {
+    "recipe_id": "modern_chicken_souvlaki_couscous",
+    "editorial_lane": "modern_family",
+    "core": true,
+    "references": [
+      {"url": "https://varecha.pravda.sk/recepty/kuracie-souvlaki-s-tzatziki-a-salatom/94587-recept.html", "title": "Kuracie souvlaki s tzatziki a šalátom - recept | Varecha.sk", "accessed_on": "2026-11-26"},
+      {"url": "https://dobruchut.aktuality.sk/recept/12282/souvlaki/", "title": "Souvlaki | Dobruchut.sk", "accessed_on": "2026-11-26"}
+    ]
+  }
+}
