@@ -892,7 +892,7 @@ def test_every_local_render_blocking_stylesheet_is_shipped(page):
         assert path.is_file(), f"{page} odkazuje na chýbajúci render-critical {url}"
 
 
-LANDING_GZIP_CAP = 14_500
+LANDING_GZIP_CAP = 15_000
 
 
 def test_landing_stays_within_its_transfer_budget_at_deployed_gzip_level():
@@ -910,6 +910,12 @@ def test_landing_stays_within_its_transfer_budget_at_deployed_gzip_level():
     slotu) a skeleton stavu „ceny obnovujeme" — všetko bez obrázkov a bez
     novej požiadavky; Anton sa z landingu úplne vypustil. Landing má 14 110 B.
     Strop sa vedome dvíha na 14 500 B; praktická rezerva 300 B platí ďalej.
+
+    10. 12. 2026: viac výziev na registráciu. Medzi hero a cenníkom bolo na
+    mobile ~6 000 px bez tlačidla; pribudli výzvy po krokoch a po ukážke
+    týždňa, záverečná sekcia po otázkach a spodná lišta na mobile (CSS +
+    ~0,5 kB JS bez novej požiadavky). Landing má ~14 600 B, strop sa vedome
+    dvíha na 15 000 B.
     """
     compressed = len(gzip.compress(LANDING.read_bytes(), 5))
     assert compressed <= LANDING_GZIP_CAP, (

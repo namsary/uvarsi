@@ -624,9 +624,12 @@ def test_isolated_smoke_keeps_valid_previous_week_flyer_status_on_monday(
 
     assert complete is True
 
+    # Relácia sa overuje proti skutočným hodinám, takže pevné `now` z minulosti
+    # by po vypršaní jej platnosti dávalo 401. Pondelok drží `business_day`.
     result = server._authenticated_isolated_recipe_smoke(
         offers,
-        now=datetime(2026, 9, 7, 10, 0, tzinfo=timezone.utc),
+        now=datetime.now(timezone.utc),
+        business_day=business_day,
     )
 
     assert result["valid"] is True, json.dumps(result, sort_keys=True)
