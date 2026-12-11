@@ -23,6 +23,8 @@ SCORE_OFFER_COVERAGE = 20
 SCORE_PANTRY_USE = 14
 SCORE_STORE_PREFERENCE = 8
 PENALTY_PACKAGE_LEFTOVER = 6
+PENALTY_UNIT_PRICE = 15
+MAX_UNIT_PRICE_EXCESS = Decimal("2")
 PENALTY_RECENT_FAMILY = 18
 PENALTY_RECENT_METHOD = 12
 PENALTY_RECENT_TEMPLATE = 100
@@ -301,15 +303,45 @@ def _best_offer(
         compatible.append((candidate, leftover[1]))
     if not compatible:
         return None
+    unit_prices = {
+        candidate.offer_key: _unit_price(slot, ingredient, candidate)
+        for candidate, _packages in compatible
+    }
+    known = [price for price in unit_prices.values() if price is not None]
+    cheapest = min(known) if known else None
+
+    def unit_price_penalty(candidate: MatchedOffer) -> Decimal:
+        # Zľava v % a zvyšok balenia sa rátajú na porciu jedného dospelého,
+        # takže malé drahé balenie (24 × 250 g za 28,56 €) porazilo kilo za
+        # 2,29 €. Cena za kg/l/ks preto vstupuje do výberu (beta test B3).
+        price = unit_prices.get(candidate.offer_key)
+        if price is None or cheapest is None or cheapest <= _ZERO:
+            return _ZERO
+        excess = min(price / cheapest - 1, MAX_UNIT_PRICE_EXCESS)
+        return excess * PENALTY_UNIT_PRICE
+
     return min(
         compatible,
         key=lambda item: (
-            -_selection_value(slot, ingredient, item[0], pantry),
+            -(
+                _selection_value(slot, ingredient, item[0], pantry)
+                - unit_price_penalty(item[0])
+            ),
             item[0].sale_price * item[1],
             item[0].store,
             item[0].offer_key,
         ),
     )[0]
+
+
+def _unit_price(
+    slot: IngredientSlot, ingredient: Ingredient, offer: MatchedOffer
+) -> Decimal | None:
+    # Pri predaji na váhu je balením overená 1 kg, takže vzorec platí rovnako.
+    package = _quantity_in_unit(offer.package.content, slot.unit, ingredient)
+    if package is None or package.amount <= _ZERO or not offer.sale_price.is_finite():
+        return None
+    return offer.sale_price / package.amount
 
 
 @lru_cache(maxsize=4096)

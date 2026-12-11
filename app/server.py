@@ -34,6 +34,8 @@ import anyio.to_thread
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import JSONResponse, FileResponse, HTMLResponse, Response, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
+from fastapi.exception_handlers import http_exception_handler
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from webauthn import (
     generate_authentication_options,
     generate_registration_options,
@@ -384,6 +386,8 @@ PASSWORD_REQUEST_MESSAGE = (
     "Ak účet s touto adresou existuje, poslali sme pokyny na nastavenie hesla."
 )
 PASSWORD_LOGIN_FAILURE_MESSAGE = "E-mail alebo heslo nie sú správne."
+# Používateľ je prihlásený, takže e-mail nie je v hre; zlé je len heslo.
+CURRENT_PASSWORD_FAILURE_MESSAGE = "Zadané heslo nie je správne."
 PASSKEY_FAILURE_MESSAGE = (
     "Passkey sa nepodarilo overiť. Použi heslo alebo skús znova."
 )
@@ -888,6 +892,24 @@ SPRAVA_KOLIZIA_KLUCOV = (
     "Ceny z letákov sa práve nedajú spoľahlivo priradiť k výrobkom, tak ti "
     "radšej nič neukážeme, než by sme ukázali nesprávnu cenu. Pracujeme na tom."
 )
+
+
+@app.exception_handler(StarletteHTTPException)
+async def friendly_not_found(req: Request, exc: StarletteHTTPException):
+    """Neznáma stránka mimo /api dostane ľudskú 404, nie {"detail":"Not Found"}.
+
+    Caddy sem posiela aj 404 zo statického webu (/api/public/nenajdene), takže
+    návštevník nikdy neuvidí prázdnu bielu stránku ani surový JSON
+    (alfa test A1). API ostáva pri JSON, lebo ho číta appka.
+    """
+    if exc.status_code == 404 and not req.url.path.startswith("/api/"):
+        return HTMLResponse(NOT_FOUND_PAGE, status_code=404)
+    return await http_exception_handler(req, exc)
+
+
+@app.get("/api/public/nenajdene")
+def public_not_found_page():
+    return HTMLResponse(NOT_FOUND_PAGE, status_code=404)
 
 
 @app.exception_handler(OfferKeyCollision)
@@ -1755,12 +1777,12 @@ async def auth_register(req: Request):
     try:
         email = normalize_email(data.get("email"))
     except ValueError:
-        raise HTTPException(400, "Zadaj platný e-mail a heslo s 10 až 128 znakmi.")
+        raise HTTPException(400, "Zadaj platný e-mail aj s doménou, napríklad .sk alebo .com.")
     auth_account_rate_limit(account=email, operation="register", now=now)
     try:
         password = validate_password(data.get("password"))
     except ValueError:
-        raise HTTPException(400, "Zadaj platný e-mail a heslo s 10 až 128 znakmi.")
+        raise HTTPException(400, "Heslo musí mať 10 až 128 znakov.")
     pending_hash = await run_password_kdf(hash_password, password)
 
     with closing(db()) as con:
@@ -2210,7 +2232,7 @@ async def auth_password_change(req: Request):
     try:
         current_password = validate_password(data.get("current_password"))
     except ValueError:
-        raise HTTPException(401, PASSWORD_LOGIN_FAILURE_MESSAGE)
+        raise HTTPException(401, CURRENT_PASSWORD_FAILURE_MESSAGE)
     try:
         password = validate_password(data.get("password"))
     except ValueError:
@@ -2220,7 +2242,7 @@ async def auth_password_change(req: Request):
         email=user["email"], password=current_password, now=now, rehash=False
     )
     if authentication is None or authentication[0] != user["id"]:
-        raise HTTPException(401, PASSWORD_LOGIN_FAILURE_MESSAGE)
+        raise HTTPException(401, CURRENT_PASSWORD_FAILURE_MESSAGE)
     password_hash = await run_password_kdf(hash_password, password)
     try:
         update_authenticated_password(
@@ -2568,12 +2590,12 @@ async def account_reauth_password(req: Request):
     try:
         password = validate_password(data.get("password"))
     except ValueError:
-        raise HTTPException(401, PASSWORD_LOGIN_FAILURE_MESSAGE)
+        raise HTTPException(401, CURRENT_PASSWORD_FAILURE_MESSAGE)
     authentication = await authenticate_password_async(
         email=user["email"], password=password, now=now, rehash=False
     )
     if authentication is None or authentication[0] != user["id"]:
-        raise HTTPException(401, PASSWORD_LOGIN_FAILURE_MESSAGE)
+        raise HTTPException(401, CURRENT_PASSWORD_FAILURE_MESSAGE)
     with closing(db()) as con:
         token = account_data.create_reauth_token(
             con, user_id=user["id"], now=now
@@ -2737,21 +2759,34 @@ input{width:100%;min-height:48px;padding:13px 14px;border:1px solid var(--border
   box-shadow:0 3px 0 #C9A816}.action:disabled{background:#F0EEE7;color:var(--muted);box-shadow:none}
 .hint{font-size:14px;margin:7px 0 0}.status{min-height:24px;margin:13px 0 0;font-size:14px}
 a{color:var(--red);font-weight:800;text-underline-offset:3px}
+a.brand{color:var(--ink);text-decoration:none}.status.err{color:var(--red)}
 """
+
+
+NOT_FOUND_PAGE = f"""<!doctype html>
+<html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stránka sa nenašla · Uvar.si</title><meta name="robots" content="noindex">
+<style>{ACCOUNT_PAGE_STYLE}</style></head><body><main><a class="brand" href="/">Uvar<em>.si</em></a>
+<section class="card"><span class="eyebrow">Chyba 404</span><h1>Táto stránka tu nie je</h1>
+<p>Odkaz je možno starý alebo v ňom chýba písmeno. Jedálniček z aktuálnych akcií nájdeš v appke.</p>
+<p><a href="/app">Otvoriť appku</a> · <a href="/">Späť na úvod</a></p></section></main></body></html>"""
 
 
 ACCOUNT_CONFIRMATION_PAGE = f"""<!doctype html>
 <html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Potvrdenie účtu · Uvar.si</title><meta name="robots" content="noindex,nofollow,noarchive">
-<style>{ACCOUNT_PAGE_STYLE}</style></head><body><main><div class="brand">Uvar<em>.si</em></div>
+<style>{ACCOUNT_PAGE_STYLE}</style></head><body><main><a class="brand" href="/">Uvar<em>.si</em></a>
 <section class="card"><span class="eyebrow">Posledný krok</span><h1>Potvrď účet</h1>
 <p>Účet vznikne až po stlačení tlačidla. Samotné otvorenie odkazu nič nepotvrdí.</p>
 <button class="action" id="confirm" type="button">Potvrdiť účet</button>
-<p class="status" id="status" role="status" aria-live="polite"></p></section></main><script>
+<p class="status" id="status" role="status" aria-live="polite"></p><p class="hint" id="help" hidden>Odkaz nefunguje? <a href="/app">Prihlás sa</a>; nový odkaz si vyžiadaš cez „Zabudnuté heslo“ alebo novou registráciou.</p></section></main><script>
 let token=new URLSearchParams(location.hash.slice(1)).get('token')||'';
 history.replaceState(null,'',location.pathname);
 const button=document.getElementById('confirm');const statusNode=document.getElementById('status');let busy=false;
+const helpNode=document.getElementById('help');
+function fail(text){{statusNode.textContent=text;statusNode.classList.add('err');helpNode.hidden=false;}}
 button.textContent='Potvrdiť účet';
+if(!token){{button.hidden=true;fail('Odkaz je neúplný. Otvor ho priamo z e-mailu.');}}
 button.onclick=async()=>{{
   if(busy)return;busy=true;button.disabled=true;button.textContent='Pracujem…';statusNode.textContent='';
   try{{
@@ -2760,7 +2795,7 @@ button.onclick=async()=>{{
     const data=await response.json().catch(()=>({{}}));
     if(!response.ok)throw new Error(data.detail||'Potvrdenie sa nepodarilo. Vyžiadaj si nový odkaz.');
     token='';statusNode.textContent='Účet je potvrdený. Presmerúvame ťa…';location.replace(data.redirect||'/app');return;
-  }}catch(error){{statusNode.textContent=error&&error.message?error.message:'Nepodarilo sa pripojiť. Skontroluj pripojenie a skús to znova.';}}
+  }}catch(error){{fail(error&&error.message?error.message:'Nepodarilo sa pripojiť. Skontroluj pripojenie a skús to znova.');}}
   busy=false;button.disabled=false;button.textContent='Potvrdiť účet';
 }};
 </script></body></html>"""
@@ -2769,14 +2804,14 @@ button.onclick=async()=>{{
 PASSWORD_RESET_PAGE = f"""<!doctype html>
 <html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nové heslo · Uvar.si</title><meta name="robots" content="noindex,nofollow,noarchive">
-<style>{ACCOUNT_PAGE_STYLE}</style></head><body><main><div class="brand">Uvar<em>.si</em></div>
+<style>{ACCOUNT_PAGE_STYLE}</style></head><body><main><a class="brand" href="/">Uvar<em>.si</em></a>
 <section class="card"><span class="eyebrow">Zabezpečenie účtu</span><h1>Nastav nové heslo</h1>
 <p>Heslo sa odošle až po potvrdení. Použi 10 až 128 znakov.</p>
 <label for="password">Nové heslo</label><div class="password">
 <input id="password" type="password" autocomplete="new-password" minlength="10" maxlength="128">
 <button class="toggle" id="toggle" type="button" aria-pressed="false">Zobraziť heslo</button></div>
 <button class="action" id="submit" type="button">Uložiť heslo</button>
-<p class="status" id="status" role="status" aria-live="polite"></p></section></main><script>
+<p class="status" id="status" role="status" aria-live="polite"></p><p class="hint" id="help" hidden>Odkaz nefunguje? <a href="/app">Prihlás sa</a>; nový odkaz si vyžiadaš cez „Zabudnuté heslo“ alebo novou registráciou.</p></section></main><script>
 const fragment=new URLSearchParams(location.hash.slice(1));let token=fragment.get('token')||'';let purpose=fragment.get('purpose')||'reset';
 history.replaceState(null,'',location.pathname);
 const passwordNode=document.getElementById('password');const button=document.getElementById('submit');
@@ -2796,7 +2831,9 @@ button.onclick=async()=>{{
     if(!response.ok)throw new Error(data.detail||'Heslo sa nepodarilo uložiť.');
     token='';passwordNode.value='';statusNode.textContent='Heslo je uložené. Presmerúvame ťa…';location.replace(data.redirect||'/app');return;
   }}catch(error){{
-    statusNode.textContent=error&&error.message&&error.message!=='offline'?error.message:'Nepodarilo sa pripojiť. Skontroluj pripojenie a skús to znova.';
+    let text=error&&error.message&&error.message!=='offline'?error.message:'Nepodarilo sa pripojiť. Skontroluj pripojenie a skús to znova.';
+    if(text==='Neprihlásený')text='Odkaz na nastavenie hesla chýba alebo vypršal. Otvor ho znova z e-mailu.';
+    statusNode.textContent=text;statusNode.classList.add('err');document.getElementById('help').hidden=false;
   }}
   busy=false;button.disabled=false;button.textContent='Uložiť heslo';
 }};

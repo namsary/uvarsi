@@ -214,6 +214,8 @@ def model_helpers(html):
         nested(html, "function node(tag, className, text)"),
         nested(html, "function amount(value)"),
         nested(html, "function money(value)"),
+        nested(html, "function dn(item)"),
+        nested(html, "function fo(off)"),
         nested(html, "function itemsOf(data)"),
         nested(html, "function mondayIso(now)"),
         nested(html, "function sourcesAreCurrent(data, now)"),
@@ -244,8 +246,8 @@ if (text.indexOf('1,82 \\u20ac') === -1) process.exit(2);   // skutočná týžd
 if (text.indexOf('2,69 ') === -1) process.exit(3);          // skutočná akciová cena
 if (text.indexOf('Lidl') === -1) process.exit(4);
 if (text.indexOf('Kaufland') === -1) process.exit(5);
-if (text.indexOf('94,64 \\u20ac ro\\u010dne') === -1) process.exit(6); // presne 1,82 x 52
-if (text.toLowerCase().indexOf('ak by si') === -1) process.exit(7);  // podmienene, nie fakt
+if (text.indexOf('za rok by to bolo') === -1 || text.indexOf('94,64 \\u20ac') === -1) process.exit(6); // presne 1,82 x 52
+if (text.toLowerCase().indexOf('ak by to tak vyšlo') === -1) process.exit(7);  // podmienene, nie fakt
 if (text.indexOf('430') !== -1) process.exit(8);
 if (text.indexOf('undefined') !== -1) process.exit(9);
 if (text.indexOf('1,82 \\u20ac \\u00d7 52') === -1) process.exit(13); // transparentny vypocet
@@ -296,8 +298,8 @@ function annualFor(usetris) {
   renderModel(payload, NOW);
   return textOf(modelBody);
 }
-if (annualFor('1,00').indexOf('52 \\u20ac ro\\u010dne') === -1) process.exit(1);
-if (annualFor('2,00').indexOf('104 \\u20ac ro\\u010dne') === -1) process.exit(2);
+if (annualFor('1,00').indexOf('52 \\u20ac') === -1) process.exit(1);
+if (annualFor('2,00').indexOf('104 \\u20ac') === -1) process.exit(2);
 process.exit(0);
 """,
     )

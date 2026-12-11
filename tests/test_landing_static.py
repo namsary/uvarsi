@@ -134,3 +134,25 @@ def test_hidden_status_line_really_disappears_on_the_published_landing(tmp_path)
     rendered = index.read_text(encoding="utf-8")
     assert "[hidden]{display:none!important}" in rendered
     assert '<p class="rcpt-proof" id="landing-status" aria-live="polite" hidden>' in rendered
+
+
+def test_multi_pack_item_shows_pack_count_next_to_total_price(tmp_path):
+    """Cena položky je za všetky balenia; bez počtu by 9 × 250 g paradajok
+    za 11,61 € vyzeralo ako cena jedného balenia."""
+    index = tmp_path / "index.html"
+    blank_index(index)
+    payload = current_payload()
+    item = payload["receipt"]["meals"][0]["items"][0]
+    item.update(name="Cherry paradajky 250 g", unit="balenie", quantity=9)
+    payload["receipt"]["meals"][0]["items"].append({
+        **item,
+        "offer_key": "offer-2",
+        "name": "Cibuľa 1 kg",
+        "quantity": 1,
+    })
+
+    publish_landing_html(index, payload, today=TODAY)
+    html = index.read_text(encoding="utf-8")
+
+    assert "9× Cherry paradajky 250 g · Lidl" in html
+    assert "× Cibuľa" not in html

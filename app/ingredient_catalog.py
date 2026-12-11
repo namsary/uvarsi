@@ -105,6 +105,28 @@ INGREDIENT_AMBIGUOUS_OFFER_FORMS = MappingProxyType(
 )
 INGREDIENT_FORBIDDEN_OFFER_QUALIFIERS = MappingProxyType(
     {
+        # Sladký/ochutený cottage nepatrí do slaného jedla (alfa test A13).
+        "cottage_cheese": frozenset(
+            (
+                ("sladká",),
+                ("sladka",),
+                ("sladký",),
+                ("sladky",),
+                ("ochutený",),
+                ("ochuteny",),
+                ("s",),
+                ("so",),
+            )
+        ),
+        # Fritovací olej sa predáva v 3–5 l baleniach na fritovanie; do
+        # receptu s pár lyžicami oleja by pridal 10 € (alfa test A13).
+        "oil": frozenset(
+            (
+                ("fritovací",),
+                ("fritovaci",),
+                ("fritovanie",),
+            )
+        ),
         # Eidam and Gouda are grated hard cheese only as a plain block or
         # counter piece; breaded, processed, sliced or flavoured products
         # are different foods in a recipe.
@@ -564,17 +586,6 @@ INGREDIENT_FORBIDDEN_OFFER_QUALIFIERS = MappingProxyType(
             )
         ),
         # Smoked pork meat for cooking, not poultry or ready sliced ham.
-        "smoked_pork": frozenset(
-            (
-                ("kuracie",),
-                ("morčacie",),
-                ("morcacie",),
-                ("s", "kosťou"),
-                ("s", "kostou"),
-                ("koleno",),
-                ("rebierka",),
-            )
-        ),
         # Raw fresh ribs; smoked, marinated or ready-roasted ribs are
         # different products.
         "pork_ribs": frozenset(

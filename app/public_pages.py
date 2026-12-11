@@ -7,6 +7,11 @@ from html import escape
 from urllib.parse import urlsplit
 
 try:
+    from .landing_data import item_display_name
+except ImportError:  # spúšťané priamo z /opt/uvarsi/app
+    from landing_data import item_display_name
+
+try:
     from .landing_data import (
         HISTORICAL_LANDING_STATE,
         public_landing_payload,
@@ -270,7 +275,7 @@ def _weekly_body(payload: dict) -> str:
                 )
             items_markup.append(
                 "<li>"
-                f"<strong>{_safe_text(item['name'])}</strong> "
+                f"<strong>{_safe_text(item_display_name(item))}</strong> "
                 f"({_safe_text(item['store'])}, {_safe_text(unit)}) "
                 f'<span class="price">{_safe_text(item["price"])} €</span>'
                 f"{original}"
@@ -288,8 +293,8 @@ def _weekly_body(payload: dict) -> str:
     return (
         f'<p class="lede">Aktuálny týždenný jedálniček pre { _safe_text(payload["week_label"]) } '
         "stojí na aktuálne platných letákoch a priamo odpovedá, čo sa oplatí variť tento týždeň.</p>"
-        f'<div class="card"><p><strong>Priama odpoveď:</strong> Tento týždeň má zmysel postaviť varenie okolo '
-        f'{_safe_text(receipt["meals"][0]["name"])} a ďalších overených akciových položiek.</p>'
+        f'<div class="card"><p><strong>Priama odpoveď:</strong> Tento týždeň sa oplatí variť napríklad jedlo '
+        f'„{_safe_text(receipt["meals"][0]["name"])}“ a ďalšie jedlá z overených akciových položiek.</p>'
         f"{validity_markup}"
         f'<p class="meta">Aktualizované: {_format_datetime(payload["generated_at"])}</p></div>'
         + "".join(meals_markup)
@@ -306,7 +311,7 @@ def _historical_weekly_body(payload: dict) -> str:
     for meal in receipt["meals"]:
         items_markup = "".join(
             "<li>"
-            f"<strong>{_safe_text(item['name'])}</strong> "
+            f"<strong>{_safe_text(item_display_name(item))}</strong> "
             f"({_safe_text(item['store'])}, {_safe_text(item['unit'])}) "
             f'<span class="price">{_safe_text(item["price"])} €</span>'
             "</li>"

@@ -705,6 +705,8 @@ if (validation.indexOf('e-mail nie je platný') === -1) process.exit(4);
 if (validation.indexOf('chýba pole osoby') === -1) process.exit(5);
 if (!readable(apiErrorMessage(422, {detail: [{}]}))) process.exit(6);
 if (apiErrorMessage(400, {detail: 'Nemáš dosť akcií na plán.'}) !== 'Nemáš dosť akcií na plán.') process.exit(7);
+// Surový anglický text proxy/frameworku sa nesmie ukázať (beta test B14).
+if (/Service Unavailable/.test(apiErrorMessage(503, {detail: 'Service Unavailable'}))) process.exit(11);
 var offline = networkErrorMessage(false);
 var unreachable = networkErrorMessage(true);
 if (!readable(offline) || !readable(unreachable)) process.exit(8);
@@ -1415,7 +1417,7 @@ def test_malformed_failure_suggestions_preserve_safe_server_message(tmp_path):
         tmp_path,
         "malformed-plan-suggestions-contract.js",
         """
-var payload={detail:'Bezpecna sprava.',retry_allowed:false,navrhy:{text:'not-an-array'}};
+var payload={detail:'Bezpečná správa.',retry_allowed:false,navrhy:{text:'not-an-array'}};
 var response={ok:false,status:422,json:function(){return Promise.resolve(payload);}};
 function handleApiUnauthorized() { return false; }
 """

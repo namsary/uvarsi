@@ -1518,3 +1518,23 @@ def test_renderer_rejects_invalid_household_or_coverage(
             children=children,
             covered_days=covered_days,
         )
+
+
+def test_every_rendered_step_sentence_starts_with_a_capital_letter(ingredients):
+    """Kroky sa renderujú bez množstiev, takže veta môže začínať surovinou
+    („… na menšie kúsky. {carrot.amount} {carrot.name} nakrájaj …“). Každá
+    veta vo všetkých variantoch katalógu musí začínať veľkým písmenom."""
+    recipes = load_recipe_catalog(ingredients).all()
+    offenders = []
+    for recipe in recipes:
+        for candidate_ids in product(*(slot.candidates for slot in recipe.slots)):
+            meal = render_meal(
+                _catalog_candidate(ingredients, recipe.id, candidate_ids),
+                adults=2,
+                children=1,
+                covered_days=1,
+            )
+            for step in meal.instructions:
+                if step[:1].islower() or re.search(r"[.!?] [^\W\d_A-ZÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽ]", step):
+                    offenders.append((recipe.id, step))
+    assert offenders == []

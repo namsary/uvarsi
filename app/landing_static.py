@@ -15,6 +15,11 @@ from datetime import date
 from pathlib import Path
 
 try:
+    from .landing_data import item_display_name
+except ImportError:  # spúšťané priamo z /opt/uvarsi/app
+    from landing_data import item_display_name
+
+try:
     from .landing_data import public_landing_payload
     from .offer_data import CURRENT_COLLECTION_DATA_VERSION
 except ImportError:  # direct runtime imports from /opt/uvarsi/app
@@ -63,15 +68,17 @@ def _receipt_markup(data: dict) -> str:
             '</div>'
         )
         for item in meal.get("items", ()):
+            name = item_display_name(item)
             label = " · ".join(
-                _safe(value) for value in (item.get("name"), item.get("store"))
+                _safe(value) for value in (name, item.get("store"))
                 if value
             )
             details = ""
             if item.get("price") not in (None, ""):
                 details += f'<b class="price">{_amount(item["price"])}</b>'
             if item.get("off"):
-                details += f'<span class="off">{_safe(item["off"])}</span>'
+                off = re.sub(r"\s*%", "\u00a0%", str(item["off"]).replace("−", "-").replace("–", "-"))
+                details += f'<span class="off">{_safe(off)}</span>'
             parts.append(
                 '<div class="item">'
                 f'<span>{label}</span><span class="item-r">{details}</span>'

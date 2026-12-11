@@ -172,6 +172,8 @@ def test_historical_receipt_is_rendered_with_a_warning_and_without_current_savin
     helpers = COMMUNITY_DOM_STUB + "\n".join([
         nested(html, "function node(tag, className, text)"),
         nested(html, "function amount(value)"),
+        nested(html, "function dn(item)"),
+        nested(html, "function fo(off)"),
         nested(html, "function proofNode(data)"),
         nested(html, "function render(data)"),
     ])
@@ -403,6 +405,43 @@ loadLanding().then(function () {
   console.error(error);
   process.exit(3);
 });
+""",
+    )
+
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+@needs_node
+def test_failed_landing_fetch_keeps_the_server_rendered_receipt(tmp_path):
+    """Výpadok /api/public/landing nesmie zahodiť platný bloček, ktorý už
+    vložil server (alfa test A7). Neplatné dáta ho naopak skryť musia."""
+    html = index_html()
+    result = run_node(
+        tmp_path,
+        "landing-keep-prerendered.js",
+        COMMUNITY_DOM_STUB
+        + nested(html, "function loadLanding()")
+        + """
+var prerendered = {hidden:false, querySelector:function(sel){return sel==='[data-server-rendered]'?{}:null;}};
+var landing = prerendered, model = {hidden:true};
+var status = {hidden:true, textContent:''};
+var mode = 'offline';
+function fetch() {
+  if (mode === 'offline') return Promise.reject(new Error('offline'));
+  return Promise.resolve({ok:true, json:function(){return Promise.resolve({state:'nonsense'});}});
+}
+function sourcesAreCurrent() { return false; }
+function render() { throw new Error('must not render'); }
+function renderModel() { throw new Error('must not render'); }
+function renderCommunity() {}
+loadLanding().then(function () {
+  if (landing.hidden !== false || status.hidden !== true) process.exit(1);
+  mode = 'invalid';
+  return loadLanding();
+}).then(function () {
+  if (landing.hidden !== true || status.hidden !== false) process.exit(2);
+  process.exit(0);
+}).catch(function (error) { console.error(error); process.exit(3); });
 """,
     )
 

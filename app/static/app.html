@@ -382,7 +382,7 @@ function apiErrorMessage(status, payload) {
   } else if (detail && typeof detail === 'object') {
   detail = detail.msg || detail.message || '';
   }
-  if (typeof detail === 'string' && detail.replace(/\s/g, '')) {
+  if (typeof detail === 'string' && detail.replace(/\s/g, '') && /[^\x00-\x7f]/.test(detail)) {
   detail = detail.trim();
   return /[.!?…]$/.test(detail) ? detail : detail + '.';
   }
@@ -425,7 +425,7 @@ async function readApiResponse(r) {
   failure.retry_allowed = payload.retry_allowed;
   throw failure;
   }
-  return r.json();
+  return r.json().catch(() => { throw new Error('Server poslal neúplnú odpoveď. Skús to znova.'); });
 }
 
 async function readStartupResponse(pending) {
@@ -804,7 +804,7 @@ function authScreenHtml(mode, passkeyReady) {
   return `<div class="auth-shell"><div class="auth-intro"><span class="eyebrow">Tvoj účet</span><h1 class="display auth-title" id="auth-title" tabindex="-1" style="font-size:2rem;margin:8px 0 10px">${title}</h1><p class="muted">${note}</p></div><fieldset class="auth-switcher"><legend class="sr-only">Vyber spôsob prístupu k účtu</legend><button class="auth-switch${switchMode === 'login' ? ' on' : ''}" id="auth-login-mode" type="button"${switchMode === 'login' ? ' aria-current="page"' : ''}>Prihlásiť sa</button><button class="auth-switch${switchMode === 'register' ? ' on' : ''}" id="auth-register-mode" type="button"${switchMode === 'register' ? ' aria-current="page"' : ''}>Vytvoriť účet</button></fieldset><form class="card" id="auth-form" novalidate><div class="auth-field"><label for="auth-email">E-mail</label><input id="auth-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="tvoj@email.sk"></div> ${isForgot ? '' : `<div class="auth-field"><label for="auth-password">Heslo</label>
         <div class="password-field"><input id="auth-password" name="password" type="password" autocomplete="${isRegister ? 'new-password' : 'current-password'}" minlength="10" maxlength="128" required aria-describedby="auth-password-note">
           <button class="password-toggle" id="auth-password-toggle" type="button" aria-pressed="false">Zobraziť heslo</button></div>
-        <p class="muted" id="auth-password-note" style="margin-top:6px">${isRegister ? 'Použi 10 až 128 znakov.' : ''}</p></div>`} ${active === 'login' ? '<button class="auth-link" id="auth-forgot" type="button">Zabudol som heslo</button><div style="height:8px"></div>' : ''} ${active === 'login' ? '<button class="auth-link" id="auth-legacy-setup" type="button" hidden>Mám starý účet – nastaviť heslo</button>' : ''} ${isForgot ? '<button class="auth-link" id="auth-back" type="button">Späť na prihlásenie</button><div style="height:8px"></div>' : ''} <button class="btn" id="auth-submit" type="submit">${action}</button> ${active === 'login' && passkeyReady ? `<div class="auth-divider"><span>alebo</span></div>
+        <p class="muted" id="auth-password-note" style="margin-top:6px">${isRegister ? 'Použi 10 až 128 znakov.' : ''}</p></div>`} ${active === 'login' ? '<button class="auth-link" id="auth-forgot" type="button">Zabudnuté heslo</button><div style="height:8px"></div>' : ''} ${active === 'login' ? '<button class="auth-link" id="auth-legacy-setup" type="button" hidden>Mám starý účet – nastaviť heslo</button>' : ''} ${isForgot ? '<button class="auth-link" id="auth-back" type="button">Späť na prihlásenie</button><div style="height:8px"></div>' : ''} <button class="btn" id="auth-submit" type="submit">${action}</button> ${active === 'login' && passkeyReady ? `<div class="auth-divider"><span>alebo</span></div>
         <button class="btn btn--ghost" id="auth-passkey" type="button">Prihlásiť biometriou</button>` : ''} <p class="muted auth-status" id="auth-status" role="status" aria-live="polite"></p></form></div>`;
 }
 
@@ -907,6 +907,10 @@ function viewAccountAuth(mode, previousEmail) {
     const email = $('#auth-email').value.trim();
     const secret = password ? password.value : '';
     if (password && note) passwordError('');
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) {
+      status.textContent = 'Zadaj celý e-mail aj s doménou, napríklad .sk alebo .com.';
+      return $('#auth-email').focus();
+    }
     if (active !== 'forgot' && email && (secret.length < 10 || secret.length > 128)) {
       status.textContent = '';
       passwordError('Heslo musí mať 10 až 128 znakov.');
@@ -1493,7 +1497,7 @@ async function nacitajPlan(gen) {
     if (e.authRequired) return;
     if (failPlan(e, 'regular', version)) return;
     showNav();
-    M.innerHTML = `<div class="card center" style="margin-top:30px"><span class="eyebrow eyebrow--danger">Plán sa nepodaril</span><p style="margin-top:8px">${esc(e.message)}</p><div style="height:14px"></div><button class="btn" onclick="nacitajPlan(true)">Skúsiť znova</button><div style="height:10px"></div><button class="btn btn--ghost" id="plan-err-nast">Zmeniť obchody v nastaveniach</button><div style="height:10px"></div><button class="btn btn--ghost" id="plan-err-spajza">Otvoriť špajzu</button><p class="muted" style="margin-top:12px;font-size:.82rem">Dole v menu sa dostaneš aj na Špajzu a na Ja.</p></div>`;
+    M.innerHTML = `<div class="card center" style="margin-top:30px"><span class="eyebrow eyebrow--danger">Plán sa nepodaril</span><p style="margin-top:8px">${esc(e.message)}</p><div style="height:14px"></div><button class="btn" onclick="nacitajPlan(true)">Skúsiť znova</button><div style="height:10px"></div><button class="btn btn--ghost" id="plan-err-nast">Zmeniť obchody v nastaveniach</button><div style="height:10px"></div><button class="btn btn--ghost" id="plan-err-spajza">Otvoriť špajzu</button><p class="muted" style="margin-top:12px;font-size:.82rem">Dole v menu sa dostaneš aj na Špajzu a do Profilu.</p></div>`;
     $('#plan-err-nast').onclick = () => { TAB = 'nastavenia'; render(); };
     $('#plan-err-spajza').onclick = () => { TAB = 'spajza'; render(); };
     return;
@@ -1618,12 +1622,12 @@ function vPlan() {
       const foto = recipePhotoId(j.recept);
       h += `<div class="meal" data-d="${esc(row.den)}"><button type="button" class="meal-h" aria-expanded="false" aria-controls="${esc(panelId)}"><span class="meal-d">${esc(row.den)}</span>${foto?`<img class="meal-thumb" src="/static/recepty/${foto}-n.webp" alt="" width="44" height="44" loading="lazy" decoding="async">`:''}<span class="meal-n">${esc(j.nazov)}</span><span class="mono" style="font-size:.72rem;color:var(--muted)">${j.recept?.min||''} min</span><svg class="meal-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg></button><div class="meal-b" id="${esc(panelId)}">${foto?`<img class="meal-photo" src="/static/recepty/${foto}.webp" alt="${esc(j.nazov)}" width="960" height="640" loading="lazy" decoding="async">`:''} ${portionLine(j.recept)?`<p class="mono" style="font-size:.72rem;color:var(--muted);margin-top:10px">${esc(portionLine(j.recept))}</p>`:''} ${recipeFactsHtml(j.recept)} ${(j.recept?.davky||[]).length?`<div class="recipe-label">Na recept použiješ</div><div class="davky">${(j.recept?.davky||[]).map(d=>`<div class="d"><span>${esc(d)}</span></div>`).join('')}</div>`:''} ${doma.length?`<div class="recipe-label">Skontroluj doma</div><div class="home-basics">${doma.map(d=>`<span>${esc(d)}</span>`).join('')}</div>`:''} <div class="recipe-label">Suroviny a ceny</div> ${(j.suroviny||[]).map(s=>ingredientRow(s, dnes)).join('')} <div class="recipe-label">Postup</div><ol class="steps">${(j.recept?.kroky||[]).map(k=>`<li>${esc(k)}</li>`).join('')}</ol> ${j.recept?.uchovanie?`<div class="storage-note"><b>Uchovanie:</b> ${esc(j.recept.uchovanie)}</div>`:''} </div></div>`;
     } else if (row.typ === 'zvysok') {
-      h += `<div class="rest">${esc(row.den)} · zvyšok z ${esc(dayGenitive(row.zdroj))}</div>`;
+      h += `<div class="rest">${esc(row.den)} · zvyšok ${/^[sšzž]/i.test(dayGenitive(row.zdroj)) ? 'zo' : 'z'} ${esc(dayGenitive(row.zdroj))}</div>`;
     } else {
       h += `<div class="rest rest--volno">${esc(row.den)} · voľno, nič naplánované</div>`;
     }
   });
-  h += `<div class="save"><span class="mono" style="font-size:.8rem;font-weight:600">NA AKCIOVÝCH POLOŽKÁCH UŠETRÍŠ</span><b>${esc(totals.usetris)} €</b></div><p class="muted center mono" style="font-size:.74rem">Akciové položky ${esc(totals.nakup)} € · bez akcie ${esc(totals.bezna)} €${bezCeny ? ` · ${bezCeny === 1 ? '1 bežná položka nie je v sume' : bezCeny + ' bežných položiek nie je v sume'}` : ''}</p><div style="height:14px"></div>`;
+  h += `<div class="save"><span class="mono" style="font-size:.8rem;font-weight:600">NA AKCIOVÝCH POLOŽKÁCH UŠETRÍŠ</span><b>${esc(totals.usetris)} €</b></div><p class="muted center mono" style="font-size:.74rem">Akciové položky ${esc(totals.nakup)} € · bez akcie ${esc(totals.bezna)} €${bezCeny ? ` · ${bezCeny === 1 ? '1 bežná položka nie je v sume' : bezCeny + (bezCeny < 5 ? ' bežné položky nie sú v sume' : ' bežných položiek nie je v sume')}` : ''}</p><div style="height:14px"></div>`;
   const zostava = regenerationsLeft(ME);
   const kupitPremium = !!(ME && !ME.premium && ME.platby_zapnute && ME.platby_pripravene);
   if (zostava === 0 && REGEN_LIMIT_ASKED) {
@@ -1675,7 +1679,7 @@ function pantryRowHtml(item, index) {
   var amount = legacy ? '' : String(item.mnozstvo);
   var measure = legacy ? 'Doplň množstvo' : esc(amount + ' ' + unit);
   var editorId = nextPantryEditorId();
-  return `<div class="pantry-shelf" data-pantry-row data-legacy="${legacy ? 'true' : 'false'}"><div class="pantry-row-main"><span class="pantry-name">${esc(item.nazov)}</span><span class="pantry-measure">${measure}</span><span class="pantry-actions"><button type="button" class="quiet-action sp-edit" aria-expanded="false" aria-controls="${editorId}">Upraviť</button><button type="button" class="quiet-action quiet-action--danger sp-remove">Odstrániť</button></span></div><div class="pantry-row-editor" id="${editorId}" hidden><label class="pf pf-name">Názov<input class="sp-row-name" maxlength="80" value="${esc(item.nazov)}"></label><label class="pf">Množstvo<input class="sp-row-amount" type="number" min="0" step="any" inputmode="decimal" value="${esc(amount)}" placeholder="množstvo"></label><label class="pf">Jednotka<select class="sp-row-unit">${['g','ml','ks'].map(function(value){return `<option${unit === value ? ' selected' : ''}>${value}</option>`;}).join('')}</select></label></div></div>`;
+  return `<div class="pantry-shelf" data-pantry-row data-legacy="${legacy ? 'true' : 'false'}"><div class="pantry-row-main"><span class="pantry-name">${esc(item.nazov)}</span><span class="pantry-measure">${measure}</span><span class="pantry-actions"><button type="button" class="quiet-action sp-edit" aria-expanded="false" aria-controls="${editorId}">Upraviť</button><button type="button" class="quiet-action quiet-action--danger sp-remove">Odstrániť</button></span></div><div class="pantry-row-editor" id="${editorId}" hidden><label class="pf pf-name">Názov<input class="sp-row-name" maxlength="80" value="${esc(item.nazov)}"></label><label class="pf">Množstvo<input class="sp-row-amount" type="text" inputmode="decimal" autocomplete="off" value="${esc(amount)}" placeholder="množstvo"></label><label class="pf">Jednotka<select class="sp-row-unit">${['g','ml','ks'].map(function(value){return `<option${unit === value ? ' selected' : ''}>${value}</option>`;}).join('')}</select></label></div></div>`;
 }
 
 function leftoverPantryItem(item) {
@@ -1939,7 +1943,7 @@ function bindPantryRows(root) {
 function vSpajza() {
   if (!pantryUnlocked(ME)) return vSpajzaZamknuta();
   const sp = Array.isArray(ME.spajza) ? ME.spajza : [];
-  M.innerHTML = `<div style="margin:18px 0 6px"><span class="eyebrow">Špajza</span><h1 class="display" style="font-size:1.5rem;margin-top:4px">Čo už máš doma</h1><p class="muted" style="margin:8px 0 16px">Doplň množstvá, aby nákup odrátal len to, čo naozaj máš. Jedálniček sa tým nemení.</p></div><div class="card"><label>Pridať surovinu</label><div class="pantry-compose"><div class="pf pf-name"><label for="sp-name">Surovina</label><input id="sp-name" maxlength="80" placeholder="napr. ryža"></div><div class="pf"><label for="sp-amount">Množstvo</label><input id="sp-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="500"></div><div class="pf"><label for="sp-unit">Jednotka</label><select id="sp-unit"><option>g</option><option>ml</option><option>ks</option></select></div><button class="btn btn--ghost" type="button" id="sp-add">Pridať položku</button></div><p id="sp-err" class="muted" style="color:var(--accent);margin-top:10px" aria-live="polite"></p></div><div class="pantry-list" id="sp-list">${sp.map(pantryRowHtml).join('') || '<p class="muted center" style="padding:18px">Zatiaľ prázdna.</p>'}</div><div style="height:14px"></div><button class="btn" type="button" id="sp-save">Uložiť špajzu</button><div style="height:10px"></div><button class="btn btn--ghost" type="button" id="sp-navrhni"${sp.length ? '' : ' disabled'}>Navrhni jedlá z toho, čo mám doma →</button>${sp.length ? '<p class="muted center mono" style="font-size:.7rem;margin-top:8px">Použije to jeden dnešný prepočet jedálnička.</p>' : '<p class="muted center mono" style="font-size:.7rem;margin-top:8px">Najprv pridaj a ulož aspoň jednu surovinu.</p>'}`;
+  M.innerHTML = `<div style="margin:18px 0 6px"><span class="eyebrow">Špajza</span><h1 class="display" style="font-size:1.5rem;margin-top:4px">Čo už máš doma</h1><p class="muted" style="margin:8px 0 16px">Doplň množstvá, aby nákup odrátal len to, čo naozaj máš. Jedálniček sa tým nemení.</p></div><div class="card"><label>Pridať surovinu</label><div class="pantry-compose"><div class="pf pf-name"><label for="sp-name">Surovina</label><input id="sp-name" maxlength="80" placeholder="napr. ryža"></div><div class="pf"><label for="sp-amount">Množstvo</label><input id="sp-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="500"></div><div class="pf"><label for="sp-unit">Jednotka</label><select id="sp-unit"><option>g</option><option>ml</option><option>ks</option></select></div><button class="btn btn--ghost" type="button" id="sp-add">Pridať položku</button></div><p id="sp-err" class="muted" style="color:var(--accent);margin-top:10px" aria-live="polite"></p></div><div class="pantry-list" id="sp-list">${sp.map(pantryRowHtml).join('') || '<p class="muted center" style="padding:18px">Zatiaľ prázdna.</p>'}</div><div style="height:14px"></div><button class="btn" type="button" id="sp-save">Uložiť špajzu</button><div style="height:10px"></div><button class="btn btn--ghost" type="button" id="sp-navrhni"${sp.length ? '' : ' disabled'}>Navrhni jedlá z toho, čo mám doma →</button>${sp.length ? '<p class="muted center mono" style="font-size:.7rem;margin-top:8px">Použije to jeden dnešný prepočet jedálnička.</p>' : '<p class="muted center mono" style="font-size:.7rem;margin-top:8px">Najprv pridaj a ulož aspoň jednu surovinu.</p>'}`;
   bindPantryRows($('#sp-list'));
   $('#sp-add').onclick = function() {
     try {
@@ -2244,12 +2248,12 @@ async function performAccountPasskeyReauth(credentialsApi) {
     throw new Error('Biometrické potvrdenie sa nepodarilo. Skús heslo.');
   }
   if (!assertion) throw new Error('Biometrické potvrdenie bolo zrušené.');
-  return api('/api/account/reauth/passkey/verify', {
+  return accountApi({url:'/api/account/reauth/passkey/verify', options:{
     method:'POST', body:JSON.stringify({
       challenge:options.challenge,
       credential:authenticationCredentialJson(assertion)
     })
-  });
+  }});
 }
 
 function bindAccountDataControls() {
@@ -2275,9 +2279,9 @@ function bindAccountDataControls() {
     if (!confirmed()) return;
     const password = $('#account-delete-password').value;
     return runGuardedAction(passwordButton, status, async () => {
-      const verified = await api('/api/account/reauth/password', {
+      const verified = await accountApi({url:'/api/account/reauth/password', options:{
         method:'POST', body:JSON.stringify({password:password})
-      });
+      }});
       await deleteAccountWithToken(verified.reauth_token);
     });
   };
@@ -2335,7 +2339,7 @@ function vNast() {
 $('#nav').onclick = e => {
   if (!APP_READY) return;
   const b = e.target.closest('button'); if (!b) return;
-  TAB = b.dataset.t; render();
+  TAB = b.dataset.t; render(); scrollTo(0, 0);
 };
 
 function viewOffline(message) {

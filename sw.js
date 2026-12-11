@@ -79,13 +79,15 @@ self.addEventListener('fetch', e => {
   if (url.pathname === '/co-varit-tento-tyzden') return;    // týždenné ceny nikdy zo zásoby
   if (url.pathname === '/robots.txt') return;               // crawler pravidlá vždy čerstvé
   if (url.pathname === '/sitemap.xml') return;              // sitemap musí sedieť s aktuálnymi URL
-  if (url.search) return;                                   // ?v=… nikdy do cache
-
+  // /app?registracia a pod. idú tiež cez škrupinu: offline dostanú
+  // stránku „Bez spojenia“ namiesto chyby prehliadača.
   const authAlias = ['/prihlasenie', '/potvrdenie', '/heslo'].includes(url.pathname);
   if (url.pathname === '/app' || authAlias || authApiPage) {
     e.respondWith(networkFirstShell(e.request, url.pathname));
     return;
   }
+
+  if (url.search) return;                                   // ?v=… nikdy do cache
 
   if (url.pathname.startsWith(FONTS)) {
     e.respondWith(caches.match(e.request).then(hit => hit || refresh(e.request)));

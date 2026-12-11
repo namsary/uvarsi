@@ -686,3 +686,59 @@ def test_cached_offer_choice_tracks_changed_price_values(ingredients):
     )[0]
 
     assert second.score > first.score
+
+
+def test_much_cheaper_price_per_kilo_beats_a_bigger_percentage_discount(ingredients):
+    """Beta test B3: 24 × 250 g cherry paradajok za 28,56 € vyhralo nad
+    kilom za 2,29 €, lebo rozhodovala iba zľava v % na porciu jedného
+    dospelého. Cena za kg musí do výberu vstúpiť."""
+    tomato = ingredients.by_id("tomato")
+    recipe = template(
+        "tomato-unit-price",
+        [slot([tomato.id], role="vegetable", amount_per_adult=Decimal("250"))],
+    )
+    small = offer(
+        tomato,
+        offer_key="small",
+        package=PackageSize(Quantity(Decimal("250"), "g")),
+        sale_price=Decimal("1.19"),
+        original_price=Decimal("2.49"),
+    )
+    kilo = offer(
+        tomato,
+        offer_key="kilo",
+        store="Kaufland",
+        package=PackageSize(Quantity(Decimal("1000"), "g")),
+        sale_price=Decimal("2.29"),
+        original_price=Decimal("3.29"),
+    )
+
+    candidate = rank_candidates([recipe], [small, kilo], (), "standard", "week-1")[0]
+
+    assert candidate.selections[0].offer.offer_key == "kilo"
+
+
+def test_similar_price_per_kilo_keeps_the_better_discount(ingredients):
+    tomato = ingredients.by_id("tomato")
+    recipe = template(
+        "tomato-similar-unit-price",
+        [slot([tomato.id], role="vegetable", amount_per_adult=Decimal("250"))],
+    )
+    small = offer(
+        tomato,
+        offer_key="small",
+        package=PackageSize(Quantity(Decimal("250"), "g")),
+        sale_price=Decimal("0.59"),
+        original_price=Decimal("1.29"),
+    )
+    kilo = offer(
+        tomato,
+        offer_key="kilo",
+        package=PackageSize(Quantity(Decimal("1000"), "g")),
+        sale_price=Decimal("2.29"),
+        original_price=Decimal("2.69"),
+    )
+
+    candidate = rank_candidates([recipe], [small, kilo], (), "standard", "week-1")[0]
+
+    assert candidate.selections[0].offer.offer_key == "small"

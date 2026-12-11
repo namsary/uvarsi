@@ -2904,3 +2904,21 @@ def test_missing_store_message_names_the_store_and_offers_a_way_out(monkeypatch,
     assert "Tesco" in sprava
     assert "Skús to o chvíľu" not in sprava
     assert "iné obchody" in sprava
+
+
+def test_unknown_pages_get_a_human_404_but_api_stays_json(monkeypatch, tmp_path):
+    """Alfa test A1: neznáma adresa nesmie ukázať prázdnu stránku ani
+    {"detail":"Not Found"}; appka však z /api naďalej číta JSON."""
+    server = load_server(monkeypatch, tmp_path, current_plan_rows())
+    client = TestClient(server.app, base_url="https://uvar.si")
+
+    for path in ("/app/neexistuje", "/static/neexistuje.js", "/api/public/nenajdene"):
+        response = client.get(path)
+        assert response.status_code == 404, path
+        assert response.headers["content-type"].startswith("text/html"), path
+        assert "Táto stránka tu nie je" in response.text
+        assert 'href="/app"' in response.text
+
+    api = client.get("/api/neexistuje")
+    assert api.status_code == 404
+    assert api.json() == {"detail": "Not Found"}
