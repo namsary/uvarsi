@@ -144,7 +144,11 @@ def test_on_returns_a_ready_regular_plan_without_jobs_or_model_costs(monkeypatch
     payload = response.json()
     assert payload["meta"]["engine"] == "deterministic"
     assert payload["meta"]["mode"] == "standard"
-    assert sum(meal["pokryva_dni"] for meal in payload["jedla"]) == 7
+    start = server.plan_start_day(payload["tyzden"], server.bratislava_day())
+    assert payload["jedla"][0]["den"] == start
+    assert sum(meal["pokryva_dni"] for meal in payload["jedla"]) == (
+        7 - server.DAY_ORDER.index(start)
+    )
     after = _counts(server)
     assert after["jobs"] == before["jobs"] == 0
     assert after["costs"] == before["costs"] == 0
@@ -630,3 +634,19 @@ def test_cache_write_is_atomic_when_shared_storage_fails(monkeypatch, tmp_path):
     assert counts["shared"] == counts["personal"] == 0
     with server.db() as con:
         assert con.execute("SELECT COALESCE(SUM(pocet),0) FROM prepocty").fetchone()[0] == 0
+
+
+def test_shared_plan_from_an_earlier_day_is_not_reused(monkeypatch, tmp_path):
+    """Pondelkový zdieľaný plán sa v piatok neprevezme: nakúpilo by sa aj
+    na dni, ktoré už prešli. Plán začínajúci dneškom sa prevziať smie."""
+    import datetime
+
+    server = load_server(monkeypatch, tmp_path, [])
+    friday = datetime.date(2026, 12, 11)
+    monday_plan = {"tyzden": "2026-12-07", "jedla": [{"den": "PO"}, {"den": "ST"}]}
+    friday_plan = {"tyzden": "2026-12-07", "jedla": [{"den": "PI"}, {"den": "NE"}]}
+    next_week = {"tyzden": "2026-12-14", "jedla": [{"den": "PO"}]}
+
+    assert server._shared_plan_starts_today(monday_plan, friday) is False
+    assert server._shared_plan_starts_today(friday_plan, friday) is True
+    assert server._shared_plan_starts_today(next_week, friday) is True

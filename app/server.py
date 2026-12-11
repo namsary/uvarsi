@@ -126,6 +126,8 @@ from plan_data import (
     cached_plan_is_current,
     cooking_days_for_frequency,
     days_covered_by_meal,
+    plan_start_day,
+    DAY_ORDER,
     measurable_offers,
     personal_plan_messages,
     pantry_signature_facts,
@@ -3499,6 +3501,9 @@ def _serve_deterministic_plan_with_slot(
             previous_opening_template_id=_previous_week_opening_template_id(
                 u["id"], tyz
             ),
+            start_day=plan_start_day(
+                tyz, _BUSINESS_DAY_OVERRIDE.get() or bratislava_day()
+            ),
         )
         plan["meta"]["variant"] = selected_variant
         stored = osobny_plan_na_ulozenie(
@@ -3598,9 +3603,33 @@ def nacitaj_zdielany_plan(con, podpis, variant):
     if not row:
         return None
     try:
-        return json.loads(row["json"])
+        plan = json.loads(row["json"])
     except json.JSONDecodeError:
         return None
+    return plan if _shared_plan_starts_today(plan) else None
+
+
+def _shared_plan_starts_today(plan, today=None):
+    """Zdieľaný plán sa smie prevziať len vtedy, keď začína dnešným dňom.
+
+    Plán postavený v pondelok má jedlá od pondelka; piatkový čitateľ by tak
+    nakúpil aj na dni, ktoré už prešli. Taký plán sa nepoužije a postaví sa
+    nový od dneška (ten sa potom zdieľa ďalej).
+    """
+    if not isinstance(plan, dict):
+        return True
+    meals = plan.get("jedla")
+    week = plan.get("tyzden")
+    if not isinstance(meals, list) or not meals or not isinstance(week, str):
+        return True
+    first = meals[0].get("den") if isinstance(meals[0], dict) else None
+    try:
+        expected = plan_start_day(
+            week, today or _BUSINESS_DAY_OVERRIDE.get() or bratislava_day()
+        )
+    except ValueError:
+        return True
+    return first is None or first == expected
 
 
 def uloz_zdielany_plan(con, podpis, variant, tyzden, plan, predpocitany=False):

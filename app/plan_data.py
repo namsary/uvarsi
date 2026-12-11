@@ -220,34 +220,48 @@ def meal_count_for_frequency(frequency):
     return {1: 7, 2: 4, 3: 3}.get(frequency, 3)
 
 
-def cooking_days_for_frequency(frequency):
-    """Kalendár varenia odvodíme v Pythone; model si vyberá už len jedlá.
-
-    Platný pondelok–nedeľa rozvrh je 7/4/3: každý deň, PO/ST/PI/NE alebo
-    PO/ŠT/NE. Model nesmie vynechať koniec týždňa ani presunúť varenie inam.
-    """
+def _cooking_spacing(frequency):
     count = meal_count_for_frequency(frequency)
     usable = isinstance(frequency, int) and not isinstance(frequency, bool) and frequency >= 1
     spacing = frequency if usable else 2
     if count > 1:
         spacing = min(spacing, (len(DAY_ORDER) - 1) // (count - 1))
-    return tuple(DAY_ORDER[index * spacing] for index in range(count))
+    return spacing
+
+
+def cooking_days_for_frequency(frequency, start_day="PO"):
+    """Kalendár varenia odvodíme v Pythone; model si vyberá už len jedlá.
+
+    Celý týždeň (od pondelka) má rozvrh 7/4/3: každý deň, PO/ST/PI/NE alebo
+    PO/ŠT/NE. Plán vytvorený neskôr v týždni začína dňom vytvorenia
+    (`start_day`) a pokračuje rovnakým rytmom do nedele — nákup tak nikdy
+    neobsahuje jedlá na dni, ktoré už prešli.
+    """
+    if start_day not in DAY_ORDER:
+        raise ValueError(f"Neznámy deň začiatku plánu: {start_day}")
+    return tuple(DAY_ORDER[DAY_ORDER.index(start_day)::_cooking_spacing(frequency)])
+
+
+def plan_start_day(week, today):
+    """Prvý deň plánu: dnešok v aktuálnom týždni, inak pondelok."""
+    monday = date.fromisoformat(week)
+    offset = (today - monday).days
+    if 0 <= offset < len(DAY_ORDER):
+        return DAY_ORDER[offset]
+    return DAY_ORDER[0]
 
 
 def days_covered_by_meal(frequency, day=None):
-    """Koľko dní pokrýva dávka v konkrétny cooking day, najviac po nedeľu."""
-    days = cooking_days_for_frequency(frequency)
-    spans = tuple(
-        (DAY_ORDER.index(days[index + 1]) if index + 1 < len(days) else len(DAY_ORDER))
-        - DAY_ORDER.index(cooking_day)
-        for index, cooking_day in enumerate(days)
-    )
+    """Koľko dní pokrýva dávka v konkrétny cooking day, najviac po nedeľu.
+
+    Rozvrh je aritmetický rad, takže pokrytie závisí iba od dňa varenia
+    a frekvencie, nie od toho, ktorým dňom plán začal.
+    """
     if day is None:
-        return spans[0] if spans else 1
-    try:
-        return spans[days.index(day)]
-    except ValueError as error:
-        raise ValueError(f"Deň {day} nie je dňom varenia.") from error
+        day = DAY_ORDER[0]
+    if day not in DAY_ORDER:
+        raise ValueError(f"Deň {day} nie je dňom varenia.")
+    return min(_cooking_spacing(frequency), len(DAY_ORDER) - DAY_ORDER.index(day))
 
 
 def portions_for(household_size, frequency, day=None):

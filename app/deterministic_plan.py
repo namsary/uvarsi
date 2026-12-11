@@ -17,6 +17,7 @@ from .nutrition import (
 )
 from .offer_matcher import match_offers
 from .plan_data import (
+    DAY_ORDER,
     cooking_days_for_frequency,
     days_covered_by_meal,
     home_ingredients_in,
@@ -789,8 +790,11 @@ def _select_week(
         available_families.update(
             item.candidate.template.family for item in renderable
         )
-    require_three_methods = len(available_methods) >= 3
-    require_three_families = len(available_families) >= 3
+    # Celý týždeň chce aspoň tri rôzne spôsoby varenia a rodiny jedál; kratší
+    # plán (vytvorený neskôr v týždni) ich nemôže mať viac, než má jedál.
+    variety_target = min(3, len(days))
+    require_three_methods = len(available_methods) >= variety_target
+    require_three_families = len(available_families) >= variety_target
 
     def search(
         index: int,
@@ -800,11 +804,11 @@ def _select_week(
         if index == len(days):
             if require_three_methods and len(
                 {item.candidate.template.method for item in selected}
-            ) < 3:
+            ) < variety_target:
                 return None
             if require_three_families and len(
                 {item.candidate.template.family for item in selected}
-            ) < 3:
+            ) < variety_target:
                 return None
             return selected
 
@@ -1157,8 +1161,13 @@ def build_deterministic_plan(
     ingredient_catalog: IngredientCatalog | None = None,
     recipe_catalog: RecipeCatalog | None = None,
     previous_opening_template_id: str | None = None,
+    start_day: str = "PO",
 ) -> dict:
-    """Build one complete deterministic week without network or model calls."""
+    """Build one complete deterministic week without network or model calls.
+
+    `start_day` je deň vytvorenia plánu v aktuálnom týždni: plán varí od neho
+    do nedele, aby nákup neobsahoval jedlá na dni, ktoré už prešli.
+    """
     if frequency not in (1, 2, 3) or isinstance(frequency, bool):
         raise ValueError("frequency must be 1, 2 or 3")
     if (
@@ -1190,7 +1199,7 @@ def build_deterministic_plan(
             )
         )
 
-    days = cooking_days_for_frequency(frequency)
+    days = cooking_days_for_frequency(frequency, start_day)
     selected = _select_week(
         days=days,
         frequency=frequency,
@@ -1218,7 +1227,9 @@ def build_deterministic_plan(
             )
         )
 
-    if sum(item.rendered.covered_days for item in selected) != 7:
+    if sum(item.rendered.covered_days for item in selected) != (
+        len(DAY_ORDER) - DAY_ORDER.index(start_day)
+    ):
         _raise_no_plan("insufficient_offers")
     try:
         shopping = build_shopping_list(
