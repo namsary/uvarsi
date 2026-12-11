@@ -287,3 +287,30 @@ def test_quantified_pantry_carries_remaining_stock_to_the_next_matching_row():
     assert second["zo_spajze"] == "400 g"
     assert second["zostava"] == "200 g"
     assert second["mnozstvo_po_spajzi"] == 1
+
+
+def test_pantry_reduces_requirements_written_with_a_thousands_space():
+    """Plán píše potrebné množstvo od 1 000 g ako „1 200“; špajza ho musí
+    prečítať, inak sa 2 kg zemiakov doma nikdy neodrátajú (beta test B1)."""
+    plan = {
+        "nakup_spolu": "2,98",
+        "nakupny_zoznam": [{
+            "obchod": "Lidl",
+            "polozky": [{
+                "offer_key": "rice", "nazov": "Ryža guľatozrnná",
+                "jednotka": "1 kg", "mnozstvo": 2,
+                "potrebne": "1 200", "potrebna_jednotka": "g",
+                "cena": "2,98", "cena_za_balenie": "1,49",
+                "povodna": "3,98", "zlava": "-25 %",
+            }],
+        }],
+    }
+
+    adjusted = apply_pantry_to_shopping_list(
+        plan, [quantified_item("ryža", 500, "g")],
+    )
+
+    rice = adjusted["nakupny_zoznam"][0]["polozky"][0]
+    assert rice["ciastocne_doma"] is True
+    assert rice["zostava"] == "700 g"
+    assert rice["mnozstvo_po_spajzi"] == 1

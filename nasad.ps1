@@ -394,6 +394,13 @@ uvar.si {
 		root * /var/www/uvarsi
 		file_server
 	}
+	handle_errors {
+		@notfound expression {err.status_code} == 404
+		handle @notfound {
+			rewrite * /api/public/nenajdene
+			reverse_proxy 127.0.0.1:8090
+		}
+	}
 }"""
 # Odstrani VSETKY bloky, ktore spominaju uvar.si / uvarsi.sk / uvarsi.<ip>.sslip.io
 # (aj stare presmerovanie), inak Caddy hlasi "ambiguous site definition".

@@ -1248,3 +1248,12 @@ def test_profile_leads_with_subscription_and_settings_and_tucks_security_away():
     assert "<summary>Prihlásenie a zabezpečenie</summary>" in security
     for part in ('id="pw"', 'id="account-security"', "securityStatusHtml()"):
         assert part in security
+
+
+def test_wrong_password_when_deleting_account_does_not_log_the_user_out():
+    """Zlé heslo pri zmazaní účtu vráti 401, no relácia platí ďalej. api()
+    berie každé 401 ako odhlásenie, accountApi() iba „neprihlásený“ (beta B2)."""
+    html = Path("app/static/app.html").read_text(encoding="utf-8")
+    assert "api('/api/account/reauth/password'" not in html
+    assert "accountApi({url:'/api/account/reauth/password'" in html
+    assert "api('/api/account/reauth/passkey/verify'" not in html

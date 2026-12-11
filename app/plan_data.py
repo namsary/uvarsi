@@ -1949,7 +1949,11 @@ def _item_required_amount(item):
     if base not in ("g", "ml", "ks"):
         return None
     try:
-        amount = Decimal(str(item.get("potrebne", "")).replace(",", "."))
+        # „1 166“ (tisíce oddelené medzerou, aj nezlomiteľnou) je bežný
+        # zobrazený formát; bez odstránenia medzier by sa špajza od 1 kg
+        # vyššie nikdy neodrátala (beta test B1).
+        raw = re.sub(r"[\s\u00a0\u202f]", "", str(item.get("potrebne", "")))
+        amount = Decimal(raw.replace(",", "."))
     except InvalidOperation:
         return None
     return (base, amount) if amount.is_finite() and amount > 0 else None
