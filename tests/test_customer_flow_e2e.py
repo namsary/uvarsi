@@ -104,7 +104,10 @@ def _plan_and_shopping_list(client, server):
     assert plan["tyzden"] == server.monday()
     meals = plan["jedla"]
     assert meals
-    assert sum(meal["pokryva_dni"] for meal in meals) == 7
+    # Plán začína dňom vytvorenia a pokrýva dni do nedele.
+    start = server.plan_start_day(plan["tyzden"], server.bratislava_day())
+    assert meals[0]["den"] == start
+    assert sum(meal["pokryva_dni"] for meal in meals) == 7 - server.DAY_ORDER.index(start)
     for meal in meals:
         recipe = meal["recept"]
         assert meal["nazov"].strip()

@@ -1281,3 +1281,27 @@ def test_reused_offer_matching_ranks_exactly_like_a_fresh_ranking():
                 recent_template_ids=recent,
             )
             assert reused == fresh, (mode, seed)
+
+
+@pytest.mark.parametrize(
+    ("frequency", "start_day", "days", "coverage"),
+    [
+        (1, "PI", ["PI", "SO", "NE"], [1, 1, 1]),
+        (2, "PI", ["PI", "NE"], [2, 1]),
+        (3, "ST", ["ST", "SO"], [3, 2]),
+        (2, "NE", ["NE"], [1]),
+    ],
+)
+def test_plan_created_mid_week_starts_on_that_day(frequency, start_day, days, coverage):
+    """Plán vytvorený v piatok nesmie variť (a nakupovať) na pondelok až
+    štvrtok, ktoré už prešli; pokrýva dni od vytvorenia do nedele."""
+    plan = _build(frequency=frequency, start_day=start_day)
+
+    assert [meal["den"] for meal in plan["jedla"]] == days
+    assert [meal["pokryva_dni"] for meal in plan["jedla"]] == coverage
+
+
+def test_full_week_plan_still_starts_on_monday():
+    plan = _build(frequency=2)
+
+    assert [meal["den"] for meal in plan["jedla"]] == ["PO", "ST", "PI", "NE"]
