@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from copy import deepcopy
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
@@ -10,6 +11,34 @@ try:
     from .weekly_data import current_monday
 except ImportError:  # spúšťané FastAPI modulom priamo z /opt/uvarsi/app
     from weekly_data import current_monday
+
+
+def item_display_name(item: dict) -> str:
+    """Názov položky bločku tak, aby k nemu sedela zobrazená cena.
+
+    Cena je súčet za celý nákup položky: pri balení za všetky kusy
+    („9× Cherry paradajky 250 g“), pri predaji na váhu za skutočnú hmotnosť
+    („Kuracie prsné rezne XXL (1,58 kg)“). Bez toho 11,61 € za 9 balení
+    vyzerá ako cena jedného balenia a 7,11 € za 1,58 kg ako cena za kilo.
+    """
+    name = str(item.get("name") or "").strip()
+    if not name:
+        return name
+    unit = str(item.get("unit") or "").strip().casefold()
+    if unit == "kg":
+        try:
+            weight = Decimal(str(item.get("weight_multiplier")).replace(",", "."))
+        except (InvalidOperation, ValueError):
+            return name
+        if not weight.is_finite() or weight <= 0 or weight == 1:
+            return name
+        base = re.sub(r"\s*\b1\s*kg$", "", name, flags=re.IGNORECASE) or name
+        text = f"{weight.quantize(Decimal('0.01')):f}".replace(".", ",")
+        return f"{base} ({text} kg)"
+    quantity = item.get("quantity")
+    if isinstance(quantity, int) and not isinstance(quantity, bool) and quantity > 1:
+        return f"{quantity}× {name}"
+    return name
 
 
 def _amount(value: object) -> Decimal:

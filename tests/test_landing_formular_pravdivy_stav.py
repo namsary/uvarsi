@@ -19,7 +19,9 @@ def test_uspech_sa_neukazuje_casovacom_bez_ohladu_na_vysledok():
 
 def test_uspech_sa_ukaze_az_po_odoslani_a_chyba_ma_viditelny_text():
     handler = _submit_handler()
-    ok, fail = re.search(r"\.then\(function\(\)\{(.*?)\},function\(\)\{(.*?)\}\)", handler, re.S).groups()
+    ok, fail = re.search(
+        r"\.then\(function\(d\)\{(.*?)\}\)\.catch\(function\(\)\{(.*?)\}\)", handler, re.S
+    ).groups()
 
     assert "successState.style.display='block'" in ok.replace(" ", "")
     assert "successState" not in fail
@@ -28,3 +30,15 @@ def test_uspech_sa_ukaze_az_po_odoslani_a_chyba_ma_viditelny_text():
     assert err and 'role="alert"' in err.group(0)
     assert "nepodarilo" in err.group(1).lower()
     assert "formErr" in fail
+
+
+def test_uspech_vyzaduje_potvrdenie_od_mailerlite():
+    """MailerLite odpovedá 200 aj pri chybe; rozhoduje až `success` v JSON.
+
+    Pri `mode:'no-cors'` by sa odpoveď nedala prečítať a úspech by sa ukázal
+    aj pri odmietnutej žiadosti (alfa test A2)."""
+    handler = _submit_handler()
+
+    assert "no-cors" not in handler
+    assert "r.json()" in handler
+    assert "d.success!==true" in handler.replace(" ", "")

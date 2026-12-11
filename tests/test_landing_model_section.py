@@ -214,6 +214,7 @@ def model_helpers(html):
         nested(html, "function node(tag, className, text)"),
         nested(html, "function amount(value)"),
         nested(html, "function money(value)"),
+        nested(html, "function dn(item)"),
         nested(html, "function itemsOf(data)"),
         nested(html, "function mondayIso(now)"),
         nested(html, "function sourcesAreCurrent(data, now)"),

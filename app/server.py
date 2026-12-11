@@ -1755,12 +1755,12 @@ async def auth_register(req: Request):
     try:
         email = normalize_email(data.get("email"))
     except ValueError:
-        raise HTTPException(400, "Zadaj platný e-mail a heslo s 10 až 128 znakmi.")
+        raise HTTPException(400, "Zadaj platný e-mail, napríklad meno@gmail.com.")
     auth_account_rate_limit(account=email, operation="register", now=now)
     try:
         password = validate_password(data.get("password"))
     except ValueError:
-        raise HTTPException(400, "Zadaj platný e-mail a heslo s 10 až 128 znakmi.")
+        raise HTTPException(400, "Heslo musí mať 10 až 128 znakov.")
     pending_hash = await run_password_kdf(hash_password, password)
 
     with closing(db()) as con:

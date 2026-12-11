@@ -306,7 +306,10 @@ def test_service_worker_skips_urls_with_a_query_string():
     """count.json?v=<čas> je zakaždým iná adresa — cache by rástla donekonečna."""
     source = worker_source()
     fetch_handler = source.split("addEventListener('fetch'", 1)[1]
-    assert "url.search" in fetch_handler.split("respondWith", 1)[0]
+    # Jediná výnimka je škrupina /app (napr. /app?registracia), ktorá sa
+    # ukladá vždy pod kľúčom „/app“; všetko ostatné s ?query cache obchádza.
+    cached_branches = fetch_handler.split("startsWith(FONTS)", 1)[0]
+    assert "url.search" in cached_branches.split("networkFirstShell", 1)[1]
 
 
 SW_HARNESS = """
@@ -391,6 +394,10 @@ def test_service_worker_behaviour_offline_shell_and_always_fresh_prices(tmp_path
   const font = await dispatch('fetch', {request: request('/static/fonts/f.woff2')});
   if (!font || font.body !== 'font') process.exit(10);
   if (fetched.length !== 0) process.exit(11);
+
+  // 6b. Offline: CTA z landingu (/app?registracia) dostane škrupinu, nie chybu prehliadača.
+  const registration = await dispatch('fetch', {request: request('/app?registracia')});
+  if (!registration || !String(registration.body).includes('/app')) process.exit(17);
 
   // 7. Online: škrupina je network-first, aby rollout flagu neostal v starej cache.
   networkUp = true;
@@ -781,6 +788,7 @@ APP_GZIP_CAP_NOTES = {
     "prístupnosť: frekvencia ako rádiová skupina so šípkami, kontrast": 250,
     "kontakt na podporu z jednej konštanty SUPPORT_EMAIL": 120,
     "fotka receptu v jedálničku: náhľad v riadku a fotka pri recepte": 400,
+    "finálne testovanie: kontrola e-mailu, slovenská chyba pri neúplnej odpovedi": 200,
 }
 
 
@@ -892,7 +900,7 @@ def test_every_local_render_blocking_stylesheet_is_shipped(page):
         assert path.is_file(), f"{page} odkazuje na chýbajúci render-critical {url}"
 
 
-LANDING_GZIP_CAP = 15_000
+LANDING_GZIP_CAP = 15_300
 
 
 def test_landing_stays_within_its_transfer_budget_at_deployed_gzip_level():
@@ -916,6 +924,10 @@ def test_landing_stays_within_its_transfer_budget_at_deployed_gzip_level():
     týždňa, záverečná sekcia po otázkach a spodná lišta na mobile (CSS +
     ~0,5 kB JS bez novej požiadavky). Landing má ~14 600 B, strop sa vedome
     dvíha na 15 000 B.
+
+    11. 12. 2026: finálne testovanie (alfa tester) — bloček ukazuje počet
+    balení a hmotnosť váženej položky, formulár overuje odpoveď MailerLite.
+    Landing má ~14 830 B, strop 15 300 B.
     """
     compressed = len(gzip.compress(LANDING.read_bytes(), 5))
     assert compressed <= LANDING_GZIP_CAP, (

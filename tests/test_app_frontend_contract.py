@@ -98,7 +98,7 @@ def test_account_screens_have_compact_tabs_correct_autocomplete_and_slovak_state
     assert "Vytvoriť účet" in screens["login"]
     assert 'autocomplete="email"' in screens["login"]
     assert 'autocomplete="current-password"' in screens["login"]
-    assert "Zabudol som heslo" in screens["login"]
+    assert "Zabudnuté heslo" in screens["login"]
     assert 'autocomplete="new-password"' in screens["register"]
     assert "10 až 128 znakov" in screens["register"]
     assert "Poslať odkaz na obnovu" in screens["forgot"]

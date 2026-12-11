@@ -425,7 +425,7 @@ async function readApiResponse(r) {
   failure.retry_allowed = payload.retry_allowed;
   throw failure;
   }
-  return r.json();
+  return r.json().catch(() => { throw new Error('Server poslal neúplnú odpoveď. Skús to znova.'); });
 }
 
 async function readStartupResponse(pending) {
@@ -804,7 +804,7 @@ function authScreenHtml(mode, passkeyReady) {
   return `<div class="auth-shell"><div class="auth-intro"><span class="eyebrow">Tvoj účet</span><h1 class="display auth-title" id="auth-title" tabindex="-1" style="font-size:2rem;margin:8px 0 10px">${title}</h1><p class="muted">${note}</p></div><fieldset class="auth-switcher"><legend class="sr-only">Vyber spôsob prístupu k účtu</legend><button class="auth-switch${switchMode === 'login' ? ' on' : ''}" id="auth-login-mode" type="button"${switchMode === 'login' ? ' aria-current="page"' : ''}>Prihlásiť sa</button><button class="auth-switch${switchMode === 'register' ? ' on' : ''}" id="auth-register-mode" type="button"${switchMode === 'register' ? ' aria-current="page"' : ''}>Vytvoriť účet</button></fieldset><form class="card" id="auth-form" novalidate><div class="auth-field"><label for="auth-email">E-mail</label><input id="auth-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="tvoj@email.sk"></div> ${isForgot ? '' : `<div class="auth-field"><label for="auth-password">Heslo</label>
         <div class="password-field"><input id="auth-password" name="password" type="password" autocomplete="${isRegister ? 'new-password' : 'current-password'}" minlength="10" maxlength="128" required aria-describedby="auth-password-note">
           <button class="password-toggle" id="auth-password-toggle" type="button" aria-pressed="false">Zobraziť heslo</button></div>
-        <p class="muted" id="auth-password-note" style="margin-top:6px">${isRegister ? 'Použi 10 až 128 znakov.' : ''}</p></div>`} ${active === 'login' ? '<button class="auth-link" id="auth-forgot" type="button">Zabudol som heslo</button><div style="height:8px"></div>' : ''} ${active === 'login' ? '<button class="auth-link" id="auth-legacy-setup" type="button" hidden>Mám starý účet – nastaviť heslo</button>' : ''} ${isForgot ? '<button class="auth-link" id="auth-back" type="button">Späť na prihlásenie</button><div style="height:8px"></div>' : ''} <button class="btn" id="auth-submit" type="submit">${action}</button> ${active === 'login' && passkeyReady ? `<div class="auth-divider"><span>alebo</span></div>
+        <p class="muted" id="auth-password-note" style="margin-top:6px">${isRegister ? 'Použi 10 až 128 znakov.' : ''}</p></div>`} ${active === 'login' ? '<button class="auth-link" id="auth-forgot" type="button">Zabudnuté heslo</button><div style="height:8px"></div>' : ''} ${active === 'login' ? '<button class="auth-link" id="auth-legacy-setup" type="button" hidden>Mám starý účet – nastaviť heslo</button>' : ''} ${isForgot ? '<button class="auth-link" id="auth-back" type="button">Späť na prihlásenie</button><div style="height:8px"></div>' : ''} <button class="btn" id="auth-submit" type="submit">${action}</button> ${active === 'login' && passkeyReady ? `<div class="auth-divider"><span>alebo</span></div>
         <button class="btn btn--ghost" id="auth-passkey" type="button">Prihlásiť biometriou</button>` : ''} <p class="muted auth-status" id="auth-status" role="status" aria-live="polite"></p></form></div>`;
 }
 
@@ -907,6 +907,10 @@ function viewAccountAuth(mode, previousEmail) {
     const email = $('#auth-email').value.trim();
     const secret = password ? password.value : '';
     if (password && note) passwordError('');
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) {
+      status.textContent = 'Zadaj celý e-mail, napríklad meno@gmail.com.';
+      return $('#auth-email').focus();
+    }
     if (active !== 'forgot' && email && (secret.length < 10 || secret.length > 128)) {
       status.textContent = '';
       passwordError('Heslo musí mať 10 až 128 znakov.');

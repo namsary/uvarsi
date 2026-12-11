@@ -805,7 +805,11 @@ def _reference_name(rendered: RenderedIngredient) -> str:
 
 def _normalize_rendered_text(value: str) -> str:
     value = re.sub(r"\s+", " ", value).strip()
-    return re.sub(r"\s+([,.;:])", r"\1", value)
+    value = re.sub(r"\s+([,.;:])", r"\1", value)
+    # Veta môže začínať surovinou bez množstva („mrkvu nakrájaj…“); každá veta
+    # musí začínať veľkým písmenom.
+    value = value[:1].upper() + value[1:]
+    return re.sub(r"([.!?] )(\w)", lambda m: m.group(1) + m.group(2).upper(), value)
 
 
 def _portion_form(portions: int) -> str:
