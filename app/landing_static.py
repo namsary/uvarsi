@@ -77,7 +77,8 @@ def _receipt_markup(data: dict) -> str:
             if item.get("price") not in (None, ""):
                 details += f'<b class="price">{_amount(item["price"])}</b>'
             if item.get("off"):
-                details += f'<span class="off">{_safe(item["off"])}</span>'
+                off = re.sub(r"\s*%", "\u00a0%", str(item["off"]).replace("−", "-").replace("–", "-"))
+                details += f'<span class="off">{_safe(off)}</span>'
             parts.append(
                 '<div class="item">'
                 f'<span>{label}</span><span class="item-r">{details}</span>'

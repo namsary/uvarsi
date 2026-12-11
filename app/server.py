@@ -1777,7 +1777,7 @@ async def auth_register(req: Request):
     try:
         email = normalize_email(data.get("email"))
     except ValueError:
-        raise HTTPException(400, "Zadaj platný e-mail, napríklad meno@gmail.com.")
+        raise HTTPException(400, "Zadaj platný e-mail aj s doménou, napríklad .sk alebo .com.")
     auth_account_rate_limit(account=email, operation="register", now=now)
     try:
         password = validate_password(data.get("password"))

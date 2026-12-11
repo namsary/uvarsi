@@ -908,7 +908,7 @@ function viewAccountAuth(mode, previousEmail) {
     const secret = password ? password.value : '';
     if (password && note) passwordError('');
     if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) {
-      status.textContent = 'Zadaj celý e-mail, napríklad meno@gmail.com.';
+      status.textContent = 'Zadaj celý e-mail aj s doménou, napríklad .sk alebo .com.';
       return $('#auth-email').focus();
     }
     if (active !== 'forgot' && email && (secret.length < 10 || secret.length > 128)) {

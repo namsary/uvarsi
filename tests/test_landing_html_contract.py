@@ -173,6 +173,7 @@ def test_historical_receipt_is_rendered_with_a_warning_and_without_current_savin
         nested(html, "function node(tag, className, text)"),
         nested(html, "function amount(value)"),
         nested(html, "function dn(item)"),
+        nested(html, "function fo(off)"),
         nested(html, "function proofNode(data)"),
         nested(html, "function render(data)"),
     ])
