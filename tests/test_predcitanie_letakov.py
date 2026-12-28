@@ -221,3 +221,32 @@ def test_calendar_cli_lists_leaflet_dates(svet, capsys):
 
     out = capsys.readouterr().out
     assert "Lidl" in out and "2026-08-24 – 2026-08-30" in out and "precitany" in out
+
+
+def test_prefetch_reads_earliest_leaflet_when_budget_fits_only_one(svet, monkeypatch):
+    from app import zbierac_akcii as z
+
+    original = z.naklady.skontroluj
+
+    def limited(con, purpose, **kwargs):
+        if kwargs.get("rezervovane_eur", 0) > z.MIN_START_BUDGET_PER_STORE_EUR:
+            raise z.naklady.RozpocetVycerpany("test: rozpočet iba na jeden leták", kod=z.naklady.KOD_DENNY)
+        return original(con, purpose, **kwargs)
+
+    monkeypatch.setattr(z.naklady, "skontroluj", limited)
+    result = z.prefetch_upcoming_leaflets(today=PIATOK)
+    assert len(svet["citania"]) == 1
+    assert len(result["precitane"]) == 1
+    assert len(result["zlyhane"]) == 1
+
+
+def test_prefetch_still_stops_when_no_leaflet_fits_budget(svet, monkeypatch):
+    from app import zbierac_akcii as z
+
+    def refused(*args, **kwargs):
+        raise z.naklady.RozpocetVycerpany("test: bez rozpočtu", kod=z.naklady.KOD_DENNY)
+
+    monkeypatch.setattr(z.naklady, "skontroluj", refused)
+    result = z.prefetch_upcoming_leaflets(today=PIATOK)
+    assert svet["citania"] == []
+    assert sorted(result["zlyhane"]) == ["lidl", "tesco"]

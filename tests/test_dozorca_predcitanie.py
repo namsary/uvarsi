@@ -129,3 +129,15 @@ def test_prefetch_can_be_switched_off(server):
     _, calls = run(server, UVARSI_PREDCITANIE="0")
 
     assert "--prefetch" not in calls
+
+
+def test_failed_current_collection_still_prefetches_future_leaflets(server):
+    (server["dir"] / "uvarsi.db").touch()
+    sqlite = server["dir"] / "sqlite3"
+    sqlite.write_text("#!/bin/sh\necho 0\n", encoding="utf-8")
+    sqlite.chmod(0o755)
+    result, calls = run(server)
+    assert result.returncode != 0
+    assert calls.count("--prefetch") == 1
+    _, calls = run(server)
+    assert calls.count("--prefetch") == 1
