@@ -78,3 +78,76 @@ def test_health_nehlasi_ok_ked_chybaju_data_tyzdna(server, monkeypatch):
     data = _health(server, monkeypatch, fronta=ZIVA_FRONTA, ponuky=[])
     assert data["stav"] == "degradovane"
     assert "chybaju_data_tyzdna" in data["problemy"]
+
+
+def _stage_upcoming(server, store, start, end, count=20):
+    from app.plan_calendar import bratislava_day
+    from app.weekly_data import current_monday
+
+    today = bratislava_day()
+    week = current_monday(today)
+    con = server.db()
+    try:
+        con.execute(
+            """CREATE TABLE IF NOT EXISTS zber_staging_stav (
+                   tyzden TEXT, obchod TEXT, stav TEXT, pocet INTEGER,
+                   data_version INTEGER, failure_kind TEXT,
+                   valid_from TEXT, valid_to TEXT,
+                   PRIMARY KEY (tyzden, obchod)
+               )"""
+        )
+        con.execute(
+            """CREATE TABLE IF NOT EXISTS akcie_staging (
+                   tyzden TEXT, obchod TEXT, valid_from TEXT, valid_to TEXT
+               )"""
+        )
+        con.execute(
+            """INSERT OR REPLACE INTO zber_staging_stav
+               (tyzden, obchod, stav, pocet, data_version, failure_kind, valid_from, valid_to)
+               VALUES (?, ?, 'ok', ?, 2, NULL, ?, ?)""",
+            (week, store, count, start.isoformat(), end.isoformat()),
+        )
+        con.executemany(
+            "INSERT INTO akcie_staging (tyzden, obchod, valid_from, valid_to) VALUES (?, ?, ?, ?)",
+            [(week, store, start.isoformat(), end.isoformat()) for _ in range(count)],
+        )
+        con.commit()
+    finally:
+        con.close()
+    return today
+
+
+def test_health_nehlasi_chybu_obchodu_ked_je_buduci_letak_pripraveny(server, monkeypatch):
+    from datetime import timedelta
+    from app.plan_calendar import bratislava_day
+
+    today = bratislava_day()
+    _stage_upcoming(server, "Kaufland", today + timedelta(days=1), today + timedelta(days=5))
+    data = _health(
+        server, monkeypatch, fronta=ZIVA_FRONTA,
+        ponuky=[{"obchod": "Tesco"}, {"obchod": "Lidl"}],
+    )
+    assert "chyba_obchod" not in data["problemy"]
+    assert data["ponuky_podla_obchodu"]["Kaufland"] == 0
+
+
+def test_health_hlasi_chybu_obchodu_ked_buduci_letak_nie_je_pripraveny(server, monkeypatch):
+    data = _health(
+        server, monkeypatch, fronta=ZIVA_FRONTA,
+        ponuky=[{"obchod": "Tesco"}, {"obchod": "Lidl"}],
+    )
+    assert data["stav"] == "degradovane"
+    assert "chyba_obchod" in data["problemy"]
+
+
+def test_health_hlasi_chybu_ked_buduci_letak_zacina_neskor_ako_o_tri_dni(server, monkeypatch):
+    from datetime import timedelta
+    from app.plan_calendar import bratislava_day
+
+    today = bratislava_day()
+    _stage_upcoming(server, "Kaufland", today + timedelta(days=4), today + timedelta(days=8))
+    data = _health(
+        server, monkeypatch, fronta=ZIVA_FRONTA,
+        ponuky=[{"obchod": "Tesco"}, {"obchod": "Lidl"}],
+    )
+    assert "chyba_obchod" in data["problemy"]

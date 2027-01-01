@@ -35,6 +35,7 @@ def _dotaz_na_neuplny_zber(skript: str, today: str = "2026-08-18") -> str:
         .replace("\n", " ")
         .replace("$TODAY", today)
         .replace("$MIN_OFFERS_PER_STORE", "10")
+        .replace("$PRESTAGE_DAYS", "3")
     )
 
 
@@ -215,4 +216,52 @@ def test_monday_flip_requests_a_fresh_stage_for_all_stores(tmp_path, skript):
         "$MON_ISO", "2026-09-07"
     )
     assert con.execute(dotaz).fetchone()[0] == 3
+    con.close()
+
+
+def test_upcoming_staged_leaflet_within_three_days_is_not_incomplete(tmp_path, skript):
+    """Sviatočná medzera: budúci leták v stagingu nesmie spustiť platený zber."""
+    db = tmp_path / "t.db"
+    con = sqlite3.connect(db)
+    con.execute("CREATE TABLE zber_staging_stav (tyzden TEXT, obchod TEXT, stav TEXT, pocet INTEGER, data_version INTEGER, failure_kind TEXT)")
+    con.execute("CREATE TABLE akcie_staging (tyzden TEXT, obchod TEXT, valid_from TEXT, valid_to TEXT)")
+    con.executemany(
+        "INSERT INTO zber_staging_stav (tyzden,obchod,stav,pocet,data_version) VALUES (?,?,?,?,?)",
+        [
+            ("2026-12-28", "Kaufland", "ok", 10, 2),
+            ("2026-12-28", "Tesco", "ok", 10, 2),
+            ("2026-12-28", "Lidl", "ok", 10, 2),
+        ],
+    )
+    con.executemany(
+        "INSERT INTO akcie_staging VALUES (?,?,?,?)",
+        [("2026-12-28", "Kaufland", "2027-01-02", "2027-01-06") for _ in range(10)]
+        + [("2026-12-28", store, "2026-12-31", "2027-01-06") for store in ("Tesco", "Lidl") for _ in range(10)],
+    )
+    con.commit()
+    dotaz = _dotaz_na_neuplny_zber(skript, "2027-01-01").replace("$MON_ISO", "2026-12-28")
+    assert con.execute(dotaz).fetchone()[0] == 0
+    con.close()
+
+
+def test_missing_store_without_upcoming_stage_stays_incomplete(tmp_path, skript):
+    db = tmp_path / "t.db"
+    con = sqlite3.connect(db)
+    con.execute("CREATE TABLE zber_staging_stav (tyzden TEXT, obchod TEXT, stav TEXT, pocet INTEGER, data_version INTEGER, failure_kind TEXT)")
+    con.execute("CREATE TABLE akcie_staging (tyzden TEXT, obchod TEXT, valid_from TEXT, valid_to TEXT)")
+    con.executemany(
+        "INSERT INTO zber_staging_stav (tyzden,obchod,stav,pocet,data_version) VALUES (?,?,?,?,?)",
+        [
+            ("2026-12-28", "Kaufland", "ok", 10, 2),
+            ("2026-12-28", "Tesco", "ok", 10, 2),
+            ("2026-12-28", "Lidl", "ok", 10, 2),
+        ],
+    )
+    con.executemany(
+        "INSERT INTO akcie_staging VALUES (?,?,?,?)",
+        [("2026-12-28", store, "2026-12-31", "2027-01-06") for store in ("Tesco", "Lidl") for _ in range(10)],
+    )
+    con.commit()
+    dotaz = _dotaz_na_neuplny_zber(skript, "2027-01-01").replace("$MON_ISO", "2026-12-28")
+    assert con.execute(dotaz).fetchone()[0] == 1
     con.close()

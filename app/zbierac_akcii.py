@@ -1439,9 +1439,23 @@ def _kaufland_unit(raw_unit):
     return "balenie"
 
 
-def official_kaufland_offers(today=None):
-    """Čítaj cenové fakty priamo z verejného Kaufland OfferTemplate bez AI."""
+# Koľko dní dopredu smie Kaufland pripraviť už zverejnený budúci leták, keď
+# dnes neplatí žiadny (sviatočná medzera medzi dvoma letákmi).
+KAUFLAND_UPCOMING_PRESTAGE_DAYS = 3
+
+
+def official_kaufland_offers(today=None, *, upcoming_within_days=None):
+    """Čítaj cenové fakty priamo z verejného Kaufland OfferTemplate bez AI.
+
+    upcoming_within_days > 0: keď dnes neplatí žiadna ponuka (napr.
+    sviatočná medzera 1. 1. 2027 medzi letákom do 31. 12. a letákom od
+    2. 1.), vráť najbližší už zverejnený budúci leták, ktorý začne najneskôr
+    o upcoming_within_days dní. Platnosť ponúk sa nemení, takže sa
+    zobrazia až v deň, keď začnú platiť.
+    """
     today = today or business_day()
+    if upcoming_within_days is None:
+        upcoming_within_days = KAUFLAND_UPCOMING_PRESTAGE_DAYS
     response = requests.get(KAUFLAND_OFFERS_URL, headers=H, timeout=45)
     content_type = str(response.headers.get("content-type", "")).lower()
     if response.status_code != 200 or "text/html" not in content_type:
@@ -1455,6 +1469,7 @@ def official_kaufland_offers(today=None):
         raise ValueError("oficiálny Kaufland zdroj nemá zoznam kampaní") from exc
 
     candidates = []
+    upcoming = []
     for cycle in cycles if isinstance(cycles, list) else []:
         categories = cycle.get("categories", []) if isinstance(cycle, dict) else []
         for category in categories:
@@ -1477,6 +1492,19 @@ def official_kaufland_offers(today=None):
                     continue
                 if start <= today <= end:
                     candidates.append((display_name, item, valid_from, valid_to))
+                elif (
+                    upcoming_within_days > 0
+                    and today < start
+                    <= today + datetime.timedelta(days=upcoming_within_days)
+                ):
+                    upcoming.append((display_name, item, valid_from, valid_to))
+    if not candidates and upcoming:
+        nearest = min(entry[2] for entry in upcoming)
+        candidates = [entry for entry in upcoming if entry[2] == nearest]
+        log(
+            f"[INFO] kaufland: dnes neplatí žiadna ponuka — pripravujem "
+            f"najbližší zverejnený leták od {nearest}"
+        )
     if not candidates:
         raise ValueError("oficiálny Kaufland zdroj nemá dnešné potravinové ponuky")
 
@@ -3362,6 +3390,79 @@ def staged_store_problem(
     return None
 
 
+def staged_upcoming_store_ready(
+    con, week, store, *, today, within_days=None,
+):
+    """True, keď staging drží najbližší leták, ktorý začne do within_days dní.
+
+    Dnešné ponuky ešte nie sú, ale pripravený budúci leták sa nesmie zahodiť
+    ani prepísať plateným fallbackom. Platnosť ostáva pôvodná.
+    """
+    if within_days is None:
+        within_days = KAUFLAND_UPCOMING_PRESTAGE_DAYS
+    if within_days <= 0:
+        return False
+    status = con.execute(
+        """SELECT stav,pocet,data_version,collector_kind,source_fingerprint,
+                  valid_from,valid_to,failure_kind
+           FROM zber_staging_stav WHERE tyzden=? AND obchod=?""",
+        (week, store),
+    ).fetchone()
+    if status is None or status[0] != "ok":
+        return False
+    if int(status[2] or 0) != COLLECTION_DATA_VERSION:
+        return False
+    if not _operational_source(store, status[3]):
+        return False
+    if re.fullmatch(r"[0-9a-f]{64}", status[4] or "") is None:
+        return False
+    try:
+        status_from = datetime.date.fromisoformat(status[5])
+        status_to = datetime.date.fromisoformat(status[6])
+    except (TypeError, ValueError):
+        return False
+    horizon = today + datetime.timedelta(days=within_days)
+    if not today < status_from <= horizon or status_to < status_from:
+        return False
+
+    cursor = con.execute(
+        "SELECT * FROM akcie_staging WHERE tyzden=? AND obchod=?",
+        (week, store),
+    )
+    columns = [column[0] for column in cursor.description]
+    staged = [dict(zip(columns, row)) for row in cursor.fetchall()]
+    unique_keys = {
+        canonical_offer_key(row.get("offer_key")) for row in staged
+    }
+    if (
+        len(unique_keys) < MIN_VERIFIED_OFFERS_PER_STORE
+        or int(status[1] or 0) != len(unique_keys)
+    ):
+        return False
+    source_urls = {row["source_url"] for row in staged}
+    if len(source_urls) != 1:
+        return False
+    if not _source_url_matches_collector(store, status[3], next(iter(source_urls))):
+        return False
+    upcoming = set()
+    for offer in staged:
+        try:
+            offer_from = datetime.date.fromisoformat(offer["valid_from"])
+            offer_to = datetime.date.fromisoformat(offer["valid_to"])
+        except (TypeError, ValueError):
+            return False
+        if (
+            offer_from > offer_to
+            or offer_from < status_from
+            or offer_to > status_to
+            or not offer_key_matches(offer.get("offer_key"), week, offer)
+        ):
+            return False
+        if today < offer_from <= horizon:
+            upcoming.add(canonical_offer_key(offer.get("offer_key")))
+    return len(upcoming) >= MIN_VERIFIED_OFFERS_PER_STORE
+
+
 def bootstrap_active_store_stage(
     con, week, store, *, today, expected_provenance=None,
 ):
@@ -3686,6 +3787,16 @@ def main(stores=None):
                     )
                 except Exception as exc:
                     log(f"[WARN] kaufland: oficiálny zber zlyhal ({exc})")
+                    if staged_upcoming_store_ready(
+                        con, tyz, display_store, today=today
+                    ):
+                        clear_stale_stage_failure(con, tyz, display_store)
+                        log(
+                            "[INFO] kaufland: oficiálny zdroj zlyhal, "
+                            "ponechávam už pripravený budúci leták"
+                        )
+                        reusable_stores.append(store)
+                        continue
                 else:
                     free_collected.append(store)
                     free_total += len(official_offers)
@@ -4144,8 +4255,31 @@ def check_source_changes(today=None):
                 ).fetchall()
             ]
             current = _current_facts(offers, today)
-            if current == _current_facts(active, today):
+            active_current = _current_facts(active, today)
+            if current == active_current and current:
                 result["unchanged"].append("kaufland")
+            elif not current:
+                # Sviatočná medzera: dnes nič neplatí ani v zdroji, ani v
+                # zverejnených dátach. Ak zdroj už ukazuje najbližší budúci
+                # leták, pripravíme ho s pôvodnou platnosťou. Keď ešte platia
+                # dnešné zverejnené akcie, ostanú — nový leták počká na svoj deň.
+                upcoming_starts = {
+                    str(offer.get("valid_from") or "")
+                    for offer in offers
+                    if str(offer.get("valid_from") or "") > today.isoformat()
+                }
+                if (
+                    not active_current
+                    and upcoming_starts
+                    and len(offers) >= MIN_VERIFIED_OFFERS_PER_STORE
+                ):
+                    stage_store_collection(
+                        con, week, "Kaufland", offers,
+                        provenance=_collection_provenance(offers),
+                    )
+                    result["restaged"].append("kaufland")
+                else:
+                    result["unchanged"].append("kaufland")
             elif len(current) < MIN_VERIFIED_OFFERS_PER_STORE:
                 # Prehľad už ukazuje najmä budúci leták — dnešné akcie ostávajú,
                 # nový leták prevezme bežný zber v deň jeho platnosti.

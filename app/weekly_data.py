@@ -104,6 +104,62 @@ def offers_for_current_week(con, stores: list[str], today: date | None = None):
     return current_verified_offers(con, stores, today)
 
 
+# Rovnaké okno ako KAUFLAND_UPCOMING_PRESTAGE_DAYS v zbierači.
+UPCOMING_PRESTAGE_DAYS = 3
+
+
+def upcoming_leaflet_is_staged(
+    con, store: str, today: date | None = None, *, within_days: int = UPCOMING_PRESTAGE_DAYS,
+) -> bool:
+    """True, keď má obchod v stagingu ďalší leták so začiatkom do within_days dní."""
+    if store not in ALLOWED_STORES or within_days <= 0:
+        return False
+    today = today or date.today()
+    week = current_monday(today)
+    horizon = (today + timedelta(days=within_days)).isoformat()
+    stamp = today.isoformat()
+    try:
+        status = con.execute(
+            """SELECT stav, pocet, data_version, failure_kind, valid_from, valid_to
+               FROM zber_staging_stav WHERE tyzden=? AND obchod=?""",
+            (week, store),
+        ).fetchone()
+    except Exception:
+        return False
+    if status is None:
+        return False
+    stav = status[0] if not hasattr(status, "keys") else status["stav"]
+    pocet = status[1] if not hasattr(status, "keys") else status["pocet"]
+    data_version = status[2] if not hasattr(status, "keys") else status["data_version"]
+    failure_kind = status[3] if not hasattr(status, "keys") else status["failure_kind"]
+    valid_from = status[4] if not hasattr(status, "keys") else status["valid_from"]
+    valid_to = status[5] if not hasattr(status, "keys") else status["valid_to"]
+    if stav != "ok" or failure_kind is not None:
+        return False
+    if int(data_version or 0) < CURRENT_COLLECTION_DATA_VERSION:
+        return False
+    try:
+        start = date.fromisoformat(valid_from)
+        end = date.fromisoformat(valid_to)
+    except (TypeError, ValueError):
+        return False
+    if not today < start <= today + timedelta(days=within_days) or end < start:
+        return False
+    try:
+        count = con.execute(
+            """SELECT COUNT(*) FROM akcie_staging
+               WHERE tyzden=? AND obchod=?
+                 AND valid_from IS NOT NULL AND valid_to IS NOT NULL
+                 AND valid_from > ? AND valid_from <= ?
+                 AND valid_to >= valid_from
+                 AND (julianday(valid_to) - julianday(valid_from) + 1) <= ?""",
+            (week, store, stamp, horizon, MAX_FLYER_VALIDITY_DAYS),
+        ).fetchone()[0]
+    except Exception:
+        return False
+    return int(count or 0) >= 20 and int(pocet or 0) >= 20
+
+
 def _has_status_table(con) -> bool:
     return bool(
         con.execute(

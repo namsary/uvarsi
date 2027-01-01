@@ -66,6 +66,7 @@ EXIT_STRUCTURAL=3                    # kód, ktorým refresh_blocek hlási "neop
 EXIT_LOCK_BUSY=75                    # dočasne obsadený zámok nie je úspešný beh
 MIN_TOTAL_OFFERS=30                  # zdieľaný prah dozorcu a post-deploy kontroly
 MIN_OFFERS_PER_STORE=20              # malá vložka sa nesmie tváriť ako celý leták
+PRESTAGE_DAYS=3                      # sviatočná medzera: budúci leták už v stagingu
 # Téma je verejná (kto ju pozná, môže čítať aj posielať). Preto ju je možné
 # na serveri prepísať cez /opt/uvarsi/dozorca.env bez zmeny kódu.
 # Súkromná téma upozornení žije iba na serveri v súbore ntfy_topic (jeden
@@ -802,7 +803,8 @@ STAGED_POCET=$(sqlite3 "$DIR/uvarsi.db" \
         2>/dev/null || echo 0)
 STAGED_CHYBA=$(sqlite3 "$DIR/uvarsi.db" \
   "SELECT COUNT(*) FROM (SELECT 'Kaufland' o UNION SELECT 'Tesco' UNION SELECT 'Lidl') v
-   WHERE NOT EXISTS (SELECT 1 FROM zber_staging_stav s
+   WHERE (
+NOT EXISTS (SELECT 1 FROM zber_staging_stav s
                      JOIN akcie_staging z ON z.obchod=s.obchod AND z.tyzden=s.tyzden
                      WHERE s.obchod=v.o AND s.tyzden='$MON_ISO' AND s.stav='ok'
                        AND s.failure_kind IS NULL
@@ -815,7 +817,30 @@ STAGED_CHYBA=$(sqlite3 "$DIR/uvarsi.db" \
             AND a.valid_from IS NOT NULL AND a.valid_to IS NOT NULL
             AND a.valid_from <= '$TODAY' AND '$TODAY' <= a.valid_to
             AND (julianday(a.valid_to)-julianday(a.valid_from)+1) <= 21) < $MIN_OFFERS_PER_STORE
-      OR EXISTS (SELECT 1 FROM akcie_staging invalid
+      )
+      AND NOT (
+        (SELECT COUNT(*) FROM akcie_staging cur
+          WHERE cur.tyzden='$MON_ISO' AND cur.obchod=v.o
+            AND cur.valid_from IS NOT NULL AND cur.valid_to IS NOT NULL
+            AND cur.valid_from <= '$TODAY' AND '$TODAY' <= cur.valid_to
+            AND (julianday(cur.valid_to)-julianday(cur.valid_from)+1) <= 21) = 0
+        AND EXISTS (SELECT 1 FROM zber_staging_stav s2
+                    JOIN akcie_staging u ON u.obchod=s2.obchod AND u.tyzden=s2.tyzden
+                    WHERE s2.obchod=v.o AND s2.tyzden='$MON_ISO' AND s2.stav='ok'
+                      AND s2.failure_kind IS NULL
+                      AND COALESCE(s2.data_version, 0) = 2
+                      AND u.valid_from IS NOT NULL AND u.valid_to IS NOT NULL
+                      AND u.valid_from > '$TODAY'
+                      AND u.valid_from <= date('$TODAY', '+$PRESTAGE_DAYS days')
+                      AND (julianday(u.valid_to)-julianday(u.valid_from)+1) <= 21)
+        AND (SELECT COUNT(*) FROM akcie_staging u2
+              WHERE u2.tyzden='$MON_ISO' AND u2.obchod=v.o
+                AND u2.valid_from IS NOT NULL AND u2.valid_to IS NOT NULL
+                AND u2.valid_from > '$TODAY'
+                AND u2.valid_from <= date('$TODAY', '+$PRESTAGE_DAYS days')
+                AND (julianday(u2.valid_to)-julianday(u2.valid_from)+1) <= 21) >= $MIN_OFFERS_PER_STORE
+      )
+OR EXISTS (SELECT 1 FROM akcie_staging invalid
                  WHERE invalid.tyzden='$MON_ISO' AND invalid.obchod=v.o
                    AND (invalid.valid_from IS NULL OR invalid.valid_to IS NULL
                      OR julianday(invalid.valid_from) IS NULL
@@ -840,7 +865,8 @@ if { [ "${POCET:-0}" -lt "$MIN_TOTAL_OFFERS" ] || [ "${CHYBA_ZBER:-3}" -gt 0 ]; 
   # spustíme všetky tri — fail-closed stav sa tým nezamaskuje.
   NEUPLNE_OBCHODY=$(sqlite3 "$DIR/uvarsi.db" \
     "SELECT lower(v.o) FROM (SELECT 'Kaufland' o UNION SELECT 'Tesco' UNION SELECT 'Lidl') v
-     WHERE NOT EXISTS (SELECT 1 FROM zber_staging_stav s
+     WHERE (
+NOT EXISTS (SELECT 1 FROM zber_staging_stav s
                        JOIN akcie_staging z ON z.obchod=s.obchod AND z.tyzden=s.tyzden
                        WHERE s.obchod=v.o AND s.tyzden='$MON_ISO' AND s.stav='ok'
                          AND s.failure_kind IS NULL
@@ -853,7 +879,30 @@ if { [ "${POCET:-0}" -lt "$MIN_TOTAL_OFFERS" ] || [ "${CHYBA_ZBER:-3}" -gt 0 ]; 
               AND a.valid_from IS NOT NULL AND a.valid_to IS NOT NULL
              AND a.valid_from <= '$TODAY' AND '$TODAY' <= a.valid_to
              AND (julianday(a.valid_to)-julianday(a.valid_from)+1) <= 21) < $MIN_OFFERS_PER_STORE
-        OR EXISTS (SELECT 1 FROM akcie_staging invalid
+        )
+        AND NOT (
+          (SELECT COUNT(*) FROM akcie_staging cur
+            WHERE cur.tyzden='$MON_ISO' AND cur.obchod=v.o
+              AND cur.valid_from IS NOT NULL AND cur.valid_to IS NOT NULL
+              AND cur.valid_from <= '$TODAY' AND '$TODAY' <= cur.valid_to
+              AND (julianday(cur.valid_to)-julianday(cur.valid_from)+1) <= 21) = 0
+          AND EXISTS (SELECT 1 FROM zber_staging_stav s2
+                      JOIN akcie_staging u ON u.obchod=s2.obchod AND u.tyzden=s2.tyzden
+                      WHERE s2.obchod=v.o AND s2.tyzden='$MON_ISO' AND s2.stav='ok'
+                        AND s2.failure_kind IS NULL
+                        AND COALESCE(s2.data_version, 0) = 2
+                        AND u.valid_from IS NOT NULL AND u.valid_to IS NOT NULL
+                        AND u.valid_from > '$TODAY'
+                        AND u.valid_from <= date('$TODAY', '+$PRESTAGE_DAYS days')
+                        AND (julianday(u.valid_to)-julianday(u.valid_from)+1) <= 21)
+          AND (SELECT COUNT(*) FROM akcie_staging u2
+                WHERE u2.tyzden='$MON_ISO' AND u2.obchod=v.o
+                  AND u2.valid_from IS NOT NULL AND u2.valid_to IS NOT NULL
+                  AND u2.valid_from > '$TODAY'
+                  AND u2.valid_from <= date('$TODAY', '+$PRESTAGE_DAYS days')
+                  AND (julianday(u2.valid_to)-julianday(u2.valid_from)+1) <= 21) >= $MIN_OFFERS_PER_STORE
+        )
+OR EXISTS (SELECT 1 FROM akcie_staging invalid
                    WHERE invalid.tyzden='$MON_ISO' AND invalid.obchod=v.o
                      AND (invalid.valid_from IS NULL OR invalid.valid_to IS NULL
                        OR julianday(invalid.valid_from) IS NULL
@@ -879,7 +928,8 @@ if { [ "${POCET:-0}" -lt "$MIN_TOTAL_OFFERS" ] || [ "${CHYBA_ZBER:-3}" -gt 0 ]; 
         log "Kaufland obnovený priamo z oficiálneho zdroja bez AI"
         NEUPLNE_OBCHODY=$(sqlite3 "$DIR/uvarsi.db" \
           "SELECT lower(v.o) FROM (SELECT 'Kaufland' o UNION SELECT 'Tesco' UNION SELECT 'Lidl') v
-           WHERE NOT EXISTS (SELECT 1 FROM zber_staging_stav s
+           WHERE (
+NOT EXISTS (SELECT 1 FROM zber_staging_stav s
                              JOIN akcie_staging z ON z.obchod=s.obchod AND z.tyzden=s.tyzden
                              WHERE s.obchod=v.o AND s.tyzden='$MON_ISO' AND s.stav='ok'
                                 AND s.failure_kind IS NULL
@@ -892,7 +942,30 @@ if { [ "${POCET:-0}" -lt "$MIN_TOTAL_OFFERS" ] || [ "${CHYBA_ZBER:-3}" -gt 0 ]; 
                     AND a.valid_from IS NOT NULL AND a.valid_to IS NOT NULL
                     AND a.valid_from <= '$TODAY' AND '$TODAY' <= a.valid_to
                     AND (julianday(a.valid_to)-julianday(a.valid_from)+1) <= 21) < $MIN_OFFERS_PER_STORE
-              OR EXISTS (SELECT 1 FROM akcie_staging invalid
+              )
+              AND NOT (
+                (SELECT COUNT(*) FROM akcie_staging cur
+                  WHERE cur.tyzden='$MON_ISO' AND cur.obchod=v.o
+                    AND cur.valid_from IS NOT NULL AND cur.valid_to IS NOT NULL
+                    AND cur.valid_from <= '$TODAY' AND '$TODAY' <= cur.valid_to
+                    AND (julianday(cur.valid_to)-julianday(cur.valid_from)+1) <= 21) = 0
+                AND EXISTS (SELECT 1 FROM zber_staging_stav s2
+                            JOIN akcie_staging u ON u.obchod=s2.obchod AND u.tyzden=s2.tyzden
+                            WHERE s2.obchod=v.o AND s2.tyzden='$MON_ISO' AND s2.stav='ok'
+                              AND s2.failure_kind IS NULL
+                              AND COALESCE(s2.data_version, 0) = 2
+                              AND u.valid_from IS NOT NULL AND u.valid_to IS NOT NULL
+                              AND u.valid_from > '$TODAY'
+                              AND u.valid_from <= date('$TODAY', '+$PRESTAGE_DAYS days')
+                              AND (julianday(u.valid_to)-julianday(u.valid_from)+1) <= 21)
+                AND (SELECT COUNT(*) FROM akcie_staging u2
+                      WHERE u2.tyzden='$MON_ISO' AND u2.obchod=v.o
+                        AND u2.valid_from IS NOT NULL AND u2.valid_to IS NOT NULL
+                        AND u2.valid_from > '$TODAY'
+                        AND u2.valid_from <= date('$TODAY', '+$PRESTAGE_DAYS days')
+                        AND (julianday(u2.valid_to)-julianday(u2.valid_from)+1) <= 21) >= $MIN_OFFERS_PER_STORE
+              )
+OR EXISTS (SELECT 1 FROM akcie_staging invalid
                          WHERE invalid.tyzden='$MON_ISO' AND invalid.obchod=v.o
                            AND (invalid.valid_from IS NULL OR invalid.valid_to IS NULL
                              OR julianday(invalid.valid_from) IS NULL
@@ -1095,7 +1168,8 @@ STAGED_POCET=$(sqlite3 "$DIR/uvarsi.db" \
         2>/dev/null || echo 0)
 STAGED_CHYBA=$(sqlite3 "$DIR/uvarsi.db" \
   "SELECT COUNT(*) FROM (SELECT 'Kaufland' o UNION SELECT 'Tesco' UNION SELECT 'Lidl') v
-   WHERE NOT EXISTS (SELECT 1 FROM zber_staging_stav s
+   WHERE (
+NOT EXISTS (SELECT 1 FROM zber_staging_stav s
                      JOIN akcie_staging z ON z.obchod=s.obchod AND z.tyzden=s.tyzden
                      WHERE s.obchod=v.o AND s.tyzden='$MON_ISO' AND s.stav='ok'
                        AND s.failure_kind IS NULL
@@ -1108,7 +1182,30 @@ STAGED_CHYBA=$(sqlite3 "$DIR/uvarsi.db" \
             AND a.valid_from IS NOT NULL AND a.valid_to IS NOT NULL
             AND a.valid_from <= '$TODAY' AND '$TODAY' <= a.valid_to
             AND (julianday(a.valid_to)-julianday(a.valid_from)+1) <= 21) < $MIN_OFFERS_PER_STORE
-      OR EXISTS (SELECT 1 FROM akcie_staging invalid
+      )
+      AND NOT (
+        (SELECT COUNT(*) FROM akcie_staging cur
+          WHERE cur.tyzden='$MON_ISO' AND cur.obchod=v.o
+            AND cur.valid_from IS NOT NULL AND cur.valid_to IS NOT NULL
+            AND cur.valid_from <= '$TODAY' AND '$TODAY' <= cur.valid_to
+            AND (julianday(cur.valid_to)-julianday(cur.valid_from)+1) <= 21) = 0
+        AND EXISTS (SELECT 1 FROM zber_staging_stav s2
+                    JOIN akcie_staging u ON u.obchod=s2.obchod AND u.tyzden=s2.tyzden
+                    WHERE s2.obchod=v.o AND s2.tyzden='$MON_ISO' AND s2.stav='ok'
+                      AND s2.failure_kind IS NULL
+                      AND COALESCE(s2.data_version, 0) = 2
+                      AND u.valid_from IS NOT NULL AND u.valid_to IS NOT NULL
+                      AND u.valid_from > '$TODAY'
+                      AND u.valid_from <= date('$TODAY', '+$PRESTAGE_DAYS days')
+                      AND (julianday(u.valid_to)-julianday(u.valid_from)+1) <= 21)
+        AND (SELECT COUNT(*) FROM akcie_staging u2
+              WHERE u2.tyzden='$MON_ISO' AND u2.obchod=v.o
+                AND u2.valid_from IS NOT NULL AND u2.valid_to IS NOT NULL
+                AND u2.valid_from > '$TODAY'
+                AND u2.valid_from <= date('$TODAY', '+$PRESTAGE_DAYS days')
+                AND (julianday(u2.valid_to)-julianday(u2.valid_from)+1) <= 21) >= $MIN_OFFERS_PER_STORE
+      )
+OR EXISTS (SELECT 1 FROM akcie_staging invalid
                  WHERE invalid.tyzden='$MON_ISO' AND invalid.obchod=v.o
                    AND (invalid.valid_from IS NULL OR invalid.valid_to IS NULL
                      OR julianday(invalid.valid_from) IS NULL
