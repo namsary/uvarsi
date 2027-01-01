@@ -109,13 +109,27 @@ def newer_prepared(con, store, day, active):
     return None
 
 
+def upcoming_stage_ready(con, store, day):
+    """True, keď staging drží ďalší leták so začiatkom do 3 dní."""
+    checker = getattr(collector, "staged_upcoming_store_ready", None)
+    if checker is None:
+        return False
+    try:
+        return bool(checker(con, week_of(day), store, today=day))
+    except Exception:
+        return False
+
+
 def inspect(con, day):
-    result = {"active": {}, "missing": [], "newer": {}}
+    result = {"active": {}, "missing": [], "newer": {}, "waiting": []}
     for store in STORES:
         active = active_bucket(con, store, day)
         result["active"][store] = active
         if active is None:
-            result["missing"].append(store)
+            if upcoming_stage_ready(con, store, day):
+                result["waiting"].append(store)
+            else:
+                result["missing"].append(store)
         else:
             newer = newer_prepared(con, store, day, active)
             if newer:
@@ -232,6 +246,21 @@ def _stage_kaufland(con, week, day, active, check_daily):
             offers = collector.official_kaufland_offers(today=day)
             current = collector._current_facts(offers, day)
             if len(current) < collector.MIN_VERIFIED_OFFERS_PER_STORE:
+                # Sviatočná medzera: dnes nič neplatí, ale zdroj už môže vrátiť
+                # najbližší budúci leták. Pripravíme ho a nespúšťame fallback.
+                if offers and all(
+                    str(offer.get("valid_from") or "") > day.isoformat()
+                    for offer in offers
+                ):
+                    collector.stage_store_collection(
+                        con, week, store, offers,
+                        provenance=collector._collection_provenance(offers),
+                    )
+                    if upcoming_stage_ready(con, store, day):
+                        return True, True
+                if upcoming_stage_ready(con, store, day):
+                    collector.clear_stale_stage_failure(con, week, store)
+                    return True, True
                 raise ValueError("oficiálny Kaufland nemá dosť dnešných ponúk")
             if active is not None:
                 published = [
@@ -254,8 +283,14 @@ def _stage_kaufland(con, week, day, active, check_daily):
                 con.rollback()
             checked = False
             log(f"Kaufland: bezplatná kontrola zlyhala ({type(exc).__name__}: {exc})")
+            if upcoming_stage_ready(con, store, day):
+                collector.clear_stale_stage_failure(con, week, store)
+                return True, False
     if active is not None:
         return carry_active(con, week, store, day, active), checked
+    if upcoming_stage_ready(con, store, day):
+        collector.clear_stale_stage_failure(con, week, store)
+        return True, checked
     return collector.staged_store_problem(con, week, store, today=day) is None, checked
 
 
@@ -649,7 +684,9 @@ def tick(runtime=None, deploy=False):
         # alebo nie je aktuálny bloček. Prekrývajúci sa novší leták, ktorý sa
         # nedal bezplatne overiť, rieši existujúca denná kontrola.
         needs_fallback = bool(current["missing"]) or (
-            not published and not runtime.receipt_current()
+            not published
+            and not runtime.receipt_current()
+            and not current.get("waiting")
         )
         if needs_fallback and fallback_due and now_and_day()[1] == day:
             with try_lock(runtime.dir / ".dozorca.lock") as probe:

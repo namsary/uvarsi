@@ -85,10 +85,21 @@ class World:
             item = self.current.get("kaufland")
             if item is None:
                 raise ValueError("Kaufland nedostupný")
-            return [
+            current = [
                 dict(o) for o in item[1]
                 if o["valid_from"] <= today.isoformat() <= o["valid_to"]
             ]
+            if current:
+                return current
+            horizon = (today + datetime.timedelta(days=3)).isoformat()
+            upcoming = [
+                dict(o) for o in item[1]
+                if today.isoformat() < o["valid_from"] <= horizon
+            ]
+            if not upcoming:
+                return []
+            nearest = min(o["valid_from"] for o in upcoming)
+            return [o for o in upcoming if o["valid_from"] == nearest]
 
         monkeypatch.setattr(collector, "prepare_store_collection", prepare)
         monkeypatch.setattr(collector, "official_kaufland_offers", kaufland)
@@ -320,6 +331,47 @@ def test_still_valid_previous_week_leaflet_is_carried_without_paid_read(world):
         "Lidl": "2026-12-28",
     }
     assert world.fallbacks == []
+
+
+@pytest.mark.skipif(
+    not hasattr(collector, "staged_upcoming_store_ready"),
+    reason="sviatočná medzera Kauflandu je v oprave zberača",
+)
+def test_holiday_gap_stages_upcoming_kaufland_without_paid_fallback(world):
+    start = datetime.date(2026, 12, 28)
+    world.at("2026-12-28T12:00:00")
+    world.publish_initial(start, end=datetime.date(2027, 1, 6))
+    con = collector.db()
+    try:
+        con.execute("DELETE FROM akcie WHERE obchod='Kaufland'")
+        con.execute("DELETE FROM zber_stav WHERE obchod='Kaufland'")
+        con.execute("DELETE FROM akcie_staging WHERE obchod='Kaufland'")
+        con.execute("DELETE FROM zber_staging_stav WHERE obchod='Kaufland'")
+        con.commit()
+    finally:
+        con.close()
+
+    gap = world.at("2027-01-01T12:00:00")
+    prepared, offers = leaflet(
+        "kaufland", datetime.date(2027, 1, 2), datetime.date(2027, 1, 6)
+    )
+    world.current["kaufland"] = (prepared, offers)
+
+    world.tick()
+
+    assert "Kaufland" not in world.active()
+    assert set(world.active()) == {"Tesco", "Lidl"}
+    assert world.fallbacks == []
+    con = collector.db()
+    try:
+        staged = con.execute(
+            "SELECT COUNT(*), MIN(valid_from) FROM akcie_staging "
+            "WHERE obchod='Kaufland' AND tyzden=?",
+            (rollover.week_of(gap),),
+        ).fetchone()
+    finally:
+        con.close()
+    assert tuple(staged) == (20, "2027-01-02")
 
 
 @pytest.mark.parametrize("problem", ["expired", "future", "changed"])
