@@ -70,7 +70,33 @@ RELEASE_URL=$(sed -n 's/^[[:space:]]*RELEASE_URL=//p' "$CFG" | head -1 \
 [ -n "$RELEASE_URL" ] || { log "v $CFG chýba RELEASE_URL"; exit 1; }
 
 TMP=$(mktemp -d /tmp/uvarsi-pull.XXXXXX) || exit 1
-trap 'rm -rf "$TMP"' EXIT
+
+# Každý 10-minútový beh samopullu zároveň skontroluje slovenský deň. Nezávisí
+# od časovej zóny hostiteľa ani od toho, či sa podarilo stiahnuť nové vydanie.
+# Na pozadí, aby dlhší zber nezdržal samopull; vlastné zámky bránia súbehu.
+SAMOPULL_VRATENE=0
+spusti_kontrolu_dna() {
+  [ "$SAMOPULL_VRATENE" -eq 0 ] || return 0
+  [ -f "$DIR/app/zmena_dna.py" ] || return 0
+  [ -f "$DIR/uvarsi-deploy-state.sh" ] || return 0
+  grep -q '^    run-day-change)' "$DIR/uvarsi-deploy-state.sh" 2>/dev/null || return 0
+  local ciel_log=/var/log/uvarsi.log
+  if [ -w "$ciel_log" ]; then
+    nohup /bin/bash "$DIR/uvarsi-deploy-state.sh" run-day-change \
+      >> "$ciel_log" 2>&1 < /dev/null 9>&- &
+  else
+    nohup /bin/bash "$DIR/uvarsi-deploy-state.sh" run-day-change \
+      < /dev/null 9>&- &
+  fi
+  return 0
+}
+samopull_ukonci() {
+  local rc=$?
+  rm -rf "$TMP"
+  spusti_kontrolu_dna || true
+  exit "$rc"
+}
+trap samopull_ukonci EXIT
 
 # --- 1. stiahni najnovší kód (git) ---
 ZDROJ="$DIR/zdroj"
@@ -103,6 +129,14 @@ fi
 if [ -f "$STAV" ] && [ "$(cat "$STAV")" = "$SHA" ]; then
   uvarsi_runtime_assets_current && exit 0
   log "rovnaké vydanie nemá úplné runtime súbory — opravujem ho"
+fi
+
+# Nové vydanie neprepínaj pod rozbehnutou kontrolou zmeny dňa.
+if [ -e "$DIR/.zmena_dna.lock" ]; then
+  if ! ( exec 8>>"$DIR/.zmena_dna.lock" && flock -n 8 ); then
+    log "prebieha kontrola zmeny dňa — nasadenie odkladám o 10 minút"
+    exit 0
+  fi
 fi
 
 log "nová verzia ${SHA:0:8} — pripravujem"
@@ -370,6 +404,7 @@ if [ "$LIVE_MUTATION" -eq 1 ] && zdravie && \
 fi
 
 # --- 4. neúspech → návrat ---
+SAMOPULL_VRATENE=1
 log "nasadenie alebo čerstvý heartbeat zlyhali — VRACIAM predošlú verziu"
 NAVRAT_OK=1
 rm -f "$DIR/samopull.sh.novy" || NAVRAT_OK=0

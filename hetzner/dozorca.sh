@@ -675,7 +675,9 @@ predcitanie_na_rade() {
   [ $((NOW_EPOCH - posledne)) -ge "$PREDCITANIE_INTERVAL" ]
 }
 
+PREDCITANIE_SPUSTENE=0
 predcitaj_letaky() {
+  PREDCITANIE_SPUSTENE=1
   local env_kontrola=() vystup rc precitane nepripravene hodina posledny="" polozka obchod dovod sprava=""
   if tesco_bridge_preflight; then
     env_kontrola=(UVARSI_TESCO_BRIDGE_URL="${BRIDGE_URL_PRE_ZBER:-}"
@@ -729,6 +731,22 @@ zahrej_plany() {
       "$PY" -u predpocet.py --zahrej
   ) || log "predpočet sa nepodarilo zaradiť — ďalší hodinový beh to skúsi znova"
 }
+
+# Výpadok dnešného obchodu nesmie zastaviť prípravu zajtrajších letákov.
+# Inak by sa jeden výpadok preniesol aj do ďalšieho dňa. Predčítanie má vlastné
+# rozpočtové limity a rovnaký interval ako v ustálenom stave.
+dozorca_ukonci() {
+  local rc=$?
+  trap - EXIT
+  if [ "$rc" -ne 0 ] && [ "$PREDCITANIE_SPUSTENE" -eq 0 ] && \
+     [ "${UVARSI_CODE_DEPLOY:-0}" != 1 ] && [ -f "$DIR/uvarsi.db" ] && \
+     predcitanie_na_rade; then
+    log "aktuálne dáta nie sú kompletné — pripravujem aspoň ďalšie letáky"
+    predcitaj_letaky || true
+  fi
+  exit "$rc"
+}
+trap dozorca_ukonci EXIT
 
 # --- Disk: plný disk zhodí SQLite zápisy (prihlásenie, plány, platby) ---
 DISK_PERCENT=$(df -P "$DIR" 2>/dev/null | awk 'NR==2 {gsub("%", "", $5); print $5}')

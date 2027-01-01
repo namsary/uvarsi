@@ -4346,17 +4346,34 @@ def prefetch_upcoming_leaflets(today=None, days=PREDCITANIE_DNI):
 
 def _predcitaj(con, pending, result):
     purpose = "zber_letakov"
+    # Najbližší začiatok platnosti má prednosť, keď rozpočet nestačí na všetko.
+    pending = sorted(pending, key=lambda item: item[2][1])
+    deferred = []
     try:
         guard_known_credit_before_source_download(con)
-        naklady.skontroluj(
-            con, purpose, odhad_eur=0.0,
-            rezervovane_eur=MIN_START_BUDGET_PER_STORE_EUR * len(pending),
-            kontroluj_kredit=False,
-        )
+        while True:
+            try:
+                naklady.skontroluj(
+                    con, purpose, odhad_eur=0.0,
+                    rezervovane_eur=MIN_START_BUDGET_PER_STORE_EUR * len(pending),
+                    kontroluj_kredit=False,
+                )
+                break
+            except naklady.KreditVycerpany:
+                raise
+            except naklady.RozpocetVycerpany:
+                if len(pending) <= 1:
+                    raise
+                # Menší počet letákov stále dodržiava rovnaké rozpočtové stropy.
+                deferred.append(pending[-1])
+                pending = pending[:-1]
     except (SystemExit, naklady.RozpocetVycerpany, naklady.KreditVycerpany) as refusal:
         log(f"[WARN] predčítanie odkladám — {refusal}")
-        result["zlyhane"].extend(store for store, _, _ in pending)
+        result["zlyhane"].extend(store for store, _, _ in pending + deferred)
         return
+    if deferred:
+        log("[WARN] rozpočet nestačí na všetky letáky — neskoršie predčítanie odkladám")
+        result["zlyhane"].extend(store for store, _, _ in deferred)
     import anthropic
 
     client = guarded_client(

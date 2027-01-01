@@ -1385,6 +1385,51 @@ uvarsi_require_code_deploy_readiness() {
   _uvarsi_require_runtime_services
 }
 
+_uvarsi_day_change_module() {
+  printf '%s' "$UVARSI_APP_DIR/zmena_dna.py"
+}
+
+_uvarsi_day_change_python() {
+  (
+    export TZ=Europe/Bratislava
+    export UVARSI_DIR UVARSI_DB UVARSI_LANDING_DATA UVARSI_RECEIPT_REFRESH
+    export UVARSI_DEPLOY_STATE_SCRIPT UVARSI_BASH
+    export UVARSI_PUBLIC_INDEX="${UVARSI_PUBLIC_INDEX:-$UVARSI_WEB_DIR/index.html}"
+    "$UVARSI_HEALTH_PY" -u "$(_uvarsi_day_change_module)" "$@"
+  )
+}
+
+_uvarsi_internal_free_stage() (
+  uvarsi_require_payments_off || exit 1
+  [ -f "$(_uvarsi_day_change_module)" ] || exit 1
+  # Bridge je potrebný iba vtedy, keď Tesco nemá aktuálne údaje alebo má
+  # pripravený novší leták. Jeho výpadok nezastaví bezplatnú prípravu ostatných.
+  if [ "$(_uvarsi_day_change_python needs-tesco)" = 1 ]; then
+    if ! _uvarsi_require_tesco_bridge_transport; then
+      unset UVARSI_TESCO_BRIDGE_URL UVARSI_TESCO_BRIDGE_SECRET
+    fi
+  fi
+  _uvarsi_day_change_python stage-free
+)
+
+uvarsi_run_day_change() {
+  [ "${UVARSI_ZMENA_DNA:-1}" = 1 ] || return 0
+  [ -f "$(_uvarsi_day_change_module)" ] || return 0
+  [ -f "$UVARSI_DB" ] || return 0
+  uvarsi_require_payments_off || return 1
+  # Celý beh má horný strop; prípadný platený zber má navyše vlastný strop
+  # v existujúcom run-supervisor.
+  UVARSI_DIR="$UVARSI_DIR" UVARSI_DB="$UVARSI_DB" \
+  UVARSI_LANDING_DATA="$UVARSI_LANDING_DATA" \
+  UVARSI_RECEIPT_REFRESH="$UVARSI_RECEIPT_REFRESH" \
+  UVARSI_DEPLOY_STATE_SCRIPT="$UVARSI_DEPLOY_STATE_SCRIPT" \
+  UVARSI_BASH="$UVARSI_BASH" \
+  UVARSI_PUBLIC_INDEX="${UVARSI_PUBLIC_INDEX:-$UVARSI_WEB_DIR/index.html}" \
+  TZ=Europe/Bratislava \
+    "$UVARSI_TIMEOUT" --signal=TERM --kill-after=60 18000 \
+    "$UVARSI_HEALTH_PY" -u "$(_uvarsi_day_change_module)" tick
+}
+
 _uvarsi_supervisor_cycle() {
   local reused_active_offers=0
   [ "${UVARSI_BOUNDED_CYCLE:-0}" = 1 ] || return 1
@@ -1415,6 +1460,12 @@ _uvarsi_supervisor_cycle() {
     elif _uvarsi_require_official_offer_data; then
       "$UVARSI_HEALTH_PY" -u "$UVARSI_RECEIPT_REFRESH" \
         --active-current "$UVARSI_LANDING_DATA" || return 1
+    elif [ -f "$(_uvarsi_day_change_module)" ] && \
+        [ "$UVARSI_COLLECTOR" = "$UVARSI_APP_DIR/zbierac_akcii.py" ] && \
+        _uvarsi_day_change_python deploy; then
+      # Nasadenie hneď zverejní vopred overené letáky, aj keď Tesco bridge
+      # alebo kredit na ďalšie čítanie práve nie sú dostupné.
+      reused_active_offers=1
     else
       _uvarsi_require_tesco_bridge_transport || return 1
       (
@@ -2269,6 +2320,8 @@ if [ "${BASH_SOURCE[0]}" = "$0" ]; then
       uvarsi_run_supervisor_bounded
       ;;
     internal-supervisor-cycle) _uvarsi_supervisor_cycle ;;
+    run-day-change) uvarsi_run_day_change ;;
+    internal-free-stage) _uvarsi_internal_free_stage ;;
     *) exit 64 ;;
   esac
 fi
