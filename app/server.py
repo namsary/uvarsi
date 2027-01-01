@@ -106,7 +106,11 @@ from payment_readiness import (
 )
 from public_pages import ROBOTS_TXT, render_evergreen_page, render_sitemap, render_weekly_page
 from receipt_data import public_receipt_matches_verified_offers
-from weekly_data import offers_for_current_week, stores_missing_this_week
+from weekly_data import (
+    offers_for_current_week,
+    stores_missing_this_week,
+    upcoming_leaflet_is_staged,
+)
 from offer_data import (
     CURRENT_COLLECTION_DATA_VERSION,
     OfferKeyCollision,
@@ -5937,6 +5941,11 @@ def health(req: Request):
         payment_status = _runtime_payment_readiness(
             con, queue_status=fronta_planov, recipe_status=recipe_status
         )
+        upcoming_staged = {
+            store: upcoming_leaflet_is_staged(con, store, today)
+            for store, count in offers_by_store.items()
+            if not count
+        }
     problemy = []
     if fronta_planov.get("worker_alive") is not True:
         problemy.append("worker_nebezi")
@@ -5946,7 +5955,14 @@ def health(req: Request):
         problemy.append("chybaju_data_tyzdna")
     elif not all(offers_by_store.values()):
         # Jeden obchod bez akcií je pre zákazníka chyba, nie „ok“ (14. 10.).
-        problemy.append("chyba_obchod")
+        # Výnimka: sviatočná medzera, keď ďalší leták už je v stagingu a začne
+        # najneskôr o 3 dni. Bez pripraveného letáku ostáva chyba.
+        uncovered = [
+            store for store, count in offers_by_store.items()
+            if not count and not upcoming_staged.get(store)
+        ]
+        if uncovered:
+            problemy.append("chyba_obchod")
     # Stavový kód ostáva 200: nasadzovacie skripty berú nie-200 ako zlyhanie.
     payload = {"stav": "degradovane" if problemy else "ok", "problemy": problemy,
                "vydanie": release_id(), "tyzden": monday(today), "pocet": len(rows),
